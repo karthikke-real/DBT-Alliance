@@ -1,0 +1,92 @@
+<template>
+    <div class="cac-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cac-loading">
+                <lightning-spinner alternative-text="Loading Collaboration..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cac-error" role="alert">{error}</p>
+            <button type="button" class="cac-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cac-title">{heading}</h2>
+            <hr class="cac-rule" />
+
+            <div class="cac-q">
+                <label class="cac-q-text">Do you propose to collaborate with scientific/medical/academic colleagues
+                    for part of your programme?<span class="cac-required">*</span></label>
+                <div class="cac-seg-group">
+                    <span class={yesClass}>
+                        <template lwc:if={yesSelected}><span>&#10003;</span></template>Yes
+                    </span>
+                    <span class={noClass}>
+                        <template lwc:if={noSelected}><span>&#10003;</span></template>No
+                    </span>
+                </div>
+            </div>
+
+            <template lwc:if={showCollaborators}>
+                <template for:each={collaborators} for:item="contact">
+                    <div key={contact.key} class="cac-contact">
+                        <p class="cac-contact-title">{contact.heading}</p>
+                        <div class="cac-grid">
+                            <template for:each={contact.fields} for:item="field">
+                                <div key={field.key}>
+                                    <label class="cac-field-label">{field.label}<template lwc:if={field.required}><span
+                                                class="cac-required">*</span></template></label>
+                                    <template lwc:if={field.isRich}>
+                                        <div class="cac-input">
+                                            <lightning-formatted-rich-text value={field.value}>
+                                            </lightning-formatted-rich-text>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="cac-input">{field.value}</div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="cac-narratives">
+                            <div class="cac-narrative">
+                                <label class="cac-field-label">a. Extent and nature of collaboration: (250 words)<span
+                                        class="cac-required">*</span></label>
+                                <div class="cac-input cac-input_tall">
+                                    <lightning-formatted-rich-text value={contact.extent}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+                            <div class="cac-narrative">
+                                <label class="cac-field-label">b. Will the collaboration require Material Transfer
+                                    Agreement (MTA)? (100 words)<span class="cac-required">*</span></label>
+                                <div class="cac-input cac-input_tall">
+                                    <lightning-formatted-rich-text value={contact.mta}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cac-footer">
+                            <template lwc:if={contact.hasDocument}>
+                                <a class="cac-view-btn" href={contact.documentUrl} target="_blank"
+                                    rel="noopener noreferrer">View</a>
+                            </template>
+                            <template lwc:else>
+                                <span class="cac-status">No document uploaded</span>
+                            </template>
+                            <span class="cac-footer-note">This notification is informational; no recipient response is
+                                required.</span>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={noCollaborators}>
+                    <p class="cac-empty">No collaborators have been added.</p>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

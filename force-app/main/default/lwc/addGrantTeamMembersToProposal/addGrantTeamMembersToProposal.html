@@ -1,0 +1,110 @@
+<!-- sldsValidatorIgnore -->
+<template>
+    <div class="agt-container">
+        <!-- Banner + table live in their own scroll box; the footer is a plain sibling below it. -->
+        <div class="agt-scroll-area">
+            <div class="agt-banner">
+                <div class="agt-banner-icon">
+                    <lightning-icon icon-name="utility:adduser" size="small"></lightning-icon>
+                </div>
+                <div class="agt-banner-text">
+                    <div class="agt-banner-title">Add Grant Team Members</div>
+                    <div class="agt-banner-subtitle">Select the Grants Team members to add to this proposal.</div>
+                </div>
+                <div class="agt-banner-art" aria-hidden="true">
+                    <lightning-icon icon-name="utility:people" size="large"></lightning-icon>
+                </div>
+            </div>
+
+            <template lwc:if={isLoading}>
+                <div class="slds-is-relative slds-p-around_large" style="min-height: 6rem;">
+                    <lightning-spinner alternative-text="Loading Grants Manager users" size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={error}>
+                <div class="slds-p-around_medium slds-text-color_error">
+                    Unable to load Grants Manager users. Please contact your administrator.
+                </div>
+            </template>
+
+            <template lwc:elseif={hasUsers}>
+                <div class="agt-toolbar">
+                    <div class="agt-search-wrap">
+                        <lightning-icon icon-name="utility:search" size="xx-small" class="agt-search-icon">
+                        </lightning-icon>
+                        <input type="search" class="agt-search-input" aria-label="Search users"
+                            placeholder="Search by name, email, or username" value={searchKey}
+                            oninput={handleSearchChange} />
+                    </div>
+                    <p class="agt-summary">{selectionSummary}</p>
+                </div>
+
+                <template lwc:if={hasFilteredUsers}>
+                    <div class="agt-table-wrap">
+                        <table class="agt-table">
+                            <thead>
+                                <tr>
+                                    <th class="agt-th_checkbox">Select</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Username</th>
+                                    <th>Role</th>
+                                    <th>Is Active</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={filteredUsers} for:item="user">
+                                    <tr key={user.id} class={user.rowClass}>
+                                        <td class="agt-td_checkbox">
+                                            <lightning-input type="checkbox" label="Select user"
+                                                variant="label-hidden" data-id={user.id} checked={user.selected}
+                                                disabled={user.isAlreadyAdded} onchange={handleUserSelect}>
+                                            </lightning-input>
+                                        </td>
+                                        <td>
+                                            {user.name}
+                                            <template lwc:if={user.isAlreadyAdded}>
+                                                <span class="agt-added-badge">Already added</span>
+                                            </template>
+                                        </td>
+                                        <td>{user.email}</td>
+                                        <td>{user.username}</td>
+                                        <td>{user.role}</td>
+                                        <td>{user.activeLabel}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center">
+                        No users match your search.
+                    </p>
+                </template>
+            </template>
+
+            <template lwc:else>
+                <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center">
+                    No active users found with the Grants Manager role.
+                </p>
+            </template>
+        </div>
+
+        <div class="agt-actions">
+            <button type="button" class="agt-ghost-btn" onclick={handleCancel} disabled={isSaving}>
+                <span>Cancel</span>
+            </button>
+            <button type="button" class="agt-save-btn" disabled={isAddDisabled} onclick={handleAddMembers}>
+                <template lwc:if={isSaving}>
+                    <lightning-spinner alternative-text="Adding members" size="x-small" variant="inverse">
+                    </lightning-spinner>
+                </template>
+                <span>Add Members</span>
+                <lightning-icon icon-name="utility:check" size="xx-small" class="agt-btn-icon"></lightning-icon>
+            </button>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Extended_End_Date__c</fullName>
+    <description>Proposed End Date (Proposed_End_Date__c) plus Leave Duration in Days (Leave_Duration_in_Days__c). Blank when there is no Leave Duration or no Proposed End Date. Old formula: Grant End Date (Grant_End_Date_Formula__c) plus Leave Duration in Days.</description>
+    <formula>IF(
+    OR(ISBLANK(Leave_Duration_in_Days__c), ISBLANK(Proposed_End_Date__c)),
+    NULL,
+    Proposed_End_Date__c + Leave_Duration_in_Days__c
+)</formula>
+    <inlineHelpText>Calculated automatically: the Proposed End Date plus the Leave Duration in Days. It is blank when there is no Leave Duration.</inlineHelpText>
+    <label>Extended End Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

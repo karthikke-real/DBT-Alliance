@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Access to the Reviewer Mapping fields that record the Grants Team reassignment alert (Reassignment Alert Sent At / Reason).</description>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Reviewer_Mapping__c.Reassignment_Alert_Reason__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>true</editable>
+        <field>Reviewer_Mapping__c.Reassignment_Alert_Sent_At__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Reviewer Reassignment Field Access</label>
+</PermissionSet>

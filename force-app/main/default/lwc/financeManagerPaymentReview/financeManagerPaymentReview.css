@@ -1,0 +1,443 @@
+:host {
+    display: block;
+}
+
+.fmr-page {
+    padding: 0 0 8px 0;
+    color: #172554;
+}
+
+.fmr-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25);
+}
+
+.fmr-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 8px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.fmr-banner-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fmr-banner-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.fmr-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.fmr-loading {
+    position: relative;
+    min-height: 120px;
+}
+
+.fmr-error {
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    color: #b91c3c;
+    background: #fce7ea;
+    border: 1px solid #f5c2cb;
+    border-radius: 8px;
+}
+
+.fmr-empty {
+    padding: 28px 16px;
+    text-align: center;
+    background: #fafbfd;
+    border: 1px dashed #d8dde5;
+    border-radius: 8px;
+}
+
+.fmr-empty-title {
+    font-weight: 700;
+}
+
+.fmr-empty-text {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.fmr-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: #7a5200;
+    background: #fff8e6;
+    border: 1px solid #f3dfa6;
+    border-radius: 8px;
+}
+
+.fmr-warning-icon {
+    --slds-c-icon-color-foreground-default: #b45309;
+}
+
+.fmr-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e2e8f4;
+    border-radius: 8px;
+}
+
+.fmr-th {
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #8b1e3f;
+    background: #f4f6fb;
+    border-bottom: 1px solid #e2e8f4;
+}
+
+.fmr-th_amount,
+.fmr-td_amount {
+    text-align: right;
+}
+
+.fmr-th_input {
+    min-width: 200px;
+}
+
+.fmr-td {
+    padding: 9px 12px;
+    font-size: 0.8125rem;
+    border-bottom: 1px solid #eef1f6;
+    vertical-align: middle;
+}
+
+.fmr-tr:hover .fmr-td {
+    background: #fdf8f9;
+}
+
+.fmr-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+
+.fmr-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fmr-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.fmr-btn_primary {
+    border: none;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.fmr-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+}
+
+/* ---- UI refresh: banner close, table and picklist ---- */
+.fmr-banner-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.fmr-banner-close:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.fmr-banner-close svg {
+    display: block;
+}
+
+.fmr-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #f0d3db;
+    border-radius: 8px;
+}
+
+.fmr-table {
+    border: none;
+    border-radius: 0;
+}
+
+.fmr-th {
+    padding: 10px 12px;
+    background: #fdf2f4;
+    border-bottom: 1px solid #f0d3db;
+}
+
+.fmr-td {
+    border-bottom: 1px solid #f6e7eb;
+}
+
+.fmr-table tbody tr:last-child .fmr-td {
+    border-bottom: none;
+}
+
+.fmr-th_input {
+    min-width: 240px;
+}
+
+/* picklist: rounded field with a maroon hover border and focus ring (SLDS styling hooks) */
+.fmr-status {
+    display: block;
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-color-border: #e2c4cc;
+    --slds-c-input-color-border-focus: #8b1e3f;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.18);
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #172554;
+    --slds-c-input-spacing-horizontal-start: 12px;
+    --slds-c-input-sizing-border: 1px;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-color-border: #e2c4cc;
+    --sds-c-input-color-border-focus: #8b1e3f;
+}
+
+.fmr-status:hover {
+    --slds-c-input-color-border: #8b1e3f;
+}
+
+.fmr-warning {
+    margin-top: 12px;
+    border-radius: 8px;
+}
+
+.fmr-footer .fmr-btn_primary {
+    border-radius: 8px;
+}
+/* ---- Re-Evaluate reason: note under the picklist + dialog ---- */
+.fmr-reason-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.fmr-reason-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fmr-link-btn {
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b1e3f;
+    cursor: pointer;
+}
+
+.fmr-link-btn:hover {
+    text-decoration: underline;
+}
+
+.fmr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(23, 37, 84, 0.35);
+    backdrop-filter: blur(2px);
+}
+
+.fmr-dialog {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(23, 37, 84, 0.3);
+    overflow: hidden;
+}
+
+.fmr-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fdf2f4;
+    border-bottom: 1px solid #f0d3db;
+}
+
+.fmr-dialog-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #172554;
+}
+
+.fmr-dialog-close {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    color: #8b1e3f;
+    cursor: pointer;
+}
+
+.fmr-dialog-close:hover {
+    background: rgba(139, 30, 63, 0.1);
+}
+
+.fmr-dialog-body {
+    padding: 16px 18px 6px 18px;
+}
+
+.fmr-dialog-hint {
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.fmr-form-error {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    color: #b91c3c;
+    background: #fce7ea;
+    border: 1px solid #f5c2cb;
+    border-radius: 6px;
+}
+
+.fmr-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 18px 16px 18px;
+}
+
+.fmr-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.fmr-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+/* ---- locked rows (status shown as a badge, nothing to edit) ---- */
+.fmr-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: #f1efe8;
+    color: #444441;
+}
+
+.fmr-badge_blue {
+    background: #e6f1fb;
+    color: #0c447c;
+}
+
+.fmr-badge_green {
+    background: #eaf3de;
+    color: #27500a;
+}
+
+.fmr-badge_amber {
+    background: #faeeda;
+    color: #633806;
+}
+
+.fmr-tr_locked {
+    background: #faf6f7;
+}
+
+.fmr-note {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* proposal number next to the popup title */
+.fmr-banner-id {
+    margin-left: 10px;
+    padding: 2px 10px;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+/* ---- "All Approved" button above the table ---- */
+.fmr-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+/* "Payments for the year" section above the payments table */
+.fmr-summary {
+    margin-bottom: 14px;
+}
+
+.fmr-summary-title {
+    margin-bottom: 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #6c1730;
+}

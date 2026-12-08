@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Amount_Released__c</fullName>
+    <description>Sum of this year&apos;s Payments with Status = Success.</description>
+    <inlineHelpText>Sum of this year&apos;s Payments with Status = Success.</inlineHelpText>
+    <label>Amount Released</label>
+    <summarizedField>Payments__c.Amount__c</summarizedField>
+    <summaryFilterItems>
+        <field>Payments__c.Status__c</field>
+        <operation>equals</operation>
+        <value>Success</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Payments__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

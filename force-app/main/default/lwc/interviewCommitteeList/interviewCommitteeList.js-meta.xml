@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>Interview Committee List</masterLabel>
+    <description>Read-only committee list for a proposal with an editable Assign DCM (I_DCM__c) checkbox.</description>
+</LightningComponentBundle>

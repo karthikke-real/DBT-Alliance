@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Committee_Reviewer__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Committee Reviewer means DCM</description>
+    <inlineHelpText>Committee Reviewer means DCM</inlineHelpText>
+    <label>Committee Reviewer</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

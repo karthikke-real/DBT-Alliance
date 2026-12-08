@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_PI_Experience__c</fullName>
+    <inlineHelpText>Describe the Team Lead PI’s prior experience in leading consortia or large collaborative grants, providing evidence of coordination, interdisciplinary engagement, and successful delivery of outcomes.</inlineHelpText>
+    <label>Lead PI Experience</label>
+    <length>4000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

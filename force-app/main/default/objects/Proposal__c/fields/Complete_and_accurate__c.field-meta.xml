@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Complete_and_accurate__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>I confirm that the information and documents submitted as part of the pre-award process are complete and accurate and that I will notify India Alliance of any material change before activation of the award.</inlineHelpText>
+    <label>Confirmation of info &amp; docs on pre award</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

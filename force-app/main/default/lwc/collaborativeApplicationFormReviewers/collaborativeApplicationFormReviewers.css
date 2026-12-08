@@ -1,0 +1,135 @@
+.car-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.car-loading {
+    min-height: 120px;
+}
+
+.car-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.car-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.car-rule {
+    margin: 12px 0 20px;
+    border: none;
+    border-top: 1px solid #cbd5e1;
+}
+
+.car-section {
+    margin-bottom: 24px;
+}
+
+.car-heading {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.car-required {
+    color: #dc2626;
+}
+
+.car-limit {
+    color: #64748b;
+}
+
+.car-check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.car-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+    box-sizing: border-box;
+
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1;
+}
+
+.car-checkbox_on {
+    border-color: #be123c;
+    background: #be123c;
+}
+
+.car-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.car-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.car-table thead {
+    background: #b82348;
+    color: #ffffff;
+}
+
+.car-table th {
+    padding: 12px;
+    font-weight: 600;
+}
+
+.car-table td {
+    padding: 12px;
+    vertical-align: top;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.car-table td:empty::before {
+    content: '\2014';
+    color: #94a3b8;
+}
+
+.car-center {
+    text-align: center;
+}
+
+.car-empty {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.car-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

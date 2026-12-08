@@ -331,7 +331,9 @@ global class TSGForm{
             this.animalaclList = [SELECT Id, Name, Budget__c, Description__c, Total__c FROM Animal_Associated_costs__c WHERE Budget__c = : budgetRecord.Id];
             for(Animal_Associated_costs__c aac : animalaclList ){if(aac.Total__c != null) this.totalanimalacAmount += aac.Total__c;}
             
-            this.misList = [SELECT Id, Type__c, Name, Budget__c, Description__c, Total__c FROM Miscellaneous__c WHERE Budget__c = : budgetRecord.Id];
+            this.misList = [SELECT Id, 
+            Type__c,
+             Name, Budget__c, Description__c, Total__c FROM Miscellaneous__c WHERE Budget__c = : budgetRecord.Id];
             for(Miscellaneous__c mis : misList ){ if(mis.Total__c != null) this.totalmisAmount += mis.Total__c; }
             
             this.tcList = [SELECT Id, Name, Budget__c, Place_to_Travel__c, Year__c, Amount__c FROM Travel_Cost__c WHERE Budget__c = : budgetRecord.Id ORDER By Year__c];

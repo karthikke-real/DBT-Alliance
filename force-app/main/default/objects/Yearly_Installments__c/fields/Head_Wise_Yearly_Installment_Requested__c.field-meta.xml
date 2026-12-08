@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Head_Wise_Yearly_Installment_Requested__c</fullName>
+    <description>Total of the Requested Year N Amount of every Expense Detail (all Budget Heads) of the Proposal, where N is this year&apos;s Year Number (1 to 5; 0 for a later year). Same calculation as Head Wise Yearly Installment Amount, but on the requested amounts instead of the approved ones.</description>
+    <inlineHelpText>Sum of this year&apos;s Requested Amount over all Budget Heads of the Proposal&apos;s Expense Details (Staff Year N + Equipment Year N + Access Charges Year N + ...).</inlineHelpText>
+    <label>Head Wise Yearly Inst. Amt - Requested</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

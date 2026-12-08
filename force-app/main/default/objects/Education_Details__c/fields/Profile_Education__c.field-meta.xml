@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Profile_Education__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>On an application CV copy (CCG/CDG academic qualifications): the applicant&apos;s Profile education record it came from, so CV edits are written back to the Profile.</description>
+    <label>Profile Education</label>
+    <referenceTo>Education_Details__c</referenceTo>
+    <relationshipLabel>Application CV Copies</relationshipLabel>
+    <relationshipName>Application_CV_Copies</relationshipName>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

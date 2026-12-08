@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spent_Travel_to_Meeting__c</fullName>
+    <description>Sum of the quarters&apos; Spent - Travel to Meeting (expenses of this yearly installment whose Budget Head is Travel to Meeting).</description>
+    <label>Spent - Travel to Meeting</label>
+    <summarizedField>Quarter__c.Spent_Travel_to_Meeting__c</summarizedField>
+    <summaryForeignKey>Quarter__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

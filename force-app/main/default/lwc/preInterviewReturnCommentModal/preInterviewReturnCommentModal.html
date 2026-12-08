@@ -1,0 +1,22 @@
+<template>
+    <lightning-modal-header label="Return Pre-Interview Documents"></lightning-modal-header>
+    <lightning-modal-body>
+        <template lwc:if={previousComment}>
+            <lightning-textarea class="slds-m-bottom_medium" label="Previous return comments" value={previousComment}
+                read-only></lightning-textarea>
+        </template>
+        <lightning-textarea label="Please enter return comment" value={comment} max-length={maxLength} required
+            disabled={isInputDisabled} onchange={handleChange}></lightning-textarea>
+        <div class="slds-text-color_weak slds-m-top_xx-small">{roomMessage}</div>
+        <template lwc:if={error}>
+            <div class="slds-text-color_error slds-m-top_x-small" role="alert">{error}</div>
+        </template>
+        <template lwc:if={isSaving}>
+            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+        </template>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button class="slds-m-right_x-small" label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+        <lightning-button variant="brand" label="Save" onclick={handleSave} disabled={isSaveDisabled}></lightning-button>
+    </lightning-modal-footer>
+</template>

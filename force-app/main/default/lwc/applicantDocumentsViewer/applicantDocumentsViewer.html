@@ -1,0 +1,464 @@
+<template>
+    <div class="adv-container">
+
+        <!-- ================================================= -->
+        <!-- BANNER - same gradient banner pattern used by every other
+             eligibility-check child component (grantsManagerResponseItems,
+             committeeEvaluationMatrix, etc.) -->
+        <!-- ================================================= -->
+        <div class="adv-banner">
+            <div class="adv-banner-icon">
+                <lightning-icon icon-name="utility:file" alternative-text="Verify Docs" size="small"></lightning-icon>
+            </div>
+            <div class="adv-banner-text">
+                <div class="adv-banner-title">Host Documents</div>
+                <div class="adv-banner-subtitle">
+                    <template lwc:if={hostName}>Host Institution: <strong>{hostName}</strong> - </template>Supporting documents, CV, publications and patents for this applicant.
+                </div>
+            </div>
+            <div class="adv-banner-art" aria-hidden="true">
+                <lightning-icon icon-name="utility:preview" size="large"></lightning-icon>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="adv-loading">
+                <lightning-spinner alternative-text="Loading documents" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="adv-error">{error}</div>
+        </template>
+
+        <template lwc:else>
+            <template lwc:if={hasAnyDocuments}>
+
+                <template lwc:if={hasRequiredDocuments}>
+                    <div class="adv-section-header">Required for your interview ({requiredDocumentsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={requiredDocuments} for:item="doc">
+                            <li key={doc.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{doc.name}</span>
+                                        <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={doc.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{doc.metaLine}</span>
+                                            <template lwc:if={doc.hasUrl}>
+                                                <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={doc.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                        <span>{doc.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={doc.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasAccountDocuments}>
+                    <div class="adv-section-header">Host Institution Documents ({accountDocumentsCountLabel})</div>
+                    <div class="adv-note">
+                        <strong>Note:</strong> a "documents re-submitted" notification to the Grants Members is <strong>not implemented</strong> for Host institution documents.
+                        They belong to the institution, not to one proposal, so it cannot be told which proposal was affected.
+                        A Resubmit_Proposal__c lookup on Account_Document__c, set by Notify Applicant, would be needed so the notification can name the right proposal.
+                    </div>
+                    <ul class="adv-list">
+                        <template for:each={accountDocuments} for:item="doc">
+                            <li key={doc.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{doc.name}</span>
+                                        <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={doc.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{doc.metaLine}</span>
+                                            <template lwc:if={doc.hasUrl}>
+                                                <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={doc.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                        <span>{doc.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={doc.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasCvDocuments}>
+                    <div class="adv-section-header">CV / Curriculum Vitae ({cvDocumentsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={cvDocuments} for:item="doc">
+                            <li key={doc.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{doc.name}</span>
+                                        <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={doc.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{doc.metaLine}</span>
+                                            <template lwc:if={doc.hasUrl}>
+                                                <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={doc.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                        <span>{doc.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={doc.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasPublications}>
+                    <div class="adv-section-header">Publications ({publicationsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={publications} for:item="pub">
+                            <li key={pub.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{pub.name}</span>
+                                        <span class={pub.statusClass}>{pub.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={pub.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{pub.metaLine}</span>
+                                            <template lwc:if={pub.hasUrl}>
+                                                <a href={pub.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={pub.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {pub.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={pub.id} disabled={pub.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={pub.id} disabled={pub.isApproved} onclick={handleResubmit}>
+                                        <span>{pub.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={pub.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={pub.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasPatents}>
+                    <div class="adv-section-header">Patents ({patentsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={patents} for:item="pat">
+                            <li key={pat.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{pat.name}</span>
+                                        <span class={pat.statusClass}>{pat.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={pat.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{pat.metaLine}</span>
+                                            <template lwc:if={pat.hasUrl}>
+                                                <a href={pat.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={pat.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {pat.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={pat.id} disabled={pat.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={pat.id} disabled={pat.isApproved} onclick={handleResubmit}>
+                                        <span>{pat.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={pat.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={pat.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasOtherGrants}>
+                    <div class="adv-section-header">Other Grants Supporting Docs ({otherGrantsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={otherGrants} for:item="doc">
+                            <li key={doc.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{doc.name}</span>
+                                        <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={doc.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{doc.metaLine}</span>
+                                            <template lwc:if={doc.hasUrl}>
+                                                <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={doc.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                        <span>{doc.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={doc.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+
+                <template lwc:if={hasPreviousDbtGrants}>
+                    <div class="adv-section-header">DBT IA Grants Supporting Docs ({previousDbtGrantsCountLabel})</div>
+                    <ul class="adv-list">
+                        <template for:each={previousDbtGrants} for:item="doc">
+                            <li key={doc.id} class="adv-list-item">
+                                <div class="adv-list-item-body">
+                                    <div class="adv-list-item-heading">
+                                        <span class="adv-doc-name">{doc.name}</span>
+                                        <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                    </div>
+                                    <template lwc:if={doc.showMeta}>
+                                        <div class="adv-doc-meta">
+                                            <span>{doc.metaLine}</span>
+                                            <template lwc:if={doc.hasUrl}>
+                                                <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                    title="View" aria-label="View">
+                                                    <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                </a>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:if={doc.reasonText}>
+                                        <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                    </template>
+                                </div>
+                                <div class="adv-row-actions">
+                                    <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                        <span>Approve</span>
+                                    </button>
+                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                        data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                        <span>{doc.resubmitLabel}</span>
+                                    </button>
+                                </div>
+                                <template lwc:if={doc.isEditing}>
+                                    <div class="adv-editor">
+                                        <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                            required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                        </lightning-textarea>
+                                        <template lwc:if={draftError}>
+                                            <div class="adv-editor-error">{draftError}</div>
+                                        </template>
+                                        <div class="adv-editor-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                <span>Cancel</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                <span>Add Re-Submit</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="adv-empty-note">No documents found for this applicant.</p>
+            </template>
+        </template>
+
+        <div class="adv-footer">
+            <button type="button" class="adv-action-btn adv-action-btn_resubmit adv-footer-btn"
+                disabled={notifyDisabled} onclick={handleNotifyApplicant}>
+                <span>{notifyLabel}</span>
+            </button>
+            <button type="button" class="adv-action-btn adv-action-btn_resubmit adv-footer-btn"
+                disabled={isMoving} onclick={handleMoveToPreAward}>
+                <span>Move to Pre-Award</span>
+            </button>
+        </div>
+    </div>
+</template>

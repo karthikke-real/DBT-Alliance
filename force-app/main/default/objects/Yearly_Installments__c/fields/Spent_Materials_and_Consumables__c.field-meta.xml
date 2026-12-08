@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spent_Materials_and_Consumables__c</fullName>
+    <description>Sum of the quarters&apos; Spent - Materials and Consumables (expenses of this yearly installment whose Budget Head is Materials and Consumables).</description>
+    <label>Spent - Materials and Consumables</label>
+    <summarizedField>Quarter__c.Spent_Materials_and_Consumables__c</summarizedField>
+    <summaryForeignKey>Quarter__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

@@ -1,0 +1,35 @@
+<template>
+    <div class="cad-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cad-loading">
+                <lightning-spinner alternative-text="Loading Data Management..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cad-error" role="alert">{error}</p>
+            <button type="button" class="cad-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={loaded}>
+            <h2 class="cad-title">{heading}</h2>
+            <div class="cad-divider"></div>
+
+            <p class="cad-label">Where appropriate, detail <span class="cad-limit">(500 words)</span>:</p>
+            <ol class="cad-guidance">
+                <li>Plans for data management, curation and storage of data during and after the completion of the
+                    project.</li>
+                <li>Public deposition of data sets with repository names, method of sharing of code/software/model
+                    sets and the access (ensure its compliance with FAIR - Findable Accessible Interoperable Reusable
+                    - data principles).</li>
+                <li>When will the scientific data be made available and for how long?</li>
+                <li>Who will assume responsibility for long-term data stewardship after project completion?</li>
+                <li>Any ethical, legal, or privacy considerations that may affect data sharing.</li>
+            </ol>
+            <div class="cad-box">
+                <lightning-formatted-rich-text value={plan}></lightning-formatted-rich-text>
+            </div>
+        </template>
+    </div>
+</template>

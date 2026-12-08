@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>additional_funds_required_for_change__c</fullName>
+    <inlineHelpText>If any additional funds will be required for this change, please indicate from which head funds will be reallocated and how the originally intended work will be completed or addressed?</inlineHelpText>
+    <label>Additional funds required for change</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

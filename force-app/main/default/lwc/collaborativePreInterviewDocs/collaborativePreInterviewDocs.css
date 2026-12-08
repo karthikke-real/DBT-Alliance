@@ -1,0 +1,262 @@
+.cpi-container { position: relative; padding: 0.5rem 0; }
+
+/* Banner - same gradient/icon-chip pattern as eligibility-banner (myEligibilityChecks)
+   and cem-banner (committeeEvaluationMatrix). */
+.cpi-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+    margin-bottom: 16px;
+
+    border-radius: 0.75rem;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cpi-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 0.6rem;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.cpi-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.cpi-banner-body { flex: 1; min-width: 0; }
+
+.cpi-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cpi-banner-subtitle {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.cpi-loading { position: relative; min-height: 5rem; }
+.cpi-error { padding: 0.75rem 1rem; color: #ba0517; background: #fef1ee; border-radius: 0.25rem; }
+
+/* Accordion sections (Publications / Patents / Previous Grants / ...), styled to match the
+   maroon table-header treatment used by cem-th / cem-section-cell elsewhere in the app. */
+.cpi-accordion { margin-bottom: 0.75rem; }
+
+.cpi-accordion-section {
+    border: 1px solid #f3d9e0;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+}
+
+.cpi-accordion-section .slds-accordion__summary {
+    background: #fdf5f7;
+}
+
+.cpi-accordion-section .slds-accordion__summary-heading-control {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #5c1029;
+}
+
+.cpi-accordion-section .slds-accordion__summary-action-icon {
+    fill: #8b1e3f;
+}
+
+.cpi-empty { font-size: 0.8125rem; color: #707070; font-style: italic; }
+.cpi-scroll { overflow-x: auto; }
+.cpi-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
+
+.cpi-th {
+    background: #fdf5f7;
+    color: #5c1029;
+
+    text-align: left;
+    padding: 0.65rem 1rem;
+    white-space: normal;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    border-bottom: 1px solid #f3d9e0;
+}
+
+.cpi-td {
+    padding: 0.65rem 1rem;
+    white-space: normal;
+    word-break: break-word;
+    vertical-align: top;
+    min-width: 7rem;
+
+    font-size: 0.8125rem;
+    color: #334155;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.cpi-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.5rem; }
+.cpi-added { text-align: center; min-width: 6rem; }
+
+.cpi-link {
+    color: #8b1e3f;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cpi-link:hover {
+    color: #5c1029;
+}
+/* Host Institution documents table */
+.cpi-actions { text-align: right; white-space: nowrap; }
+.cpi-action-row { display: inline-flex; align-items: center; gap: 0.375rem; }
+.cpi-editor { background: #fdf2f4; }
+.cpi-host-nfp-row { display: flex; justify-content: flex-end; gap: 0.5rem; margin: -0.25rem 0 0.75rem 0; }
+
+.cpi-host-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+
+    padding: 0.75rem 1rem;
+    border: none;
+    background: #fdf5f7;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+}
+
+.cpi-host-header-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+    flex-shrink: 0;
+}
+
+.cpi-host-header-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #5c1029;
+    white-space: nowrap;
+}
+
+.cpi-host-header-spacer {
+    flex: 1;
+}
+
+.cpi-host-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #5c1029;
+}
+
+.cpi-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+.cpi-pill_verified {
+    background: #ecf8f0;
+    color: #16633f;
+}
+
+.cpi-reason-inline {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #7a5200;
+    max-width: 16rem;
+}
+
+/* Pill-shaped action buttons - same palette as adv-action-btn (applicantDocumentsViewer):
+   green for a positive/approve outcome, maroon for everything else. Used for every button
+   in this component (row actions + footer), replacing the default lightning-button look. */
+.cpi-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 16px;
+    border: none;
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.cpi-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cpi-action-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.cpi-action-btn_approve,
+.cpi-action-btn_verified {
+    background: linear-gradient(120deg, #1b8a4c 0%, #24a45d 100%);
+    box-shadow: 0 4px 10px rgba(27, 138, 76, 0.28);
+}
+
+.cpi-action-btn_approve:hover:not(:disabled),
+.cpi-action-btn_verified:hover:not(:disabled) {
+    background: linear-gradient(120deg, #207f4a 0%, #2bb368 100%);
+    box-shadow: 0 6px 14px rgba(27, 138, 76, 0.35);
+}
+
+.cpi-action-btn_resubmit,
+.cpi-action-btn_return,
+.cpi-action-btn_notify,
+.cpi-action-btn_close,
+.cpi-action-btn_brand {
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.cpi-action-btn_resubmit:hover:not(:disabled),
+.cpi-action-btn_return:hover:not(:disabled),
+.cpi-action-btn_notify:hover:not(:disabled),
+.cpi-action-btn_close:hover:not(:disabled),
+.cpi-action-btn_brand:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.cpi-action-btn_view,
+.cpi-action-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+    box-shadow: none;
+}
+
+.cpi-action-btn_view:hover:not(:disabled),
+.cpi-action-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+.cpi-host-empty { padding: 0.75rem 1rem; }

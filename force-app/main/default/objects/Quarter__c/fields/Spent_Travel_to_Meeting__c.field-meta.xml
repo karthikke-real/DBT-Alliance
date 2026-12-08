@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spent_Travel_to_Meeting__c</fullName>
+    <description>Sum of the Amount INR of the expenses of this quarter whose Budget Head is Travel to Meeting.</description>
+    <label>Spent - Travel to Meeting</label>
+    <summarizedField>Expense__c.Amount_INR__c</summarizedField>
+    <summaryFilterItems>
+        <field>Expense__c.Budget_Head__c</field>
+        <operation>equals</operation>
+        <value>Travel to Meeting</value>
+    </summaryFilterItems>
+    <summaryFilterItems>
+        <field>Expense__c.Type__c</field>
+        <operation>equals</operation>
+        <value>Applicant</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Expense__c.Quarter__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

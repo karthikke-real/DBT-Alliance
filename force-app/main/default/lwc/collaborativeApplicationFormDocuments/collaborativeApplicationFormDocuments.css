@@ -1,0 +1,110 @@
+.cau-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cau-loading {
+    min-height: 120px;
+}
+
+.cau-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cau-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.cau-rule {
+    margin: 12px 0 20px;
+    border: none;
+    border-top: 1px solid #cbd5e1;
+}
+
+.cau-help {
+    margin: 0 0 24px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cau-rose {
+    color: #e11d48;
+}
+
+.cau-category {
+    margin-bottom: 24px;
+}
+
+.cau-heading {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cau-sub {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.cau-doc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.cau-doc-name {
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #be123c;
+}
+
+.cau-doc-view {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #be123c;
+    text-decoration: underline;
+}
+
+.cau-empty {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.cau-warn {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #b45309;
+}
+
+.cau-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

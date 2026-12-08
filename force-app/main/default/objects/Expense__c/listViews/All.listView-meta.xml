@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All</fullName>
+    <columns>NAME</columns>
+    <columns>Amount_INR__c</columns>
+    <columns>Budget_Head__c</columns>
+    <columns>Commitment_Status__c</columns>
+    <columns>Employer_Contribution_NPS_PF__c</columns>
+    <columns>Expense_Date__c</columns>
+    <columns>Expense_Category__c</columns>
+    <columns>Quarter__c</columns>
+    <columns>Proposal__c</columns>
+    <columns>Quarterly_Master__c</columns>
+    <columns>Payment_Mode__c</columns>
+    <columns>Vendor_Name__c</columns>
+    <columns>Invoice_Date__c</columns>
+    <filterScope>Everything</filterScope>
+    <label>All</label>
+</ListView>
