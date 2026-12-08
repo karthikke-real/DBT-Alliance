@@ -1,0 +1,148 @@
+<template>
+    <div class="fmr-page">
+        <div class="fmr-banner">
+            <div class="fmr-banner-icon">
+                <lightning-icon icon-name="utility:approval" alternative-text="Review" size="small"></lightning-icon>
+            </div>
+            <div class="fmr-banner-text">
+                <div class="fmr-banner-title">
+                    Yearly Installments - Finance Manager Review
+                    <template lwc:if={proposalNumber}>
+                        <span class="fmr-banner-id">{proposalNumber}</span>
+                    </template>
+                </div>
+                <div class="fmr-banner-subtitle">All yearly installments of this proposal. Only the ones reviewed by the Financial Officer can be decided; the others are locked.</div>
+            </div>
+            <button type="button" class="fmr-banner-close" title="Close" aria-label="Close" onclick={handleClose}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="fmr-loading">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <template lwc:if={error}>
+                <div class="fmr-error" role="alert">{error}</div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="fmr-empty">
+                    <div class="fmr-empty-title">No yearly installments</div>
+                    <div class="fmr-empty-text">This proposal has no yearly installments yet.</div>
+                </div>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <template lwc:if={showApproveAll}>
+                    <div class="fmr-toolbar">
+                        <button type="button" class="fmr-btn fmr-btn_secondary" disabled={approveAllDisabled}
+                            title="Approve every yearly installment in the table" onclick={handleApproveAll}>
+                            <span>Approve All</span>
+                        </button>
+                    </div>
+                </template>
+                <div class="fmr-table-wrap">
+                <table class="fmr-table">
+                    <thead>
+                        <tr>
+                            <th class="fmr-th">Name</th>
+                            <th class="fmr-th">Name (Period)</th>
+                            <th class="fmr-th">Year Number</th>
+                            <th class="fmr-th">Start Date</th>
+                            <th class="fmr-th">End Date</th>
+                            <th class="fmr-th fmr-th_amount">Amount Approved</th>
+                            <th class="fmr-th fmr-th_amount">Revised Amount</th>
+                            <th class="fmr-th fmr-th_input">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={tableRows} for:item="row">
+                            <tr key={row.id} class={row.rowClass}>
+                                <td class="fmr-td">{row.name}</td>
+                                <td class="fmr-td">{row.nameFormula}</td>
+                                <td class="fmr-td">{row.yearNumber}</td>
+                                <td class="fmr-td">{row.startLabel}</td>
+                                <td class="fmr-td">{row.endLabel}</td>
+                                <td class="fmr-td fmr-td_amount">{row.approvedLabel}</td>
+                                <td class="fmr-td fmr-td_amount">{row.revisedLabel}</td>
+                                <td class="fmr-td">
+                                    <template lwc:if={row.locked}>
+                                        <span class={row.lockedClass}>{row.lockedLabel}</span>
+                                        <template lwc:if={row.reason}>
+                                            <div class="fmr-reason-note"><span class="fmr-reason-text" title={row.reason}>{row.reason}</span></div>
+                                        </template>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-combobox class="fmr-status" variant="label-hidden" label="Status" data-id={row.id}
+                                            options={statusOptions} value={row.status} placeholder="Select..."
+                                            onchange={handleStatusChange} disabled={row.statusDisabled}></lightning-combobox>
+                                        <template lwc:if={row.showReason}>
+                                            <div class="fmr-reason-note">
+                                                <span class="fmr-reason-text" title={row.reason}>{row.reason}</span>
+                                                <button type="button" class="fmr-link-btn" data-id={row.id}
+                                                    onclick={handleEditReason}>Edit</button>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                </div>
+
+                <template lwc:if={showValidation}>
+                    <div class="fmr-warning">
+                        <lightning-icon icon-name="utility:warning" size="x-small" class="fmr-warning-icon"></lightning-icon>
+                        <span>{validationMessage}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={hasLocked}>
+                    <div class="fmr-note">Rows that are not waiting for the Finance Manager are locked and cannot be changed.</div>
+                </template>
+
+                <div class="fmr-footer">
+                    <button type="button" class="fmr-btn fmr-btn_primary" disabled={submitDisabled} onclick={handleSubmit}>
+                        <span>Submit</span>
+                    </button>
+                </div>
+            </template>
+        </template>
+
+        <!-- REASON DIALOG (Re-Evaluate) - click outside or Esc to cancel -->
+        <template lwc:if={hasReasonDialog}>
+            <div class="fmr-overlay" onclick={handleReasonCancel} onkeydown={handleReasonKeydown} role="presentation">
+                <div class="fmr-dialog" role="dialog" aria-modal="true" aria-label={reasonTitle} tabindex="-1"
+                    onclick={stopClick}>
+                    <div class="fmr-dialog-header">
+                        <div class="fmr-dialog-title">{reasonTitle}</div>
+                        <button type="button" class="fmr-dialog-close" title="Close" onclick={handleReasonCancel}>×</button>
+                    </div>
+                    <div class="fmr-dialog-body">
+                        <div class="fmr-dialog-hint">Tell the Financial Officer what needs to be corrected.</div>
+                        <lightning-textarea label="Reason" required maxlength="255" value={reasonText}
+                            placeholder="Enter the reason..." onchange={handleReasonInput}></lightning-textarea>
+                        <template lwc:if={reasonError}>
+                            <div class="fmr-form-error" role="alert">{reasonError}</div>
+                        </template>
+                    </div>
+                    <div class="fmr-dialog-footer">
+                        <button type="button" class="fmr-btn fmr-btn_secondary" onclick={handleReasonCancel}>
+                            <span>Cancel</span>
+                        </button>
+                        <button type="button" class="fmr-btn fmr-btn_primary" onclick={handleReasonConfirm}>
+                            <span>Confirm</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

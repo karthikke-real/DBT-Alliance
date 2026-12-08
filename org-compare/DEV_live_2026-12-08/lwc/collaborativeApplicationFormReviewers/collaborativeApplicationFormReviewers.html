@@ -1,0 +1,100 @@
+<template>
+    <div class="car-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative car-loading">
+                <lightning-spinner alternative-text="Loading Reviewers..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="car-error" role="alert">{error}</p>
+            <button type="button" class="car-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="car-title">{heading}</h2>
+            <hr class="car-rule" />
+
+            <section class="car-section">
+                <h3 class="car-heading">Potential Reviewers<span class="car-required">*</span></h3>
+                <div class="car-table-wrap">
+                    <table class="car-table">
+                        <thead>
+                            <tr>
+                                <th>Sr No.</th>
+                                <th>Potential Reviewer Full Name</th>
+                                <th>Email Address</th>
+                                <th>Affiliation</th>
+                                <th>Area of expertise</th>
+                                <th>Reason for being appropriate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={potentialRows} for:item="row">
+                                <tr key={row.key}>
+                                    <td class="car-center">{row.number}</td>
+                                    <td>{row.name}</td>
+                                    <td>{row.email}</td>
+                                    <td>{row.affiliation}</td>
+                                    <td>{row.expertise}</td>
+                                    <td>{row.reason}</td>
+                                </tr>
+                            </template>
+                            <template lwc:if={noPotential}>
+                                <tr>
+                                    <td colspan="6" class="car-empty">No potential reviewers have been added.</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="car-check">
+                <span class={boxClass}>
+                    <template lwc:if={wantsRestricted}>&#10003;</template>
+                </span>
+                <span>I want to add a restricted reviewer <span class="car-limit">(up to 3 entries)</span></span>
+            </div>
+
+            <template lwc:if={wantsRestricted}>
+                <section class="car-section">
+                    <h3 class="car-heading">Restricted reviewer: [optional question]</h3>
+                    <div class="car-table-wrap">
+                        <table class="car-table">
+                            <thead>
+                                <tr>
+                                    <th>Restricted Reviewer</th>
+                                    <th>Full Name</th>
+                                    <th>Email Address</th>
+                                    <th>Affiliation</th>
+                                    <th>Area of expertise</th>
+                                    <th>Reason for restriction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={restrictedRows} for:item="row">
+                                    <tr key={row.key}>
+                                        <td class="car-center">{row.number}</td>
+                                        <td>{row.name}</td>
+                                        <td>{row.email}</td>
+                                        <td>{row.affiliation}</td>
+                                        <td>{row.expertise}</td>
+                                        <td>{row.reason}</td>
+                                    </tr>
+                                </template>
+                                <template lwc:if={noRestricted}>
+                                    <tr>
+                                        <td colspan="6" class="car-empty">No restricted reviewers have been added.
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

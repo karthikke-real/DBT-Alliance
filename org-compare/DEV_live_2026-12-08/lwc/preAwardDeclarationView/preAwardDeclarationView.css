@@ -1,0 +1,609 @@
+/* Mirrors reactproject/src/pages/preAward/preAwardUi.jsx as closely as SLDS/LWC allows -
+   same page background, card radius/shadow, FactGrid style, badge/chip colors. This page uses
+   the React portal's own rose palette (#B21F52), not this app's maroon (#8b1e3f) house style,
+   because the point of this view is to look like the page it mirrors. */
+
+.pad-page {
+    background: #f8fafc;
+    padding: 24px;
+    border-radius: 0.75rem;
+}
+
+.pad-container { position: relative; }
+
+.pad-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #b21f52;
+    margin-bottom: 6px;
+}
+
+.pad-eyebrow lightning-icon {
+    --slds-c-icon-color-foreground-default: #94a3b8;
+}
+
+.pad-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #0f172a;
+    margin: 0;
+}
+
+.pad-subtitle {
+    margin: 6px 0 20px;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #64748b;
+    max-width: 48rem;
+}
+
+.pad-loading { position: relative; min-height: 5rem; }
+.pad-error { padding: 0.75rem 1rem; color: #ba0517; background: #fef1ee; border-radius: 0.5rem; }
+
+.pad-sections { display: flex; flex-direction: column; gap: 18px; }
+
+.pad-section {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.pad-section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px 16px;
+}
+
+.pad-section-headline { flex: 1; min-width: 0; }
+
+.pad-section-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.pad-section-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+}
+
+.pad-applies-to {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: 0.375rem;
+    border: 1px solid #ddd6fe;
+    background: #f5f3ff;
+    color: #6d28d9;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.pad-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.pad-chip_done { border-color: #a7f3d0; background: #ecfdf5; color: #047857; }
+.pad-chip_pending { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
+
+.pad-chip lightning-icon {
+    --slds-c-icon-color-foreground-default: currentColor;
+}
+
+.pad-section-body { padding: 0 24px 22px; }
+
+.pad-fact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    padding: 16px 20px;
+}
+
+@media (min-width: 48rem) {
+    .pad-fact-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.pad-fact { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.pad-fact_wide { grid-column: 1 / -1; }
+
+.pad-fact-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+}
+
+.pad-fact-value {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #0f172a;
+    word-break: break-word;
+}
+
+.pad-empty { font-size: 0.8125rem; color: #64748b; font-style: italic; }
+.pad-scroll { overflow-x: auto; margin-bottom: 0.75rem; border-radius: 0.75rem; border: 1px solid #e2e8f0; }
+.pad-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8125rem; }
+
+.pad-th {
+    background: #f8fafc;
+    color: #475569;
+
+    text-align: left;
+    padding: 0.65rem 0.9rem;
+    white-space: normal;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.pad-th_amount { text-align: right; }
+
+.pad-td {
+    padding: 0.65rem 0.9rem;
+    white-space: normal;
+    word-break: break-word;
+    vertical-align: top;
+
+    font-size: 0.8125rem;
+    color: #0f172a;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.pad-td_amount { text-align: right; font-variant-numeric: tabular-nums; }
+.pad-td_total { font-weight: 700; color: #0f172a; background: #f8fafc; }
+
+.pad-amount_cut { color: #dc2626; font-weight: 700; }
+
+.pad-subheading {
+    margin: 16px 0 10px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #b21f52;
+}
+
+.pad-subheading:first-child { margin-top: 0; }
+
+.pad-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #b21f52;
+    text-decoration: none;
+}
+
+.pad-link:hover {
+    text-decoration: underline;
+}
+
+/* ---- Question / choice-pill rows (mirrors React's Question + ChoiceRow/ChoiceCard) ---- */
+.pad-question {
+    margin: 4px 0 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pad-choice-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pad-choice-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+.pad-choice-card_selected {
+    border-color: #b21f52;
+    background: rgba(255, 241, 242, 0.7);
+    color: #0f172a;
+}
+
+.pad-choice-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+}
+
+.pad-choice-dot_selected {
+    border-color: #b21f52;
+}
+
+.pad-choice-dot_selected::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b21f52;
+}
+
+/* ---- Read-only "input box" look for answer fields (mirrors React's TextField/TextArea) ---- */
+.pad-field-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pad-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.pad-input-grid_wide { grid-column: 1 / -1; }
+
+.pad-input-box {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    width: 100%;
+    border-radius: 0.5rem;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    padding: 0 14px;
+    font-size: 0.8125rem;
+    color: #0f172a;
+    word-break: break-word;
+}
+
+.pad-input-box_tall {
+    min-height: 70px;
+    align-items: flex-start;
+    padding-top: 10px;
+}
+
+/* ---- Statement / checkbox rows (Time Commitment, Declaration) ---- */
+.pad-statement {
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border-radius: 0.5rem;
+    background: #fff1f3;
+    color: #9f1239;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.pad-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: #1e293b;
+}
+
+.pad-checkbox-row_spaced { margin-top: 16px; }
+
+.pad-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    width: 16px;
+    height: 16px;
+    border-radius: 0.25rem;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+}
+
+.pad-checkbox_checked {
+    border-color: #b21f52;
+    background: #b21f52;
+}
+
+.pad-checkbox_checked::after {
+    content: '\2713';
+    color: #ffffff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---- Declaration box (Section 5's "no changes" / "current status" confirm) ---- */
+.pad-declaration-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 0.75rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.pad-declaration-title {
+    margin: 0 0 4px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.pad-declaration-text {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+/* ---- Section footer (mirrors React's SectionSave) ---- */
+.pad-section-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.pad-footer-note {
+    margin: 0;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #64748b;
+}
+
+.pad-footer-note-inline {
+    margin: 10px 0 0;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: #64748b;
+}
+
+.pad-submitted-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 8px 18px;
+    border-radius: 0.5rem;
+    background: rgba(178, 31, 82, 0.55);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pad-ghost-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ---- Other Fellowships & Grants: record list (mirrors React's card list, not a table) ---- */
+.pad-funding-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.pad-funding-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.65rem;
+    padding: 12px 16px;
+    background: #ffffff;
+}
+
+.pad-funding-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.pad-funding-name {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.pad-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    border: 1px solid;
+}
+
+.pad-pill_type { border-color: #bfdbfe; background: #eff6ff; color: #1d4ed8; }
+.pad-pill_status { border-color: #fde68a; background: #fffbeb; color: #b45309; }
+.pad-pill_status_muted { border-color: #fed7aa; background: #fff7ed; color: #c2410c; }
+.pad-pill_bucket { margin-left: auto; border-color: #e2e8f0; background: #f8fafc; color: #64748b; }
+
+.pad-funding-sub {
+    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.pad-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding-top: 1rem;
+}
+
+/* ---- Buttons - same pill/gradient treatment used across the app's other action popups
+   (e.g. proposalBudgetRevisionAction's .bra-btn), in this page's own rose house colour. ---- */
+.pad-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pad-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.pad-btn-icon {
+    --slds-c-icon-color-foreground-default: currentColor;
+}
+
+.pad-btn_primary {
+    border: none;
+    background: linear-gradient(120deg, #9a1b47 0%, #b21f52 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(178, 31, 82, 0.28);
+}
+
+.pad-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #a81e4e 0%, #c22a5d 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(178, 31, 82, 0.35);
+}
+
+.pad-btn_secondary {
+    background: #ffffff;
+    color: #b21f52;
+    border: 1px solid #f0b8cb;
+}
+
+.pad-btn_secondary:hover:not(:disabled) {
+    border-color: #b21f52;
+    background: #fff1f3;
+}
+
+/* ---- Confirm popup - mirrors myEligibilityChecks' own .myec-confirm-modal look (centered card,
+   icon, title, text, footer buttons) in this page's rose house colour. ---- */
+.pad-confirm-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9000;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.pad-confirm-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9001;
+
+    width: 90%;
+    max-width: 22rem;
+    padding: 28px 24px 22px;
+
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.25);
+    text-align: center;
+}
+
+.pad-confirm-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 14px;
+
+    border-radius: 50%;
+    background: #fff1f3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pad-confirm-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #b21f52;
+}
+
+.pad-confirm-title {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.pad-confirm-text {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #475569;
+}
+
+.pad-confirm-footer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Shown under the buttons once the documents have been returned. */
+.pad-returned-note {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    border: 1px solid #fcd9a8;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}

@@ -1,0 +1,319 @@
+/* Styling mirrors the applicant portal's MCG workspace (rose / slate palette). */
+
+.caf-container {
+    padding: 20px;
+    background: #ffffff;
+}
+
+.caf-loading {
+    min-height: 120px;
+}
+
+.caf-error {
+    padding: 16px;
+    color: #be123c;
+    font-size: 13px;
+}
+
+/* ---------------- header ---------------- */
+
+.caf-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.caf-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.caf-proposal-badge {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff1f2;
+    color: #8b1e3f;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---------------- layout ---------------- */
+
+.caf-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+    align-items: start;
+}
+
+@media (max-width: 1023px) {
+    .caf-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------------- sidebar ---------------- */
+
+.caf-sidebar {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.caf-step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.caf-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.caf-step:hover {
+    background: #f8fafc;
+}
+
+.caf-step_active {
+    border-color: #fecdd3;
+    background: #fff1f2;
+    color: #be123c;
+}
+
+.caf-step_active:hover {
+    background: #ffe4e6;
+}
+
+.caf-step-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+
+    color: #475569;
+    font-size: 11px;
+}
+
+.caf-step-badge_active {
+    border-color: #be123c;
+    background: #be123c;
+    color: #ffffff;
+}
+
+/* ---------------- main card ---------------- */
+
+.caf-main {
+    min-width: 0;
+}
+
+.caf-card {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+.caf-card-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.caf-divider {
+    height: 1px;
+    width: 100%;
+    margin: 12px 0 16px;
+    background: #e2e8f0;
+}
+
+.caf-field {
+    margin-bottom: 24px;
+}
+
+.caf-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.caf-limit {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.caf-required {
+    color: #e11d48;
+}
+
+.caf-help {
+    margin: 12px 0 8px;
+    font-size: 12px;
+    color: #475569;
+}
+
+/* Read-only stand-in for the React form inputs. */
+.caf-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    margin-top: 8px;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+
+    color: #334155;
+    font-size: 14px;
+    line-height: 20px;
+    word-break: break-word;
+}
+
+.caf-input_rich {
+    min-height: 120px;
+    margin-top: 0;
+    white-space: normal;
+}
+
+.caf-input_tall {
+    min-height: 180px;
+}
+
+.caf-input:empty::before {
+    content: '\2014';
+    color: #94a3b8;
+}
+
+.caf-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.caf-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    background: #ffffff;
+
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.caf-counter {
+    margin-top: 4px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.caf-help_pre {
+    white-space: pre-line;
+    line-height: 18px;
+}
+
+/* ---------------- attachments ---------------- */
+
+.caf-attachments {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.caf-subtitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.caf-attachment {
+    margin-top: 16px;
+}
+
+.caf-doc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.caf-doc-name {
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #be123c;
+}
+
+.caf-doc-view {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #be123c;
+    text-decoration: underline;
+}
+
+.caf-empty-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.caf-placeholder {
+    padding: 24px 0;
+    font-size: 14px;
+    color: #64748b;
+}
+.caf-scheme {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+}

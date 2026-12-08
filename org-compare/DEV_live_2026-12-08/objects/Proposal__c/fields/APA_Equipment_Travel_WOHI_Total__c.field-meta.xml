@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>APA_Equipment_Travel_WOHI_Total__c</fullName>
+    <description>APA Equipment Total + APA Travel to Meeting Cost Total + WOHI Allowance Total of the coordinator, recorded once when the proposal becomes Award. This is the amount deducted from the Total Approved Amount to get the Installment Base Amount. Record only for now.</description>
+    <inlineHelpText>Sum of the coordinator&apos;s Equipment Total, Travel to Meeting Cost Total and WOHI Allowance Total. Set automatically at Award; do not edit.</inlineHelpText>
+    <label>APA Equipment + Travel + WOHI Total</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

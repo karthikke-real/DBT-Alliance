@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agree_to_Comply_with_Time_Commitment__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>I confirm that I agree to comply with the time commitment requirements applicable to my India Alliance Fellowship.</inlineHelpText>
+    <label>Agree to Comply with Time Commitment</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

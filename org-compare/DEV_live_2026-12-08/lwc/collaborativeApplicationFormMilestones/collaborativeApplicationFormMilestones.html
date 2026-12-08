@@ -1,0 +1,92 @@
+<template>
+    <div class="cam-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cam-loading">
+                <lightning-spinner alternative-text="Loading milestones..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cam-error" role="alert">{error}</p>
+            <button type="button" class="cam-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:else>
+            <h2 class="cam-title">{heading}</h2>
+            <div class="cam-divider"></div>
+
+            <p class="cam-help">Describe the programme’s milestones specifying anticipated publications from
+                objectives, expected technologies, patents, large datasets, policy outputs if applicable,
+                student/postdoctoral training plans (specify numbers), and planned interdisciplinary engagement
+                activities.</p>
+
+            <!-- a. Project Milestones -->
+            <div class="cam-block">
+                <h3 class="cam-label">a. Project Milestones <span class="cam-limit">(Upto 10 Entries)</span><span
+                        class="cam-required"> *</span></h3>
+                <div class="cam-table-wrap">
+                    <table class="cam-table">
+                        <thead>
+                            <tr>
+                                <th>Milestones *</th>
+                                <th>Deliverables mapped to the objective</th>
+                                <th>Start Date *</th>
+                                <th>End Date *</th>
+                                <th>Location expected to deliver the milestone/outcome</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={rows} for:item="row">
+                                <tr key={row.key}>
+                                    <td>{row.milestone}</td>
+                                    <td class="cam-td_wrap">
+                                        <lightning-formatted-rich-text value={row.deliverable}>
+                                        </lightning-formatted-rich-text>
+                                    </td>
+                                    <td>{row.startDate}</td>
+                                    <td>{row.endDate}</td>
+                                    <td>{row.location}</td>
+                                </tr>
+                            </template>
+                            <template lwc:if={noRows}>
+                                <tr>
+                                    <td colspan="5" class="cam-empty">No milestones added.</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+                <template lwc:if={limitReached}>
+                    <p class="cam-note">Maximum of 10 milestones reached.</p>
+                </template>
+            </div>
+
+            <!-- b. Gantt Chart -->
+            <div class="cam-block">
+                <h3 class="cam-label">b. Gantt Chart (Create Gantt chart)<span class="cam-required"> *</span></h3>
+                <p class="cam-help">Outline project milestones, deliverables mapped to objectives, timelines for
+                    regulatory or ethical approvals, and the location/institution responsible for each work package.
+                </p>
+                <p class="cam-help">Consider time required for regulatory approval, recruitment of staff etc. This
+                    chart will be used as a reference for mapping progress for the duration of the project, if
+                    approved for funding.</p>
+                <c-project-milestone-gantt milestones={ganttMilestones} years-to-show={ganttYears}>
+                </c-project-milestone-gantt>
+            </div>
+
+            <!-- c. Risk Mitigation (CCG only) -->
+            <template lwc:if={showRiskMitigation}>
+                <div class="cam-block">
+                    <h3 class="cam-label">c. Risk Mitigation and Alternative Strategies <span
+                            class="cam-limit">(300 words)</span></h3>
+                    <p class="cam-help">Identify the key scientific and operational risks and outline the
+                        corresponding mitigation measures and alternative strategies.</p>
+                    <div class="cam-box">
+                        <lightning-formatted-rich-text value={riskMitigation}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

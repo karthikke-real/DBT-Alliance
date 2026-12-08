@@ -1,0 +1,408 @@
+.adv-container {
+    padding: 0;
+}
+
+/* ================================================================
+   BANNER - copied from grantsManagerResponseItems' .gmr-banner, the
+   same gradient banner every eligibility-check child component uses.
+   ================================================================ */
+
+.adv-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    height: 88px;
+    padding: 0 20px;
+
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    margin-bottom: 16px;
+}
+
+.adv-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.adv-banner-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+.adv-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.adv-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.adv-banner-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.adv-banner-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.adv-banner-art {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.adv-banner-art lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ================================================================
+   SECTION HEADER - copied from grantsManagerResponseItems' .gmr-section-header
+   ================================================================ */
+
+.adv-section-header {
+    padding: 8px 12px;
+
+    background: #fdf5f7;
+    color: #5c1029;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+
+    border-radius: 6px;
+    margin-bottom: 4px;
+    margin-top: 16px;
+}
+
+.adv-section-header:first-of-type {
+    margin-top: 0;
+}
+
+.adv-loading {
+    position: relative;
+    min-height: 120px;
+}
+
+.adv-error {
+    color: #b91c3c;
+    font-size: 0.8125rem;
+    padding: 12px 0;
+}
+
+.adv-empty-note {
+    color: #64748b;
+    font-size: 0.8125rem;
+    padding: 12px 0;
+}
+
+.adv-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.adv-list-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 12px;
+    border-bottom: 1px solid #f5f6f8;
+}
+
+.adv-list-item:last-child {
+    border-bottom: none;
+}
+
+.adv-list-item-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.adv-list-item-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.adv-doc-name {
+    font-size: 0.8125rem;
+    color: #172554;
+    font-weight: 600;
+}
+
+.adv-doc-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+/* Eye icon after the file name - opens the document in a new tab. */
+.adv-view-icon {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    cursor: pointer;
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.adv-view-icon:hover {
+    --slds-c-icon-color-foreground-default: #6c1730;
+}
+
+.adv-view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: #8b1e3f;
+    color: #ffffff;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.adv-view-link lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* Row actions (View / Approve / Re-Submit) - small versions of
+   committeeEvaluationMatrix's .cem-decision-btn, same color language
+   (green = proceed, red = reject) scaled down to fit a list row. */
+.adv-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.adv-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 16px;
+    border: none;
+    border-radius: 9px;
+
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.adv-action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.adv-action-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.adv-action-btn_approve {
+    background: linear-gradient(120deg, #1b8a4c 0%, #24a45d 100%);
+    box-shadow: 0 4px 10px rgba(27, 138, 76, 0.28);
+}
+
+.adv-action-btn_approve:hover:not(:disabled) {
+    background: linear-gradient(120deg, #207f4a 0%, #2bb368 100%);
+    box-shadow: 0 6px 14px rgba(27, 138, 76, 0.35);
+}
+
+.adv-action-btn_resubmit {
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.adv-action-btn_resubmit:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+/* Status pills - mirrors the papf-status-badge pattern used across the
+   proposal review forms, extended with a couple more states for the
+   richer picklists these 4 objects use. */
+.adv-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.adv-pill_approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.adv-pill_resubmit {
+    background: #fce7ea;
+    color: #b91c3c;
+}
+
+.adv-pill_pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.adv-pill_submitted {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.adv-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f0e1e6;
+}
+
+.adv-footer-btn {
+    padding: 9px 18px;
+    font-size: 13px;
+}
+
+/* ---- Re-Submit: reason box, pending state, secondary button ---- */
+.adv-pill_pending-notify {
+    background: #fff1d6;
+    color: #8a4b00;
+    border: 1px dashed #d9a441;
+}
+
+.adv-reason {
+    margin-top: 3px;
+    font-size: 0.75rem;
+    color: #7a1a37;
+    white-space: pre-line;
+}
+
+.adv-editor {
+    flex: 0 0 100%;
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: #fdf5f7;
+    border: 1px solid #f0d3db;
+    border-radius: 8px;
+}
+
+.adv-editor-error {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #b91c3c;
+}
+
+.adv-editor-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.adv-action-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.adv-action-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.adv-note {
+    margin: 6px 12px 2px 12px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #7a5200;
+    background: #fff8e6;
+    border: 1px solid #f3dfa6;
+    border-radius: 6px;
+}
+/* ------------------------------------------------------------------ */
+/* V2: one tab per applicant (APA), named after the contact.           */
+/* ------------------------------------------------------------------ */
+.adv-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 16px;
+    border-bottom: 2px solid #f0e3e8;
+}
+
+.adv-tab {
+    padding: 8px 16px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    background: transparent;
+    color: #6b7280;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.adv-tab:hover {
+    color: #5c1029;
+}
+
+.adv-tab_active {
+    border-bottom-color: #8b1e3f;
+    color: #5c1029;
+}

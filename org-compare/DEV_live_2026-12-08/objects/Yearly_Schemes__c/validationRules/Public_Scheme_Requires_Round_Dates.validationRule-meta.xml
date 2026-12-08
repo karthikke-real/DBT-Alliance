@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Public_Scheme_Requires_Round_Dates</fullName>
+    <active>true</active>
+    <description>When Scheme Visibility is Public, Round Start Date and Round End Date are mandatory. Checked when the scheme is made Public (or created as Public) or when either Round date is changed, so older Public schemes can still be edited for other reasons.</description>
+    <errorConditionFormula>AND(
+    ISCHANGED(Scheme_Visibility__c),
+    ISPICKVAL(Scheme_Visibility__c, &quot;Public&quot;),
+    OR(
+        ISBLANK(Round_Start_Date__c),
+        ISBLANK(Round_End_Date__c)
+    )
+)</errorConditionFormula>
+    <errorMessage>Round Start Date and Round End Date are mandatory when Scheme Visibility is Public.</errorMessage>
+</ValidationRule>

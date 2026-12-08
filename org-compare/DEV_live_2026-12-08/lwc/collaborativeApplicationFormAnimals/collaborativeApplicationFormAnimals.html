@@ -1,0 +1,145 @@
+<template>
+    <div class="caa-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative caa-loading">
+                <lightning-spinner alternative-text="Loading Animal Experiments..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="caa-error" role="alert">{error}</p>
+            <button type="button" class="caa-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="caa-title">{heading}</h2>
+            <div class="caa-divider"></div>
+
+            <!-- Question 1 -->
+            <div class="caa-q">
+                <p class="caa-q-text">1. Does your proposal involve the use of animals, animal tissue, and/or
+                    non-human stem cells?<span class="caa-required">*</span></p>
+                <div class="caa-seg-group">
+                    <span class={yesClass}>
+                        <template lwc:if={yesSelected}><span>&#10003;</span></template>Yes
+                    </span>
+                    <span class={noClass}>
+                        <template lwc:if={noSelected}><span>&#10003;</span></template>No
+                    </span>
+                </div>
+                <template lwc:if={isUnanswered}>
+                    <p class="caa-note">This question has not been answered.</p>
+                </template>
+            </div>
+
+            <template lwc:if={showQuestions}>
+                <div class="caa-q">
+                    <p class="caa-q-text">Tick where appropriate. My proposal involves:<span
+                            class="caa-required">*</span></p>
+                    <div class="caa-grid caa-grid_two">
+                        <template for:each={involvesOptions} for:item="option">
+                            <div key={option.key} class={option.itemClass}>
+                                <span class={option.boxClass}>
+                                    <template lwc:if={option.checked}>&#10003;</template>
+                                </span>
+                                <span>{option.label}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <template for:each={questions} for:item="question">
+                    <div key={question.key} class="caa-q">
+
+                        <template lwc:if={question.isRadio}>
+                            <p class="caa-q-text">{question.heading}<span class="caa-required">*</span></p>
+                            <div class="caa-pair">
+                                <div class={question.yesClass}><span class={question.yesDot}></span><span>Yes</span>
+                                </div>
+                                <div class={question.noClass}><span class={question.noDot}></span><span>No</span>
+                                </div>
+                            </div>
+                        </template>
+
+                        <template lwc:if={question.isSpecies}>
+                            <p class="caa-q-text">{question.heading}<span class="caa-required">*</span></p>
+                            <div class="caa-grid caa-grid_five">
+                                <template for:each={question.options} for:item="option">
+                                    <div key={option.key} class={option.itemClass}>
+                                        <span class={option.boxClass}>
+                                            <template lwc:if={option.checked}>&#10003;</template>
+                                        </span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <template lwc:if={question.otherSelected}>
+                                <p class="caa-sub-label">What other animals are to be used?</p>
+                                <div class="caa-box">{question.otherAnimalNames}</div>
+                            </template>
+                        </template>
+
+                        <template lwc:if={question.isGrid}>
+                            <p class="caa-q-text">{question.heading}<span
+                                    class="caa-limit">{question.limitLabel}</span><span
+                                    class="caa-required">*</span></p>
+                            <div class="caa-table-wrap">
+                                <table class="caa-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="caa-col-no">Sl. No.</th>
+                                            <th>Animal Species <span class="caa-star">*</span></th>
+                                            <th>Animal Strain <span class="caa-star">*</span></th>
+                                            <th class="caa-col-group">Group<br />(Control, Experiment, For Breeding)
+                                                <span class="caa-star">*</span></th>
+                                            <th>Experiment Title <span class="caa-star">*</span></th>
+                                            <th class="caa-col-count">No. of Animals <span class="caa-star">*</span>
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={question.rows} for:item="row">
+                                            <tr key={row.key}>
+                                                <td class="caa-center">{row.number}</td>
+                                                <td>{row.species}</td>
+                                                <td>{row.strain}</td>
+                                                <td>{row.group}</td>
+                                                <td>{row.title}</td>
+                                                <td>{row.count}</td>
+                                            </tr>
+                                        </template>
+                                        <template lwc:if={question.noRows}>
+                                            <tr>
+                                                <td colspan="6" class="caa-empty">No animal entries have been added.
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+
+                        <template lwc:if={question.isPlain}>
+                            <p class="caa-q-text">{question.heading}<span
+                                    class="caa-limit">{question.limitLabel}</span><span
+                                    class="caa-required">*</span></p>
+                            <div class="caa-box">{question.value}</div>
+                        </template>
+
+                        <template lwc:if={question.isRich}>
+                            <p class="caa-q-text">{question.heading}<span
+                                    class="caa-limit">{question.limitLabel}</span><span
+                                    class="caa-required">*</span></p>
+                            <div class="caa-box caa-box_rich">
+                                <lightning-formatted-rich-text value={question.value}>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

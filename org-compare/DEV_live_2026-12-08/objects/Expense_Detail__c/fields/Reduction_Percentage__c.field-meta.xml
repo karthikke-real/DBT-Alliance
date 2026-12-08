@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reduction_Percentage__c</fullName>
+    <description>How much the Grant Team reduced the Approved Amount from the Requested Amount, as a percentage. (1 - Approved_Amount__c / Requested_Amount__c) * 100.</description>
+    <inlineHelpText>Percentage the Approved Amount was reduced below the Requested Amount for this budget head.</inlineHelpText>
+    <label>Reduction Percentage</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

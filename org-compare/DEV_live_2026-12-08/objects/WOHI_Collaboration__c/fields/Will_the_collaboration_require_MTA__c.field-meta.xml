@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Will_the_collaboration_require_MTA__c</fullName>
+    <inlineHelpText>Will the collaboration require Material Transfer Agreement(MTA)?</inlineHelpText>
+    <label>Will the collaboration require MTA?</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

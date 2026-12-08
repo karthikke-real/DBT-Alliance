@@ -1,0 +1,89 @@
+<template>
+    <div class="cap-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cap-loading">
+                <lightning-spinner alternative-text="Loading Programme Integration..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cap-error" role="alert">{error}</p>
+            <button type="button" class="cap-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cap-title">6. Programme Integration</h2>
+            <div class="cap-divider"></div>
+
+            <template for:each={fieldsBeforeTable} for:item="field">
+                <div key={field.key} class="cap-field">
+                    <label class="cap-label">{field.heading} <span class="cap-limit">{field.limitLabel}</span><span
+                            class="cap-required">*</span></label>
+                    <p class="cap-help">{field.help}</p>
+                    <div class="cap-input cap-input_rich">
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+
+            <!-- d. Defined roles for investigators -->
+            <div class="cap-field">
+                <h3 class="cap-label">d. Defined roles for investigators<span class="cap-required">*</span></h3>
+                <p class="cap-note">Investigators are loaded from Research Team. Update team membership there.</p>
+                <div class="cap-table-wrap">
+                    <table class="cap-table">
+                        <thead>
+                            <tr>
+                                <th class="cap-col-type"><span class="slds-assistive-text">Investigator type</span>
+                                </th>
+                                <th class="cap-col-name">Name</th>
+                                <th class="cap-col-role">Role in the project <span class="cap-th-limit">(50
+                                        words)</span></th>
+                                <th class="cap-col-link">Link to objectives <span class="cap-th-limit">(25
+                                        words)</span></th>
+                                <th class="cap-col-hours">No of hours/week</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={investigators} for:item="investigator">
+                                <tr key={investigator.key}>
+                                    <td><span class="cap-type">{investigator.typeLabel}</span></td>
+                                    <td class="cap-center">{investigator.name}</td>
+                                    <td>
+                                        <lightning-formatted-rich-text value={investigator.role}>
+                                        </lightning-formatted-rich-text>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-rich-text value={investigator.objectives}>
+                                        </lightning-formatted-rich-text>
+                                    </td>
+                                    <td class="cap-center">{investigator.hours}</td>
+                                </tr>
+                            </template>
+                            <template lwc:if={noInvestigators}>
+                                <tr>
+                                    <td colspan="5" class="cap-empty">No investigators have been added.</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <template for:each={fieldsAfterTable} for:item="field">
+                <div key={field.key} class="cap-field">
+                    <label class="cap-label">{field.heading} <span class="cap-limit">{field.limitLabel}</span><span
+                            class="cap-required">*</span></label>
+                    <template lwc:if={field.help}>
+                        <p class="cap-help">{field.help}</p>
+                    </template>
+                    <div class="cap-input cap-input_rich">
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

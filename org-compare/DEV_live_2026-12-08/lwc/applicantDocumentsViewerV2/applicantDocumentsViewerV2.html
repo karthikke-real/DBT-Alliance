@@ -1,0 +1,136 @@
+<template>
+    <div class="adv-container">
+
+        <!-- ================================================= -->
+        <!-- BANNER - same as applicantDocumentsViewer -->
+        <!-- ================================================= -->
+        <div class="adv-banner">
+            <div class="adv-banner-icon">
+                <lightning-icon icon-name="utility:file" alternative-text="Verify Docs" size="small"></lightning-icon>
+            </div>
+            <div class="adv-banner-text">
+                <div class="adv-banner-title">Verify Docs</div>
+                <div class="adv-banner-subtitle">Host institution and proposal documents, plus the CV, publications
+                    and patents of each applicant.</div>
+            </div>
+            <div class="adv-banner-art" aria-hidden="true">
+                <lightning-icon icon-name="utility:preview" size="large"></lightning-icon>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="adv-loading">
+                <lightning-spinner alternative-text="Loading documents" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="adv-error">{error}</div>
+        </template>
+
+        <template lwc:else>
+            <template lwc:if={hasAnyDocuments}>
+                <template for:each={sections} for:item="section">
+                    <div key={section.key}>
+
+                        <!-- one tab per applicant (APA), named after the contact -->
+                        <template lwc:if={section.isTabBar}>
+                            <div class="adv-tabs" role="tablist">
+                                <template for:each={section.tabs} for:item="tab">
+                                    <button key={tab.key} type="button" role="tab" class={tab.className}
+                                        aria-selected={tab.selected} data-key={tab.key}
+                                        onclick={handleSelectApplicantTab}>{tab.label}</button>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template lwc:if={section.isEmptyNote}>
+                            <p class="adv-empty-note">No documents found for this applicant.</p>
+                        </template>
+
+                        <template lwc:if={section.isSection}>
+                            <div class="adv-section-header">{section.title} ({section.countLabel})</div>
+
+                            <template lwc:if={section.showHostNote}>
+                                <div class="adv-note">
+                                    <strong>Note:</strong> a "documents re-submitted" notification to the Grants Members is <strong>not implemented</strong> for Host institution documents.
+                                    They belong to the institution, not to one proposal, so it cannot be told which proposal was affected.
+                                    A Resubmit_Proposal__c lookup on Account_Document__c, set by Notify Applicant, would be needed so the notification can name the right proposal.
+                                </div>
+                            </template>
+
+                            <ul class="adv-list">
+                                <template for:each={section.rows} for:item="doc">
+                                    <li key={doc.id} class="adv-list-item">
+                                        <div class="adv-list-item-body">
+                                            <div class="adv-list-item-heading">
+                                                <span class="adv-doc-name">{doc.name}</span>
+                                                <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                            </div>
+                                            <template lwc:if={doc.showMeta}>
+                                                <div class="adv-doc-meta">
+                                                    <span>{doc.metaLine}</span>
+                                                    <template lwc:if={doc.hasUrl}>
+                                                        <a href={doc.url} target="_blank" rel="noopener noreferrer" class="adv-view-icon"
+                                                            title="View" aria-label="View">
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                        </a>
+                                                    </template>
+                                                </div>
+                                            </template>
+                                            <template lwc:if={doc.reasonText}>
+                                                <div class="adv-reason"><strong>Reason:</strong> {doc.reasonText}</div>
+                                            </template>
+                                        </div>
+                                        <div class="adv-row-actions">
+                                            <button type="button" class="adv-action-btn adv-action-btn_approve"
+                                                data-id={doc.id} disabled={doc.isApproved} onclick={handleApprove}>
+                                                <span>Approve</span>
+                                            </button>
+                                            <button type="button" class="adv-action-btn adv-action-btn_resubmit"
+                                                data-id={doc.id} disabled={doc.isApproved} onclick={handleResubmit}>
+                                                <span>{doc.resubmitLabel}</span>
+                                            </button>
+                                        </div>
+                                        <template lwc:if={doc.isEditing}>
+                                            <div class="adv-editor">
+                                                <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                                    required maxlength="2000" value={draftReason} onchange={handleDraftChange}>
+                                                </lightning-textarea>
+                                                <template lwc:if={draftError}>
+                                                    <div class="adv-editor-error">{draftError}</div>
+                                                </template>
+                                                <div class="adv-editor-actions">
+                                                    <button type="button" class="adv-action-btn adv-action-btn_secondary" onclick={handleCancelDraft}>
+                                                        <span>Cancel</span>
+                                                    </button>
+                                                    <button type="button" class="adv-action-btn adv-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>
+                                                        <span>Add Re-Submit</span>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+                    </div>
+                </template>
+            </template>
+            <template lwc:else>
+                <p class="adv-empty-note">No documents found for this proposal.</p>
+            </template>
+        </template>
+
+        <div class="adv-footer">
+            <button type="button" class="adv-action-btn adv-action-btn_resubmit adv-footer-btn"
+                disabled={notifyDisabled} onclick={handleNotifyApplicant}>
+                <span>{notifyLabel}</span>
+            </button>
+            <button type="button" class="adv-action-btn adv-action-btn_resubmit adv-footer-btn"
+                disabled={isMoving} onclick={handleMoveToPreAward}>
+                <span>Move to Pre-Award</span>
+            </button>
+        </div>
+    </div>
+</template>

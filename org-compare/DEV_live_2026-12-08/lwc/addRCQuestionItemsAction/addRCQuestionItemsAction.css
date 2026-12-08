@@ -1,0 +1,80 @@
+.rcq-page {
+    padding: 4px 4px 0;
+}
+
+.rcq-loading {
+    position: relative;
+    height: 160px;
+}
+
+.rcq-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 4px 12px;
+}
+
+.rcq-select-all {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #3e3e3c;
+    cursor: pointer;
+}
+
+.rcq-count {
+    font-size: 0.8125rem;
+    color: #706e6b;
+}
+
+.rcq-scroll {
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.rcq-table {
+    width: 100%;
+}
+
+.rcq-th {
+    background: #fafaf9;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rcq-th_check,
+.rcq-td_check {
+    width: 36px;
+}
+
+.rcq-th_center,
+.rcq-td_center {
+    text-align: center;
+}
+
+.rcq-tr:hover {
+    background: #fff8f9;
+}
+
+.rcq-td {
+    vertical-align: top;
+}
+
+.rcq-section-number {
+    display: block;
+    font-weight: 700;
+    color: #b21f52;
+    font-size: 0.75rem;
+}
+
+.rcq-section-name {
+    display: block;
+    color: #3e3e3c;
+    font-size: 0.8125rem;
+}
+
+.rcq-footer {
+    display: flex;
+    justify-content: flex-end;
+}

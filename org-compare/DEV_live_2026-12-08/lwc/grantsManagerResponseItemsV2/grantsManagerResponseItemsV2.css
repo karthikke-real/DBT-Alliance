@@ -1,0 +1,540 @@
+.gmr-container {
+    padding: 0;
+}
+
+/* Everything scrollable (banner, table header, sections) lives in here, capped to the
+   available height - the footer below is a plain sibling, outside this box entirely, so a
+   scrolled row can never appear behind or underneath it. */
+.gmr-scroll-area {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+}
+
+/* ================================================================
+   BANNER
+   ================================================================ */
+
+.gmr-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    height: 88px;
+    padding: 0 20px;
+
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    margin-bottom: 16px;
+}
+
+.gmr-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.gmr-banner-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+.gmr-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.gmr-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.gmr-banner-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.gmr-banner-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.gmr-banner-art {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.gmr-banner-art lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ================================================================
+   TABLE HEADER
+   ================================================================ */
+
+.gmr-table-header {
+    display: grid;
+    grid-template-columns: 34px 1fr 260px 28px;
+    gap: 12px;
+
+    padding: 8px 12px;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #8b1e3f;
+}
+
+.gmr-col-question {
+    grid-column: 1 / 3;
+}
+
+.gmr-col-answer {
+    grid-column: 3 / 5;
+}
+
+/* ================================================================
+   ROWS
+   ================================================================ */
+
+.gmr-rows {
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    /* Not overflow: hidden - the Yes/No dropdown menu is absolutely positioned and needs to be
+       able to pop out below the last row without getting clipped by this container's bounds. */
+    overflow: visible;
+}
+
+.gmr-section + .gmr-section {
+    border-top: 2px solid #e2e8f0;
+}
+
+.gmr-section-header {
+    padding: 8px 12px;
+
+    background: #fdf5f7;
+    color: #5c1029;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    border-bottom: 1px solid #f3d9e0;
+}
+
+.gmr-row {
+    display: grid;
+    grid-template-columns: 34px 1fr 260px 28px;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.gmr-row:last-child {
+    border-bottom: none;
+}
+
+.gmr-row-number {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #8b1e3f;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gmr-row-question {
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.gmr-required-marker {
+    color: #d93025;
+    margin-left: 2px;
+}
+
+.gmr-row-answer {
+    width: 260px;
+}
+
+/* ================================================================
+   YES/NO DROPDOWN (replaces lightning-combobox for Boolean items)
+   ================================================================ */
+
+.gmr-dd {
+    position: relative;
+}
+
+/* opens upwards when there is no room below (last / only question in the scroll area) */
+.gmr-dd-menu.gmr-dd-menu_up {
+    top: auto;
+    bottom: calc(100% + 6px);
+}
+
+.gmr-dd-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    padding: 0 0.75rem;
+    margin: 0;
+
+    border: 1px solid #d8dde5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172554;
+
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gmr-dd-trigger:hover:not(:disabled) {
+    border-color: #8b1e3f;
+}
+
+.gmr-dd-trigger:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.gmr-dd-trigger_open {
+    border-color: #8b1e3f;
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.12);
+}
+
+.gmr-dd-trigger_invalid {
+    border-color: #ea001e;
+}
+
+.gmr-dd-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gmr-dd-placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.gmr-dd-caret {
+    --slds-c-icon-color-foreground-default: #64748b;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+
+.gmr-dd-trigger_open .gmr-dd-caret {
+    transform: rotate(180deg);
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.gmr-dd-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    max-height: 200px;
+    overflow-y: auto;
+
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+
+    border-radius: 10px;
+    border: 1px solid #eef1f6;
+
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+
+    transform-origin: top center;
+    animation: gmr-dd-open 0.16s ease-out;
+}
+
+@keyframes gmr-dd-open {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+.gmr-dd-item {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #334155;
+
+    font-size: 13px;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.gmr-dd-item:hover {
+    background: #fdf2f4;
+    color: #8b1e3f;
+}
+
+.gmr-dd-item_selected {
+    background: #8b1e3f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.gmr-dd-item_selected:hover {
+    background: #741832;
+    color: #ffffff;
+}
+
+.gmr-dd-error {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #ea001e;
+}
+
+.gmr-row-status {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gmr-row-status-filled {
+    background: #dcfce7;
+}
+
+.gmr-status-answered {
+    --slds-c-icon-color-foreground-default: #16a34a;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+.gmr-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 12px 0 4px;
+    margin-top: 8px;
+
+    /* A plain sibling of .gmr-scroll-area, not part of it - this is a real "always visible"
+       footer (no row can ever scroll behind/underneath it), not just a sticky overlay. */
+    background: #ffffff;
+    box-shadow: 0 -4px 8px -4px rgba(0, 0, 0, 0.08);
+
+    border-top: 1px solid #e5e7eb;
+}
+
+.gmr-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 18px;
+    margin: 0 0 0 10px;
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.gmr-pill-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.gmr-pill-btn:first-child {
+    margin-left: 0;
+}
+
+.gmr-pill-btn_primary {
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.gmr-pill-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.gmr-pill-btn_primary .gmr-pill-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.gmr-pill-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.gmr-pill-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.gmr-pill-btn_secondary .gmr-pill-btn-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.gmr-pill-btn_danger {
+    background: #ffffff;
+    color: #b91c1c;
+    border: 1px solid #f3b4b4;
+}
+
+.gmr-pill-btn_danger:hover:not(:disabled) {
+    border-color: #b91c1c;
+    background: #fef2f2;
+}
+
+.gmr-pill-btn_danger .gmr-pill-btn-icon {
+    --slds-c-icon-color-foreground-default: #b91c1c;
+}
+
+/* ================================================================
+   REJECT POPUP - a true fixed overlay centered on screen, so the
+   textarea and its buttons are always fully visible together with
+   no scrolling, no matter how long the checklist above is.
+   ================================================================ */
+
+.gmr-reject-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9001;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.gmr-reject-modal {
+    width: 480px;
+    max-width: calc(100vw - 32px);
+
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.gmr-conflict-note {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    border-left: 4px solid #b45309;
+    border-radius: 6px;
+    background: #fef3c7;
+    color: #78350f;
+    font-size: 13px;
+}
+
+.gmr-reject-modal-header {
+    padding: 16px 20px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #3f3d56;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.gmr-reject-modal-body {
+    padding: 16px 20px;
+}
+
+.gmr-reject-textarea {
+    width: 100%;
+    min-height: 96px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.gmr-reject-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding: 12px 20px 16px;
+}

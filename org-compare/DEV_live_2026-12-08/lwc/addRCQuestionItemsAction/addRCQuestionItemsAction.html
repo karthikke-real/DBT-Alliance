@@ -1,0 +1,80 @@
+<template>
+    <lightning-card>
+        <div class="rcq-page">
+            <template lwc:if={isLoading}>
+                <div class="rcq-loading">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <template lwc:if={noSchemeItem}>
+                    <div class="slds-text-align_center slds-p-around_medium">
+                        No Sub-Scheme found on this Yearly Scheme.
+                    </div>
+                </template>
+
+                <template lwc:elseif={noQuestionRecords}>
+                    <div class="slds-text-align_center slds-p-around_medium">
+                        No active Peer Reviewer &amp; Committee Questions found for this Sub-Scheme.
+                    </div>
+                </template>
+
+                <template lwc:else>
+                    <div class="rcq-toolbar">
+                        <label class="rcq-select-all">
+                            <input type="checkbox" checked={selectAll} onchange={handleSelectAll} disabled={isSaving} />
+                            <span>Select All</span>
+                        </label>
+                        <span class="rcq-count">{questionsTabLabel}</span>
+                    </div>
+
+                    <div class="rcq-scroll">
+                        <table class="slds-table slds-table_cell-buffer slds-table_bordered rcq-table">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th class="rcq-th rcq-th_check"></th>
+                                    <th class="rcq-th">Section</th>
+                                    <th class="rcq-th">Question</th>
+                                    <th class="rcq-th">Type</th>
+                                    <th class="rcq-th rcq-th_center">Required</th>
+                                    <th class="rcq-th">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={questionRecords} for:item="row">
+                                    <tr key={row.Id} class="rcq-tr">
+                                        <td class="rcq-td rcq-td_check">
+                                            <input type="checkbox" checked={row.selected} data-id={row.Id}
+                                                onchange={handleRowToggle} disabled={isSaving} />
+                                        </td>
+                                        <td class="rcq-td">
+                                            <span class="rcq-section-number">{row.Section_Number__c}</span>
+                                            <span class="rcq-section-name">{row.Section_Name__c}</span>
+                                        </td>
+                                        <td class="rcq-td">
+                                            <lightning-formatted-rich-text value={row.Question__c}></lightning-formatted-rich-text>
+                                        </td>
+                                        <td class="rcq-td">{row.Type__c}</td>
+                                        <td class="rcq-td rcq-td_center">
+                                            <template lwc:if={row.Required__c}>
+                                                <lightning-icon icon-name="utility:check" size="x-small" variant="success"></lightning-icon>
+                                            </template>
+                                        </td>
+                                        <td class="rcq-td">{row.Status__c}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <div slot="footer" class="rcq-footer">
+            <lightning-button variant="neutral" label="Cancel" onclick={handleCancel} disabled={isSaving}></lightning-button>
+            <lightning-button variant="brand" label="Save" onclick={handleSave} disabled={isSaving}
+                class="slds-m-left_x-small"></lightning-button>
+        </div>
+    </lightning-card>
+</template>

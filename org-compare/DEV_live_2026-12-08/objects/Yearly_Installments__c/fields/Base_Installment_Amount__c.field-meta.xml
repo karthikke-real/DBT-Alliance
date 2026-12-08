@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Base_Installment_Amount__c</fullName>
+    <description>The year&apos;s share of the proposal&apos;s Installment Base Amount (Total Approved Amount minus the APA Equipment, Travel to Meeting and WOHI Allowance totals), split equally over the grant quarters. Amount Approved For This Year = Base Installment Amount + Additional Amount Total.</description>
+    <inlineHelpText>Year&apos;s share of the Installment Base Amount, before the year&apos;s Equipment / Travel / WOHI amounts. Set automatically at Award.</inlineHelpText>
+    <label>Base Installment Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

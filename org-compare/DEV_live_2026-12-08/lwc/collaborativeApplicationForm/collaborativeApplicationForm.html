@@ -1,0 +1,248 @@
+<template>
+    <div class="caf-container">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative caf-loading">
+                <lightning-spinner alternative-text="Loading application..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="caf-error" role="alert">{error}</div>
+        </template>
+
+        <template lwc:elseif={isCcg}>
+            <c-collaborative-ccg-application-form record-id={recordId}>
+            </c-collaborative-ccg-application-form>
+        </template>
+
+        <template lwc:elseif={isCdg}>
+            <c-collaborative-cdg-application-form record-id={recordId}>
+            </c-collaborative-cdg-application-form>
+        </template>
+
+        <template lwc:elseif={hasData}>
+
+            <div class="caf-header">
+                <div class="caf-title">{pageTitle}</div>
+                <template lwc:if={proposalIdDisplay}>
+                    <span class="caf-proposal-badge">{proposalIdDisplay}</span>
+                </template>
+            </div>
+
+            <div class="caf-layout">
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="caf-sidebar">
+                    <div class="caf-step-list">
+                        <template for:each={sidebarItems} for:item="item">
+                            <button key={item.key} type="button" class={item.itemClass} data-key={item.key}
+                                onclick={handleSelectSection}>
+                                <span class={item.badgeClass}>{item.number}</span>
+                                <span class="caf-step-label">{item.label}</span>
+                            </button>
+                        </template>
+                    </div>
+                </aside>
+
+                <!-- ================= MAIN ================= -->
+                <div class="caf-main">
+                    <template lwc:if={isResearchTeamActive}>
+                        <c-collaborative-application-form-team record-id={recordId}>
+                        </c-collaborative-application-form-team>
+                    </template>
+                    <template lwc:elseif={isInvestigatorProfilesActive}>
+                        <c-collaborative-application-form-profiles record-id={recordId}>
+                        </c-collaborative-application-form-profiles>
+                    </template>
+                    <template lwc:elseif={isMilestonesActive}>
+                        <c-collaborative-application-form-milestones record-id={recordId}>
+                        </c-collaborative-application-form-milestones>
+                    </template>
+                    <template lwc:elseif={isProgrammeActive}>
+                        <c-collaborative-application-form-programme record-id={recordId}>
+                        </c-collaborative-application-form-programme>
+                    </template>
+                    <template lwc:elseif={isHumanActive}>
+                        <c-collaborative-application-form-human record-id={recordId}>
+                        </c-collaborative-application-form-human>
+                    </template>
+                    <template lwc:elseif={isAnimalsActive}>
+                        <c-collaborative-application-form-animals record-id={recordId}>
+                        </c-collaborative-application-form-animals>
+                    </template>
+                    <template lwc:elseif={isBudgetActive}>
+                        <c-collaborative-application-form-budget record-id={recordId}>
+                        </c-collaborative-application-form-budget>
+                    </template>
+                    <template lwc:elseif={isDataManagementActive}>
+                        <c-collaborative-application-form-data-management record-id={recordId}>
+                        </c-collaborative-application-form-data-management>
+                    </template>
+                    <template lwc:elseif={isDisseminationActive}>
+                        <c-collaborative-application-form-dissemination record-id={recordId}>
+                        </c-collaborative-application-form-dissemination>
+                    </template>
+                    <template lwc:elseif={isGovernanceActive}>
+                        <c-collaborative-application-form-governance record-id={recordId}>
+                        </c-collaborative-application-form-governance>
+                    </template>
+                    <template lwc:elseif={isOtherRolesActive}>
+                        <c-collaborative-application-form-other-roles record-id={recordId}>
+                        </c-collaborative-application-form-other-roles>
+                    </template>
+                    <template lwc:elseif={isCollaborationActive}>
+                        <c-collaborative-application-form-collaboration record-id={recordId}>
+                        </c-collaborative-application-form-collaboration>
+                    </template>
+                    <template lwc:elseif={isReviewersActive}>
+                        <c-collaborative-application-form-reviewers record-id={recordId}>
+                        </c-collaborative-application-form-reviewers>
+                    </template>
+                    <template lwc:elseif={isDocumentsActive}>
+                        <c-collaborative-application-form-documents record-id={recordId}>
+                        </c-collaborative-application-form-documents>
+                    </template>
+                    <template lwc:elseif={isDeclarationsActive}>
+                        <c-collaborative-application-form-declarations record-id={recordId}>
+                        </c-collaborative-application-form-declarations>
+                    </template>
+                    <template lwc:else>
+                    <div class="caf-card">
+
+                        <template lwc:if={isProjectSummaryActive}>
+                            <div class="caf-card-title">1. Project Summary</div>
+                            <div class="caf-divider"></div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">a. Project Title<span class="caf-required">*</span></label>
+                                <div class="caf-input">{projectTitle}</div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">b. Provide a summary of the proposed research highlighting the
+                                    following elements in the order given below.
+                                    <span class="caf-limit">(400 words)</span><span class="caf-required">*</span>
+                                </label>
+                                <p class="caf-help">Summarise the problem statement, central research question,
+                                    relevance, anticipated impact, and participating investigators.</p>
+                                <div class="caf-input caf-input_rich caf-input_tall">
+                                    <lightning-formatted-rich-text value={researchSummary}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">c. Summary of the proposed research for non-specialist
+                                    audience.
+                                    <span class="caf-limit">(200 words)</span><span class="caf-required">*</span>
+                                </label>
+                                <div class="caf-input caf-input_rich">
+                                    <lightning-formatted-rich-text value={nonSpecialistSummary}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">d. Keywords (Provide 6)<span
+                                        class="caf-required">*</span></label>
+                                <template lwc:if={hasKeywords}>
+                                    <div class="caf-chip-row">
+                                        <template for:each={keywordChips} for:item="chip">
+                                            <span key={chip.key} class="caf-chip">{chip.label}</span>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <div class="caf-input"></div>
+                                </template>
+                                <div class="caf-counter">{keywordCountLabel}</div>
+                            </div>
+                        </template>
+
+                        <template lwc:elseif={isResearchProposalActive}>
+                            <div class="caf-card-title">2. Research Proposal</div>
+                            <div class="caf-divider"></div>
+
+                            <template lwc:if={isResearchLoading}>
+                                <div class="slds-is-relative caf-loading">
+                                    <lightning-spinner alternative-text="Loading Research Proposal..." size="small">
+                                    </lightning-spinner>
+                                </div>
+                            </template>
+                            <template lwc:elseif={researchError}>
+                                <div class="caf-error" role="alert">{researchError}</div>
+                            </template>
+                            <template lwc:elseif={hasResearchData}>
+
+                                <template for:each={researchFieldsTop} for:item="field">
+                                    <div key={field.key} class="caf-field">
+                                        <label class="caf-label">{field.label}
+                                            <span class="caf-limit">{field.limitLabel}</span><span
+                                                class="caf-required">*</span></label>
+                                        <p class="caf-help caf-help_pre">{field.help}</p>
+                                        <div class="caf-input caf-input_rich caf-input_tall">
+                                            <lightning-formatted-rich-text value={field.value}>
+                                            </lightning-formatted-rich-text>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <div class="caf-field caf-attachments">
+                                    <h3 class="caf-subtitle">e. Upload attachment</h3>
+                                    <p class="caf-help">Upload one document per field. Only the schematic overview is
+                                        required.</p>
+                                    <template for:each={researchAttachments} for:item="attachment">
+                                        <div key={attachment.key} class="caf-attachment">
+                                            <label class="caf-label">{attachment.label}
+                                                <template lwc:if={attachment.required}><span
+                                                        class="caf-required">*</span></template>
+                                                <template lwc:else><span class="caf-limit"> (Optional)</span>
+                                                </template>
+                                            </label>
+                                            <template lwc:if={attachment.hasDocs}>
+                                                <template for:each={attachment.docs} for:item="doc">
+                                                    <div key={doc.key} class="caf-doc">
+                                                        <lightning-icon icon-name="utility:file" size="x-small"
+                                                            class="caf-doc-icon"></lightning-icon>
+                                                        <span class="caf-doc-name" title={doc.name}>{doc.name}</span>
+                                                        <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                                            class="caf-doc-view">View</a>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                            <template lwc:else>
+                                                <p class="caf-empty-note">{attachment.emptyNote}</p>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <template for:each={researchFieldsBottom} for:item="field">
+                                    <div key={field.key} class="caf-field">
+                                        <label class="caf-label">{field.label}
+                                            <span class="caf-limit">{field.limitLabel}</span><span
+                                                class="caf-required">*</span></label>
+                                        <p class="caf-help caf-help_pre">{field.help}</p>
+                                        <div class="caf-input caf-input_rich caf-input_tall">
+                                            <lightning-formatted-rich-text value={field.value}>
+                                            </lightning-formatted-rich-text>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                        </template>
+
+                        <template lwc:else>
+                            <div class="caf-card-title">{activeSection.number}. {activeSection.label}</div>
+                            <div class="caf-divider"></div>
+                            <div class="caf-placeholder">This section is not built yet.</div>
+                        </template>
+
+                    </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

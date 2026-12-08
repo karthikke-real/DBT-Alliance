@@ -1,0 +1,350 @@
+.cem-container {
+    padding: 0 15px 15px;
+    margin-top: -5px;
+}
+
+/* ================================================================
+   TABS
+   ================================================================ */
+
+.cem-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cem-tab {
+    padding: 0.55rem 1.1rem;
+    margin-bottom: -1px;
+
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    cursor: pointer;
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: inherit;
+    color: #64748b;
+}
+
+.cem-tab:hover {
+    color: #8b1e3f;
+}
+
+.cem-tab_active {
+    color: #8b1e3f;
+    border-bottom-color: #8b1e3f;
+}
+
+/* The embedded peer matrix has its own side padding - cancel it so both tabs line up. */
+.cem-reviewers-pane {
+    margin: -14px -15px -10px;
+}
+
+/* ================================================================
+   BANNER
+   ================================================================ */
+
+.cem-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+    margin-bottom: 16px;
+
+    border-radius: 0.75rem;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.cem-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 0.6rem;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cem-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.cem-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.cem-banner-subtitle {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.cem-table-wrap {
+    max-height: 65vh;
+    overflow: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+}
+
+.cem-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.cem-th {
+    background: #fdf5f7;
+    color: #5c1029;
+
+    text-align: left;
+    padding: 0.65rem 1rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    border-bottom: 1px solid #f3d9e0;
+    border-right: 1px solid #eef1f6;
+    white-space: nowrap;
+
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.cem-th_question {
+    min-width: 260px;
+    left: 0;
+    z-index: 3;
+    border-right: 2px solid #e8b9c6;
+    box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.15);
+}
+
+.cem-th_member {
+    text-align: center;
+    min-width: 220px;
+}
+
+.cem-member-name {
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.cem-member-meta {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: normal;
+    color: #8a5163;
+}
+
+.cem-td {
+    padding: 0.65rem 1rem;
+    vertical-align: top;
+
+    font-size: 0.8125rem;
+    color: #334155;
+
+    border-bottom: 1px solid #eef1f6;
+    border-right: 1px solid #eef1f6;
+
+    min-width: 220px;
+}
+
+.cem-td:last-child,
+.cem-th:last-child {
+    border-right: none;
+}
+
+.cem-td_question {
+    font-weight: 600;
+    color: #172554;
+    white-space: normal;
+
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #ffffff;
+    border-right: 2px solid #e2e8f0;
+    box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.15);
+}
+
+.cem-question-text {
+    font-weight: 600;
+}
+
+/* Section header row, spanning every column */
+.cem-section-row {
+    background: #f4f6f9;
+}
+
+.cem-section-cell {
+    padding: 0.55rem 1rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #5c1029;
+
+    border-bottom: 1px solid #eef1f6;
+    border-top: 1px solid #eef1f6;
+    background: #f4f6f9;
+}
+
+.cem-section-cell_question {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 260px;
+    border-right: 2px solid #e2e8f0;
+    box-shadow: 3px 0 6px -2px rgba(0, 0, 0, 0.15);
+}
+
+/* ================================================================
+   COMMITTEE DECISION PANEL (feedback textarea + Reject / Proceed buttons)
+   ================================================================ */
+
+.cem-decision-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eef1f6;
+}
+
+.cem-feedback-field {
+    width: 100%;
+}
+
+.cem-feedback-field .slds-form-element__label {
+    font-weight: 600;
+    color: #16325c;
+}
+
+.cem-feedback-textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 72px;
+    padding: 0.6rem 0.75rem;
+
+    border: 1px solid #d8dde5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172554;
+
+    font-size: 13px;
+    font-family: inherit;
+
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cem-feedback-textarea:hover {
+    border-color: #8b1e3f;
+}
+
+.cem-feedback-textarea:focus {
+    border-color: #8b1e3f;
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.12);
+}
+
+.cem-decision-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cem-gate-message {
+    font-size: 0.8125rem;
+    color: #8a6d3b;
+    background: #fdf6e3;
+    border: 1px solid #f0e2b6;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.cem-decision-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 9px 16px;
+    margin: 0;
+    border: none;
+    border-radius: 9px;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.cem-decision-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cem-decision-btn_proceed {
+    background: linear-gradient(120deg, #1b8a4c 0%, #24a45d 100%);
+    box-shadow: 0 4px 10px rgba(27, 138, 76, 0.28);
+}
+
+.cem-decision-btn_proceed:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(27, 138, 76, 0.35);
+}
+
+.cem-decision-btn_reject {
+    background: linear-gradient(120deg, #a51c1c 0%, #c23934 100%);
+    box-shadow: 0 4px 10px rgba(194, 57, 52, 0.28);
+}
+
+.cem-decision-btn_reject:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(194, 57, 52, 0.35);
+}
+
+.cem-decision-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.cem-decision-btn_neutral {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #d8dde5;
+    box-shadow: none;
+}
+
+.cem-decision-btn_neutral:hover:not(:disabled) {
+    background: #f4f6f9;
+    border-color: #b8c0cc;
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Proposal_Specific__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when this Grants Team Member was created by the &quot;Add Grant Team Members&quot; action on a specific Proposal for a user who was not already a scheme-wide Grants Team Member, rather than added to the Yearly Scheme directly. ProposalTriggerHandler.createGrantsTeamResponses skips these members when auto-assigning NEW proposals in the scheme, so they are only ever attached to the Proposal(s) they were explicitly added to.</description>
+    <inlineHelpText>Checked when this member was added for one specific Proposal only (not the whole Yearly Scheme) - they will not be auto-assigned to other proposals in this scheme.</inlineHelpText>
+    <label>Is Proposal Specific</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

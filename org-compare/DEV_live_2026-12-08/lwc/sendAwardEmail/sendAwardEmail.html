@@ -1,0 +1,84 @@
+<template>
+    <div class="sae-card">
+        <div class="sae-banner">
+            <div class="sae-banner-icon">
+                <lightning-icon icon-name="utility:email" size="small"></lightning-icon>
+            </div>
+            <div>
+                <h2 class="sae-banner-title">{title}</h2>
+                <p class="sae-banner-subtitle">Send the Award Letter to the applicant</p>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="sae-loading">
+                <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:else>
+            <div class="sae-body">
+                <div class="sae-grid">
+                    <lightning-input class="sae-field sae-full" type="text" label="To" required data-field="toAddress"
+                        value={toAddress} placeholder="name@example.com (separate several with commas)"
+                        onchange={handleChange} disabled={isSending}></lightning-input>
+                    <lightning-input class="sae-field" type="text" label="CC" data-field="ccAddress" value={ccAddress}
+                        onchange={handleChange} disabled={isSending}></lightning-input>
+                    <lightning-input class="sae-field" type="text" label="BCC" data-field="bccAddress"
+                        value={bccAddress} onchange={handleChange} disabled={isSending}></lightning-input>
+                    <lightning-input class="sae-field sae-full" type="text" label="Subject" required
+                        data-field="subject" value={subject} maxlength="250" onchange={handleChange}
+                        disabled={isSending}></lightning-input>
+                </div>
+
+                <div class="sae-label">Body</div>
+                <lightning-input-rich-text class="sae-rich" data-field="body" value={body} onchange={handleChange}
+                    disabled={isSending}></lightning-input-rich-text>
+
+                <div class="sae-label sae-attach-label">Attachments</div>
+                <div class="sae-attachments">
+                    <template lwc:if={hasAttachments}>
+                        <template for:each={attachments} for:item="file">
+                            <div key={file.documentId} class="sae-chip">
+                                <lightning-icon icon-name="doctype:pdf" size="small" class="sae-chip-icon"></lightning-icon>
+                                <div class="sae-chip-text">
+                                    <span class="sae-chip-name">{file.fileName}</span>
+                                    <span class="sae-chip-meta">{file.tag} · {file.sizeLabel}</span>
+                                </div>
+                                <button type="button" class="sae-chip-view" data-id={file.documentId}
+                                    title="View this file" onclick={handleViewAttachment}>View</button>
+                                <button type="button" class="sae-chip-remove" data-id={file.documentId}
+                                    title="Remove from the email" onclick={handleRemoveAttachment}
+                                    disabled={isSending}>×</button>
+                            </div>
+                        </template>
+                        <div class="sae-total">{totalSizeLabel}</div>
+                    </template>
+                    <template lwc:else>
+                        <div class="sae-none">No attachments. No 'Award Letter' PDF was found on this proposal.</div>
+                    </template>
+                    <lightning-file-upload class="sae-upload" label="Add more attachments" record-id={recordId}
+                        accept={acceptedFormats} multiple onuploadfinished={handleUploadFinished}
+                        disabled={isSending}></lightning-file-upload>
+                </div>
+
+                <template lwc:if={isTooLarge}>
+                    <div class="sae-error" role="alert">Attachments are larger than the 10 MB email limit. Remove some files.</div>
+                </template>
+                <template lwc:if={error}>
+                    <div class="sae-error" role="alert">{error}</div>
+                </template>
+            </div>
+
+            <div class="sae-footer">
+                <button type="button" class="sae-btn sae-btn_secondary" onclick={handleCancel}
+                    disabled={isSending}>Cancel</button>
+                <button type="button" class="sae-btn sae-btn_primary" onclick={handleSend}
+                    disabled={sendDisabled}>Send Email</button>
+            </div>
+        </template>
+
+        <template lwc:if={isSending}>
+            <lightning-spinner alternative-text="Sending" size="small"></lightning-spinner>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>I_confirm_current_status__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>I confirm that the information above represents the current status of all fellowships, grants and funding applications relevant to my India Alliance award, including applications submitted since my original application.</inlineHelpText>
+    <label>I confirm current status</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

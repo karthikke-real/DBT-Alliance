@@ -1,0 +1,575 @@
+<template>
+    <div class="pad-page">
+        <div class="pad-container">
+            <div class="pad-eyebrow">
+                <lightning-icon icon-name="utility:chevronright" size="xx-small"></lightning-icon>
+                <span>Pre-Award Stage</span>
+            </div>
+            <h1 class="pad-title">Pre-Award Formalities &amp; Declaration</h1>
+            <p class="pad-subtitle">Everything the applicant has submitted for the post-interview pre-award requirements (read only).</p>
+
+            <template lwc:if={isLoading}>
+                <div class="pad-loading">
+                    <lightning-spinner alternative-text="Loading details" size="medium"></lightning-spinner>
+                </div>
+            </template>
+            <template lwc:elseif={error}>
+                <div class="pad-error">{error}</div>
+            </template>
+            <template lwc:elseif={hasData}>
+                <div class="pad-sections">
+
+                    <!-- 1. Start Date -->
+                    <div class="pad-section">
+                        <div class="pad-section-header">
+                            <div class="pad-section-headline">
+                                <div class="pad-section-title-row">
+                                    <h2 class="pad-section-title">{startDateIndex}. Pre-Award Entry Details &amp; Proposed Start Date</h2>
+                                </div>
+                            </div>
+                            <span class={startDateDone}>
+                                <lightning-icon icon-name={startDateStatusIcon} size="xx-small"></lightning-icon>{startDateStatusLabel}
+                            </span>
+                        </div>
+                        <div class="pad-section-body">
+                            <div class="pad-fact-grid">
+                                <div class="pad-fact"><span class="pad-fact-label">Application ID</span><span class="pad-fact-value">{applicationIdLabel}</span></div>
+                                <div class="pad-fact"><span class="pad-fact-label">Scheme</span><span class="pad-fact-value">{schemeNameLabel}</span></div>
+                                <div class="pad-fact"><span class="pad-fact-label">Proposed Start Date</span><span class="pad-fact-value">{proposedStartDateLabel}</span></div>
+                                <div class="pad-fact"><span class="pad-fact-label">Submission Due Date</span><span class="pad-fact-value">—</span></div>
+                            </div>
+
+                            <p class="pad-question">Do you agree with the proposed Start Date?</p>
+                            <div class="pad-choice-row">
+                                <template for:each={startDateOptions} for:item="option">
+                                    <div key={option.key} class={option.className}>
+                                        <span class={option.dotClassName}></span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <template lwc:if={hasRequestedStartDate}>
+                                <div class="pad-input-grid">
+                                    <div>
+                                        <span class="pad-field-label">Requested Start Date</span>
+                                        <div class="pad-input-box">{requestedStartDateLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Reason for the change</span>
+                                        <div class="pad-input-box">{startDateReasonLabel}</div>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="pad-section-footer">
+                                <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. PhD Viva -->
+                    <template lwc:if={showPhdViva}>
+                        <div class="pad-section">
+                            <div class="pad-section-header">
+                                <div class="pad-section-headline">
+                                    <div class="pad-section-title-row">
+                                        <h2 class="pad-section-title">{phdVivaIndex}. PhD Viva Completion</h2>
+                                        <span class="pad-applies-to">ECF &amp; CPHE Only</span>
+                                    </div>
+                                </div>
+                                <span class={phdVivaDone}>
+                                    <lightning-icon icon-name={phdVivaStatusIcon} size="xx-small"></lightning-icon>{phdVivaStatusLabel}
+                                </span>
+                            </div>
+                            <div class="pad-section-body">
+                                <p class="pad-question">Current PhD Status</p>
+                                <div class="pad-choice-row">
+                                    <template for:each={phdStatusOptions} for:item="option">
+                                        <div key={option.key} class={option.className}>
+                                            <span class={option.dotClassName}></span>
+                                            <span>{option.label}</span>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <div class="pad-input-grid">
+                                    <div>
+                                        <span class="pad-field-label">Expected viva date</span>
+                                        <div class="pad-input-box">{expectedCompletionVivaDateLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">University / Institution</span>
+                                        <div class="pad-input-box">{universityInstitutionLabel}</div>
+                                    </div>
+                                    <div class="pad-input-grid_wide">
+                                        <span class="pad-field-label">Remarks</span>
+                                        <div class="pad-input-box">{phdRemarksLabel}</div>
+                                    </div>
+                                </div>
+
+                                <div class="pad-section-footer">
+                                    <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- 3. Time Commitment -->
+                    <div class="pad-section">
+                        <div class="pad-section-header">
+                            <div class="pad-section-headline">
+                                <div class="pad-section-title-row">
+                                    <h2 class="pad-section-title">{timeCommitmentIndex}. Time Commitment</h2>
+                                </div>
+                            </div>
+                            <span class={timeCommitmentDone}>
+                                <lightning-icon icon-name={timeCommitmentStatusIcon} size="xx-small"></lightning-icon>{timeCommitmentStatusLabel}
+                            </span>
+                        </div>
+                        <div class="pad-section-body">
+                            <p class="pad-statement">I confirm that I agree to comply with the time commitment requirements applicable to my India Alliance Fellowship.</p>
+                            <div class="pad-checkbox-row">
+                                <span class={timeCommitmentCheckboxClass}></span>
+                                <span>I Agree</span>
+                            </div>
+                            <p class="pad-footer-note-inline">Audit note: System captured applicant ID, timestamp, and policy version upon confirmation. Declared on {timeCommitmentDateLabel}.</p>
+
+                            <div class="pad-section-footer">
+                                <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Mentor Letter -->
+                    <template lwc:if={showMentorLetter}>
+                        <div class="pad-section">
+                            <div class="pad-section-header">
+                                <div class="pad-section-headline">
+                                    <div class="pad-section-title-row">
+                                        <h2 class="pad-section-title">{mentorLetterIndex}. Revised Mentor Letter</h2>
+                                        <span class="pad-applies-to">Intermediate &amp; CPHI Only</span>
+                                    </div>
+                                </div>
+                                <span class={mentorLetterSectionDone}>
+                                    <lightning-icon icon-name={mentorLetterStatusIcon} size="xx-small"></lightning-icon>{mentorLetterStatusLabel}
+                                </span>
+                            </div>
+                            <div class="pad-section-body">
+                                <template lwc:if={hasMentor}>
+                                    <div class="pad-input-grid">
+                                        <div>
+                                            <span class="pad-field-label">Mentor Agreed to Continue Support</span>
+                                            <div class="pad-input-box">{mentorAgreedLabel}</div>
+                                        </div>
+                                        <div>
+                                            <span class="pad-field-label">Letter Date</span>
+                                            <div class="pad-input-box">{mentorLetterDateLabel}</div>
+                                        </div>
+                                        <div>
+                                            <span class="pad-field-label">Revised Mentor Letter</span>
+                                            <template lwc:if={hasMentorLetterDocument}>
+                                                <a href={mentorLetterDocumentLink} target="_blank" rel="noopener noreferrer" class="pad-input-box pad-link">View document</a>
+                                            </template>
+                                            <template lwc:else><div class="pad-input-box">—</div></template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <p class="pad-empty">No mentor record found for this proposal.</p>
+                                </template>
+
+                                <div class="pad-section-footer">
+                                    <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- 5. Other Fellowships & Grants -->
+                    <div class="pad-section">
+                        <div class="pad-section-header">
+                            <div class="pad-section-headline">
+                                <div class="pad-section-title-row">
+                                    <h2 class="pad-section-title">{otherFundingIndex}. Other Fellowships &amp; Grants – Current Status</h2>
+                                </div>
+                            </div>
+                            <span class={otherFundingDone}>
+                                <lightning-icon icon-name={otherFundingStatusIcon} size="xx-small"></lightning-icon>{otherFundingStatusLabel}
+                            </span>
+                        </div>
+                        <div class="pad-section-body">
+                            <template lwc:if={hasFundingDeclaration}>
+                                <p class="pad-question">Have there been any changes to your fellowships, grants or other funding applications since you submitted your India Alliance application?</p>
+                                <div class="pad-choice-row">
+                                    <template for:each={otherFundingChangeOptions} for:item="option">
+                                        <div key={option.key} class={option.className}>
+                                            <span class={option.dotClassName}></span>
+                                            <span>{option.label}</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                            <p class="pad-field-label">Declared Funding Records</p>
+                            <template lwc:if={hasOtherFellowshipsGrants}>
+                                <div class="pad-funding-list">
+                                    <template for:each={fundingRows} for:item="row">
+                                        <div key={row.key} class="pad-funding-card">
+                                            <div class="pad-funding-head">
+                                                <span class="pad-funding-name">{row.name}</span>
+                                                <template lwc:if={row.hasType}>
+                                                    <span class="pad-pill pad-pill_type">{row.typeOfFunding}</span>
+                                                </template>
+                                                <span class={row.statusClass}>{row.statusLabel}</span>
+                                                <span class="pad-pill pad-pill_bucket">{row.grantsTypeLabel}</span>
+                                            </div>
+                                            <p class="pad-funding-sub">{row.subLabel}</p>
+                                            <template lwc:if={row.hasRemarks}>
+                                                <p class="pad-funding-sub">{row.remarksLabel}</p>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <p class="pad-empty">No fellowship/grant changes declared.</p>
+                            </template>
+
+                            <template lwc:if={fundingDeclarationIsNoChange}>
+                                <div class="pad-declaration-box">
+                                    <p class="pad-declaration-title">Declaration</p>
+                                    <p class="pad-declaration-text">I confirm that there have been no changes to the above information since submission of my India Alliance application.</p>
+                                    <div class="pad-checkbox-row pad-checkbox-row_spaced">
+                                        <span class={fundingDeclarationCheckboxClass}></span>
+                                        <span>Confirm</span>
+                                    </div>
+                                </div>
+                            </template>
+                            <template lwc:if={fundingDeclarationIsChanged}>
+                                <div class="pad-declaration-box">
+                                    <p class="pad-declaration-text">I confirm that the information above represents the current status of all fellowships, grants and funding applications relevant to my India Alliance award, including applications submitted since my original application.</p>
+                                    <div class="pad-checkbox-row pad-checkbox-row_spaced">
+                                        <span class={currentStatusCheckboxClass}></span>
+                                        <span>I confirm</span>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="pad-section-footer">
+                                <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Personal Support -->
+                    <div class="pad-section">
+                        <div class="pad-section-header">
+                            <div class="pad-section-headline">
+                                <div class="pad-section-title-row">
+                                    <h2 class="pad-section-title">{personalSupportIndex}. Personal Support</h2>
+                                </div>
+                            </div>
+                            <span class={personalSupportDone}>
+                                <lightning-icon icon-name={personalSupportStatusIcon} size="xx-small"></lightning-icon>{personalSupportStatusLabel}
+                            </span>
+                        </div>
+                        <div class="pad-section-body">
+                            <p class="pad-question">Has there been any change in your personal salary/support arrangement since application?</p>
+                            <div class="pad-choice-row">
+                                <template for:each={personalSupportOptions} for:item="option">
+                                    <div key={option.key} class={option.className}>
+                                        <span class={option.dotClassName}></span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+
+                            <template lwc:if={personalSupportChanged}>
+                                <div class="pad-input-grid">
+                                    <div>
+                                        <span class="pad-field-label">Current Employer/Institution</span>
+                                        <div class="pad-input-box">{personalSupportEmployerLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Current Salary Support</span>
+                                        <div class="pad-input-box">{personalSupportCurrentLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Support Source</span>
+                                        <div class="pad-input-box">{personalSupportSourceLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Amount/Percentage Supported</span>
+                                        <div class="pad-input-box">{personalSupportAmountLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Effective Date</span>
+                                        <div class="pad-input-box">{personalSupportEffectiveDateLabel}</div>
+                                    </div>
+                                    <div class="pad-input-grid_wide">
+                                        <span class="pad-field-label">Explanation</span>
+                                        <div class="pad-input-box">{personalSupportExplanationLabel}</div>
+                                    </div>
+                                    <div>
+                                        <span class="pad-field-label">Supporting Document</span>
+                                        <template lwc:if={hasPersonalSupportDocument}>
+                                            <a href={personalSupportDocumentLink} target="_blank" rel="noopener noreferrer" class="pad-link">View document</a>
+                                        </template>
+                                        <template lwc:else><div class="pad-input-box">—</div></template>
+                                    </div>
+                                </div>
+                            </template>
+
+                            <div class="pad-section-footer">
+                                <p class="pad-footer-note">Submitted. Contact the Grants Team if this needs to change.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Revised Budget -->
+                    <template lwc:if={showBudget}>
+                        <div class="pad-section">
+                            <div class="pad-section-header">
+                                <div class="pad-section-headline">
+                                    <div class="pad-section-title-row">
+                                        <h2 class="pad-section-title">{budgetIndex}. Revised Budget</h2>
+                                    </div>
+                                </div>
+                                <span class={budgetDone}>
+                                    <lightning-icon icon-name={budgetStatusIcon} size="xx-small"></lightning-icon>{budgetStatusLabel}
+                                </span>
+                            </div>
+                            <div class="pad-section-body">
+                                <div class="pad-scroll">
+                                    <table class="slds-table slds-table_cell-buffer pad-table">
+                                        <thead>
+                                            <tr class="slds-line-height_reset">
+                                                <th class="pad-th">Budget Head</th>
+                                                <th class="pad-th pad-th_amount">Originally Requested (₹)</th>
+                                                <th class="pad-th pad-th_amount">Revised Amount (₹)</th>
+                                                <th class="pad-th pad-th_amount">Difference (₹)</th>
+                                                <th class="pad-th">Reason / Committee Note</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={budgetRows} for:item="row">
+                                                <tr key={row.key}>
+                                                    <td class="pad-td">{row.budgetHead}</td>
+                                                    <td class="pad-td pad-td_amount">{row.requestedLabel}</td>
+                                                    <td class="pad-td pad-td_amount">{row.revisedLabel}</td>
+                                                    <td class="pad-td pad-td_amount"><span class={row.differenceClass}>{row.differenceLabel}</span></td>
+                                                    <td class="pad-td">{row.reason}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr>
+                                                <td class="pad-td pad-td_total">Total</td>
+                                                <td class="pad-td pad-td_amount pad-td_total">{totalRequestedLabel}</td>
+                                                <td class="pad-td pad-td_amount pad-td_total">{totalApprovedLabel}</td>
+                                                <td class="pad-td pad-td_total"></td>
+                                                <td class="pad-td pad-td_total"></td>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+
+                                <div class="pad-choice-row">
+                                    <template for:each={budgetDecisionOptions} for:item="option">
+                                        <div key={option.key} class={option.className}>
+                                            <span class={option.dotClassName}></span>
+                                            <span>{option.label}</span>
+                                        </div>
+                                    </template>
+                                </div>
+
+                                <template lwc:if={hasBudgetClarification}>
+                                    <div class="pad-input-grid">
+                                        <div class="pad-input-grid_wide">
+                                            <span class="pad-field-label">What would you like to discuss?</span>
+                                            <div class="pad-input-box pad-input-box_tall">{budgetClarificationLabel}</div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <div class="pad-section-footer">
+                                    <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- 8. Ethics -->
+                    <template lwc:if={showEthicsSection}>
+                        <div class="pad-section">
+                            <div class="pad-section-header">
+                                <div class="pad-section-headline">
+                                    <div class="pad-section-title-row">
+                                        <h2 class="pad-section-title">{ethicsIndex}. Ethics Approvals</h2>
+                                    </div>
+                                </div>
+                                <span class={ethicsSectionDone}>
+                                    <lightning-icon icon-name={ethicsStatusIcon} size="xx-small"></lightning-icon>{ethicsStatusLabel}
+                                </span>
+                            </div>
+                            <div class="pad-section-body">
+                                <template lwc:if={showHumanEthics}>
+                                    <p class="pad-subheading">Human Ethics</p>
+                                    <div class="pad-fact-grid">
+                                        <div class="pad-fact"><span class="pad-fact-label">Status</span><span class="pad-fact-value">{humanEthicsLabels.statusLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Committee Name</span><span class="pad-fact-value">{humanEthicsLabels.committeeNameLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Approval Reference</span><span class="pad-fact-value">{humanEthicsLabels.approvalReferenceLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Approval Date</span><span class="pad-fact-value">{humanEthicsLabels.approvalDateLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Valid Until</span><span class="pad-fact-value">{humanEthicsLabels.validUntilLabel}</span></div>
+                                        <div class="pad-fact">
+                                            <span class="pad-fact-label">Certificate / Declaration</span>
+                                            <template lwc:if={humanEthicsLabels.hasCertificate}>
+                                                <a href={humanEthicsLabels.certificateLink} target="_blank" rel="noopener noreferrer" class="pad-link">View document</a>
+                                            </template>
+                                            <template lwc:else><span class="pad-fact-value">—</span></template>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template lwc:if={showAnimalEthics}>
+                                    <p class="pad-subheading">Animal Ethics (IAEC)</p>
+                                    <div class="pad-fact-grid">
+                                        <div class="pad-fact"><span class="pad-fact-label">Status</span><span class="pad-fact-value">{animalEthicsLabels.statusLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Committee Name</span><span class="pad-fact-value">{animalEthicsLabels.committeeNameLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Approval Reference</span><span class="pad-fact-value">{animalEthicsLabels.approvalReferenceLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Approval Date</span><span class="pad-fact-value">{animalEthicsLabels.approvalDateLabel}</span></div>
+                                        <div class="pad-fact"><span class="pad-fact-label">Valid Until</span><span class="pad-fact-value">{animalEthicsLabels.validUntilLabel}</span></div>
+                                        <div class="pad-fact">
+                                            <span class="pad-fact-label">Certificate / Declaration</span>
+                                            <template lwc:if={animalEthicsLabels.hasCertificate}>
+                                                <a href={animalEthicsLabels.certificateLink} target="_blank" rel="noopener noreferrer" class="pad-link">View document</a>
+                                            </template>
+                                            <template lwc:else><span class="pad-fact-value">—</span></template>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <div class="pad-section-footer">
+                                    <p class="pad-footer-note">Submitted. This section is on the record and can no longer be changed.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- 9. Declaration -->
+                    <div class="pad-section">
+                        <div class="pad-section-header">
+                            <div class="pad-section-headline">
+                                <div class="pad-section-title-row">
+                                    <h2 class="pad-section-title">{declarationIndex}. Final Declaration &amp; Submission</h2>
+                                </div>
+                            </div>
+                            <span class={declarationDone}>
+                                <lightning-icon icon-name={declarationStatusIcon} size="xx-small"></lightning-icon>{declarationStatusLabel}
+                            </span>
+                        </div>
+                        <div class="pad-section-body">
+                            <p class="pad-footer-note-inline">Review status summary of all pre-award requirements prior to submission.</p>
+                            <div class="pad-scroll">
+                                <table class="slds-table slds-table_cell-buffer pad-table">
+                                    <thead>
+                                        <tr class="slds-line-height_reset">
+                                            <th class="pad-th">Requirement Section</th>
+                                            <th class="pad-th">Applicability</th>
+                                            <th class="pad-th">Completion Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={declarationSummaryRows} for:item="row">
+                                            <tr key={row.key}>
+                                                <td class="pad-td">{row.title}</td>
+                                                <td class="pad-td">Mandatory Requirement</td>
+                                                <td class="pad-td">
+                                                    <span class={row.statusClass}>
+                                                        <lightning-icon icon-name={row.statusIcon} size="xx-small"></lightning-icon>{row.statusLabel}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pad-checkbox-row pad-checkbox-row_spaced">
+                                <span class={declarationCheckboxClass}></span>
+                                <span>I confirm that the information and documents submitted as part of this pre-award process are complete and accurate, and that I will notify India Alliance of any material change before activation of the award.</span>
+                            </div>
+                            <p class="pad-footer-note-inline">Submitted on {declarationDateLabel}. This document cannot be re-opened.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </template>
+
+            <div class="pad-footer">
+                <button type="button" class="pad-btn pad-btn_secondary" onclick={handleClose}>
+                    <span>Close</span>
+                </button>
+                <template lwc:if={allowReturn}>
+                    <button type="button" class="pad-btn pad-btn_secondary" onclick={handleReturn} disabled={isReturnButtonDisabled}>
+                        <lightning-icon icon-name="utility:undo" size="xx-small" class="pad-btn-icon"></lightning-icon>
+                        <span>Return</span>
+                    </button>
+                </template>
+                <button type="button" class="pad-btn pad-btn_primary" onclick={handleVerify} disabled={isVerifyButtonDisabled}>
+                    <lightning-icon icon-name="utility:check" size="xx-small" class="pad-btn-icon"></lightning-icon>
+                    <span>{verifyButtonLabel}</span>
+                </button>
+            </div>
+            <template lwc:if={showReturnedMessage}>
+                <div class="pad-returned-note" role="status">
+                    <lightning-icon icon-name="utility:info" size="x-small" class="pad-btn-icon"></lightning-icon>
+                    <span>These Pre-Award documents have been returned to the applicant for corrections.</span>
+                </div>
+            </template>
+        </div>
+
+        <template lwc:if={showReturnConfirm}>
+            <div class="pad-confirm-modal" role="alertdialog">
+                <div class="pad-confirm-icon">
+                    <lightning-icon icon-name="utility:undo" size="small"></lightning-icon>
+                </div>
+                <h2 class="pad-confirm-title">Confirm Return</h2>
+                <p class="pad-confirm-text">Return the Pre-Award documents for this proposal to the applicant?</p>
+                <template lwc:if={hasPreviousReturnComment}>
+                    <lightning-textarea label="Previous comment" value={previousReturnComment} readonly></lightning-textarea>
+                </template>
+                <lightning-textarea label="Comment" value={newReturnComment} maxlength={returnCommentMaxLength}
+                    required placeholder="Enter the reason for returning" onchange={handleReturnCommentChange}></lightning-textarea>
+                <div class="pad-confirm-footer">
+                    <button type="button" class="pad-btn pad-btn_secondary" onclick={handleCancelReturnConfirm}
+                        disabled={isReturning}>Cancel</button>
+                    <button type="button" class="pad-btn pad-btn_primary" onclick={handleConfirmReturn}
+                        disabled={isConfirmReturnDisabled}>
+                        <span>Confirm</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pad-confirm-backdrop"></div>
+        </template>
+
+        <template lwc:if={showVerifyConfirm}>
+            <div class="pad-confirm-modal" role="alertdialog">
+                <div class="pad-confirm-icon">
+                    <lightning-icon icon-name="utility:check" size="small"></lightning-icon>
+                </div>
+                <h2 class="pad-confirm-title">Confirm Verification</h2>
+                <p class="pad-confirm-text">Mark the Pre-Award documents for this proposal as Verified?</p>
+                <div class="pad-confirm-footer">
+                    <button type="button" class="pad-btn pad-btn_secondary" onclick={handleCancelVerifyConfirm}
+                        disabled={isVerifying}>Cancel</button>
+                    <button type="button" class="pad-btn pad-btn_primary" onclick={handleConfirmVerify}
+                        disabled={isVerifying}>
+                        <span>Confirm</span>
+                    </button>
+                </div>
+            </div>
+            <div class="pad-confirm-backdrop"></div>
+        </template>
+    </div>
+</template>

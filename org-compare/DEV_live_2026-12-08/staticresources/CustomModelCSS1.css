@@ -1,0 +1,28 @@
+/*
+ * Scoped to modals that actually contain c-assign-reviewers, via :has() -
+ * this still has to be a global stylesheet (the Quick Action modal shell is
+ * rendered by Aura, outside any LWC's shadow DOM, so a component's own
+ * scoped CSS can never reach it), but :has() keeps the effect from leaking
+ * onto every other SLDS modal on the page for the rest of the session.
+ */
+.slds-modal__container:has(c-assign-reviewers) {
+  width: 100% !important;
+  max-width: 80% !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+}
+
+.slds-modal__container:has(c-assign-reviewers) .slds-modal__content {
+  overflow-y: auto;
+}
+
+.slds-modal__container:has(c-proposal-applicant-details) {
+  width: 100% !important;
+  max-width: 80% !important;
+  height: 100vh !important;
+  max-height: 100vh !important;
+}
+
+.slds-modal__container:has(c-proposal-applicant-details) .slds-modal__content {
+  overflow-y: auto;
+}

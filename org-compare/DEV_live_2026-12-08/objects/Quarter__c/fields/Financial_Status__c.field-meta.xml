@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Financial_Status__c</fullName>
+    <description>Pending / Partial Paid / Fully Paid for this quarter, based on Amount Released against Approved Amount.</description>
+    <externalId>false</externalId>
+    <formula>IF(
+    BLANKVALUE(Amount_Released__c, 0) &lt;= 0,
+    &quot;Pending&quot;,
+    IF(
+        BLANKVALUE(Amount_Released__c, 0) &gt;= BLANKVALUE(Approved_Amount__c, 0),
+        &quot;Fully Paid&quot;,
+        &quot;Partial Paid&quot;
+    )
+)</formula>
+    <inlineHelpText>Pending = nothing released yet. Partial Paid = some but not all of the Approved Amount released. Fully Paid = Amount Released &gt;= Approved Amount.</inlineHelpText>
+    <label>Financial Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

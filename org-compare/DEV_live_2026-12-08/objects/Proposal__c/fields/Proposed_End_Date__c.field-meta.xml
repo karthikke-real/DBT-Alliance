@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Proposed_End_Date__c</fullName>
+    <description>Formula: Proposed Start Date (Proposed_Start_Date__c) plus the Yearly Scheme&apos;s Sub-Scheme Duration in years (Yearly_Scheme__r.Scheme_Items__r.Duration__c), added as months. Blank until the Proposal has a Proposed Start Date and the scheme has a Duration. Used by Extended End Date.</description>
+    <formula>IF(
+    OR(ISBLANK(Proposed_Start_Date__c), ISBLANK(Yearly_Scheme__r.Scheme_Items__r.Duration__c)),
+    NULL,
+    ADDMONTHS(Proposed_Start_Date__c, ROUND(Yearly_Scheme__r.Scheme_Items__r.Duration__c * 12, 0))
+)</formula>
+    <inlineHelpText>Calculated automatically: the Proposed Start Date plus the duration (in years) of the Proposal&apos;s Sub-Scheme. It is blank until the Proposed Start Date is filled in. This field cannot be edited.</inlineHelpText>
+    <label>Proposed End Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,188 @@
+<template>
+    <div class="cat-root">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cat-loading">
+                <lightning-spinner alternative-text="Loading research team..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="cat-panel" role="alert">
+                <p class="cat-error">{error}</p>
+                <button type="button" class="cat-btn" onclick={handleRetry}>Retry</button>
+            </div>
+        </template>
+
+        <template lwc:else>
+
+            <template lwc:if={hasNoLeadWarning}>
+                <p class="cat-warning" role="alert">No Team Lead PI is assigned in Salesforce for this proposal. Set
+                    PI_Role__c to Team Lead PI on the lead's Applicant Proposal Association, and Team PI on the other
+                    investigators.</p>
+            </template>
+
+            <!-- Team Composition -->
+            <section class="cat-panel">
+                <div class="cat-row">
+                    <h2 class="cat-panel-title">Team Composition</h2>
+                    <span class="cat-muted">{countLabel}</span>
+                </div>
+                <div class="cat-progress" role="progressbar" aria-label="Team size">
+                    <div class="cat-progress-bar" style={progressStyle}></div>
+                </div>
+                <div class="cat-checks">
+                    <template for:each={checks} for:item="check">
+                        <div key={check.key} class={check.cardClass}>
+                            <lightning-icon icon-name={check.iconName} size="x-small" class="cat-check-icon">
+                            </lightning-icon>
+                            <span>{check.label}</span>
+                        </div>
+                    </template>
+                </div>
+            </section>
+
+            <!-- 3. Research Team -->
+            <section class="cat-panel">
+                <h2 class="cat-section-title">{heading}</h2>
+
+                <div class="cat-stats">
+                    <div class="cat-stat cat-stat_blue">
+                        <div class="cat-stat-value">{memberCount}</div>
+                        <div class="cat-stat-label">Investigators</div>
+                    </div>
+                    <div class="cat-stat cat-stat_green">
+                        <div class="cat-stat-value">{institutionCount}</div>
+                        <div class="cat-stat-label">Institutions</div>
+                    </div>
+                </div>
+
+                <div class="cat-table-wrap">
+                    <table class="cat-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Institution</th>
+                                <th>Declaration</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={memberRows} for:item="member">
+                                <tr key={member.associationId}>
+                                    <td>
+                                        <div class="cat-name">{member.displayName}</div>
+                                        <div class="cat-email">{member.email}</div>
+                                    </td>
+                                    <td class={member.roleClass}>{member.roleText}</td>
+                                    <td>{member.institutionText}</td>
+                                    <td><span class={member.declarationClass}>{member.declarationText}</span></td>
+                                    <td>
+                                        <button type="button" class="cat-btn" data-id={member.associationId}
+                                            onclick={handleView}>
+                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                class="cat-btn-icon"></lightning-icon>
+                                            View
+                                        </button>
+                                    </td>
+                                </tr>
+                            </template>
+                            <template lwc:if={noMembers}>
+                                <tr>
+                                    <td colspan="5" class="cat-empty">No investigators have been added.</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Institution mapping -->
+            <section class="cat-panel">
+                <h3 class="cat-subtitle">Institution mapping</h3>
+                <template lwc:if={hasInstitutions}>
+                    <template for:each={institutionCards} for:item="institution">
+                        <div key={institution.key} class={institution.cardClass}>
+                            <div class={institution.headClass}>
+                                <div class="cat-inst-name-wrap">
+                                    <lightning-icon icon-name="utility:company" size="small" class="cat-inst-icon">
+                                    </lightning-icon>
+                                    <div>
+                                        <h4 class="cat-inst-name">{institution.name}</h4>
+                                        <p class={institution.typeClass}>{institution.typeLabel}</p>
+                                    </div>
+                                </div>
+                                <span class="cat-count-pill">{institution.countLabel}</span>
+                            </div>
+                            <ul class="cat-inst-members">
+                                <template for:each={institution.members} for:item="person">
+                                    <li key={person.key} class="cat-person">
+                                        <span class={person.avatarClass}>{person.initials}</span>
+                                        <div class="cat-person-text">
+                                            <p class="cat-person-name">{person.name}</p>
+                                            <p class="cat-person-role">{person.roleText}</p>
+                                            <template lwc:if={person.email}>
+                                                <p class="cat-person-email">{person.email}</p>
+                                            </template>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <p class="cat-muted">No institution information is available.</p>
+                </template>
+            </section>
+        </template>
+
+        <!-- Investigator details popup -->
+        <template lwc:if={showDetails}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container cat-modal">
+                    <div class="cat-modal-header">
+                        <div>
+                            <h2 class="cat-modal-title">Investigator Details</h2>
+                            <p class="cat-muted">Research Team</p>
+                        </div>
+                        <button type="button" class="cat-close" aria-label="Close"
+                            onclick={handleCloseDetails}>&times;</button>
+                    </div>
+                    <div class="cat-modal-body">
+                        <div class="cat-detail-head">
+                            <span class="cat-avatar cat-avatar_big">{selectedMember.initials}</span>
+                            <div>
+                                <h3 class="cat-detail-name">{selectedMember.displayName}</h3>
+                                <span class="cat-role-chip">{selectedMember.roleText}</span>
+                            </div>
+                        </div>
+                        <dl class="cat-dl">
+                            <div class="cat-dl-row">
+                                <dt>Email Address</dt>
+                                <dd>{selectedMember.emailText}</dd>
+                            </div>
+                            <div class="cat-dl-row">
+                                <dt>Organization / Institute</dt>
+                                <dd>{selectedMember.institutionText}</dd>
+                            </div>
+                        </dl>
+                        <p class="cat-note">Each investigator manages their contact details in their own profile.</p>
+                    </div>
+                    <div class="cat-modal-footer">
+                        <button type="button" class="cat-btn" onclick={handleCloseDetails}>Close</button>
+                        <button type="button" class="cat-btn cat-btn_primary" onclick={handleViewCv}>View CV</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+
+        <!-- Investigator CV popup -->
+        <template lwc:if={showCv}>
+            <c-collaborative-investigator-cv-modal member={selectedMember} onclose={handleCloseCv}>
+            </c-collaborative-investigator-cv-modal>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>When a reminder email is sent, how often, and with which template. Apex matches a record by Purpose.</description>
+    <label>Notification Step</label>
+    <pluralLabel>Notification Steps</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

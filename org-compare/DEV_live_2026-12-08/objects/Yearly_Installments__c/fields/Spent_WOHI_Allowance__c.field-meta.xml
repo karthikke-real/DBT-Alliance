@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spent_WOHI_Allowance__c</fullName>
+    <description>Sum of the quarters&apos; Spent - WOHI Allowance (expenses of this yearly installment whose Budget Head is WOHI Allowance).</description>
+    <label>Spent - WOHI Allowance</label>
+    <summarizedField>Quarter__c.Spent_WOHI_Allowance__c</summarizedField>
+    <summaryForeignKey>Quarter__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

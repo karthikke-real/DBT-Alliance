@@ -1,0 +1,140 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-hit-title"
+        class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+        <div class="slds-modal__container vh-modal">
+            <header class="vh-header">
+                <div class="vh-header__icon">
+                    <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
+                </div>
+                <h2 id="sra-hit-title" class="vh-header__title slds-truncate">{title}</h2>
+                <div class="vh-header__art" aria-hidden="true"></div>
+            </header>
+
+            <div class="slds-modal__content vh-body">
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative vh-loading">
+                        <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:if={error}>
+                    <div class="vh-error">{error}</div>
+                </template>
+
+                <div class="vh-grid">
+                    <div class="vh-field">
+                        <span class="vh-label">Active Grant<span class="vh-req">*</span></span>
+                        <div class="vh-input">{proposalDisplay}</div>
+                    </div>
+                    <div class="vh-field">
+                        <span class="vh-label">Request Type<span class="vh-req">*</span></span>
+                        <div class="vh-input">{typeDisplay}</div>
+                    </div>
+                </div>
+                <hr class="vh-divider" />
+
+                <div class="vh-banner">
+                    <lightning-icon icon-name="utility:company" size="x-small"></lightning-icon>
+                    <div>
+                        <div class="vh-banner__title">Host institution transfer</div>
+                        <div class="vh-banner__text">{bannerText}</div>
+                    </div>
+                </div>
+
+                <div class="vh-cards">
+                    <div class="vh-card vh-card_host">
+                        <span class="vh-chip">Proposed new host</span>
+                        <div class="vh-card__name">{hostName}</div>
+                        <div class="vh-facts">
+                            <div class="vh-fact"><span class="vh-fact__label">City / Town</span><span class="vh-fact__value">{hostCity}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">District</span><span class="vh-fact__value">{hostDistrict}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">State</span><span class="vh-fact__value">{hostState}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">Country</span><span class="vh-fact__value">{hostCountry}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">Pincode</span><span class="vh-fact__value">{hostPincode}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">Telephone</span><span class="vh-fact__value">{hostPhone}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">Email</span><span class="vh-fact__value">{hostEmail}</span></div>
+                            <div class="vh-fact"><span class="vh-fact__label">Not-for-profit confirmed</span><span class="vh-fact__value">{hostNonProfit}</span></div>
+                        </div>
+                    </div>
+                    <div class="vh-card vh-card_date">
+                        <span class="vh-fact__label">Proposed start date</span>
+                        <div class="vh-card__date">{startDateDisplay}</div>
+                    </div>
+                </div>
+
+                <template for:each={textQuestions} for:item="q">
+                    <div key={q.key} class="vh-field">
+                        <span class="vh-label">{q.label}<span class="vh-req">*</span></span>
+                        <div class="vh-textarea">
+                            <lightning-formatted-rich-text value={q.value}></lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </template>
+
+                <template for:each={sections} for:item="section">
+                    <div key={section.key} class="vh-field">
+                        <template lwc:if={section.isParticipants}>
+                            <span class="vh-label">{section.label}<span class="vh-req">*</span></span>
+                            <template for:each={section.participantRows} for:item="p">
+                                <div key={p.key} class="vh-participant">
+                                    <div class="vh-participant__title">{p.label}</div>
+                                    <div class="vh-grid">
+                                        <div class="vh-field">
+                                            <span class="vh-label">Role<span class="vh-req">*</span></span>
+                                            <div class="vh-input">{p.role}</div>
+                                        </div>
+                                        <div class="vh-field">
+                                            <span class="vh-label">Select Participant<span class="vh-req">*</span></span>
+                                            <div class="vh-input">{p.name}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <span class="vh-label">{section.label}<span class="vh-req">*</span></span>
+                            <template lwc:if={section.hasBullets}>
+                                <ul class="vh-bullets">
+                                    <template for:each={section.bullets} for:item="b">
+                                        <li key={b.key}>{b.text}</li>
+                                    </template>
+                                </ul>
+                            </template>
+                            <div class="vh-docbox">
+                                <template for:each={section.groups} for:item="group">
+                                    <div key={group.key} class="vh-docgroup">
+                                        <template lwc:if={group.heading}>
+                                            <div class="vh-docgroup__heading">{group.heading}<span class="vh-req">*</span></div>
+                                        </template>
+                                        <template lwc:if={group.isEmpty}>
+                                            <div class="vh-doc vh-doc_empty">No document has been uploaded.</div>
+                                        </template>
+                                        <template for:each={group.docs} for:item="doc">
+                                            <div key={doc.id} class="vh-doc">
+                                                <div class="vh-doc__icon">
+                                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                                </div>
+                                                <div class="vh-doc__name slds-truncate" title={doc.name}>{doc.name}</div>
+                                                <template lwc:if={doc.hasUrl}>
+                                                    <a class="vh-doc__open" href={doc.url} target="_blank"
+                                                        rel="noopener noreferrer">
+                                                        <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                        <span>View</span>
+                                                    </a>
+                                                </template>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <footer class="vh-footer">
+                <button type="button" class="vh-btn" onclick={handleClose}>Close</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open vh-backdrop"></div>
+</template>

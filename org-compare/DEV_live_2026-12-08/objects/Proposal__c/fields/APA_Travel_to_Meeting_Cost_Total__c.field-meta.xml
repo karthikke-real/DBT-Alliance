@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>APA_Travel_to_Meeting_Cost_Total__c</fullName>
+    <description>Travel to Meeting Cost Total of the coordinator&apos;s Applicant Proposal Association (Is Coordinator = true), copied to the proposal when it becomes Award. 0 when there is no coordinator. Record only.</description>
+    <inlineHelpText>Coordinator&apos;s Travel to Meeting Cost Total, copied at Award.</inlineHelpText>
+    <label>APA Travel to Meeting Cost Total</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>
