@@ -1,0 +1,8 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"ReportType","ExpenseRT","Only in DEV","0","0",""
+"ReportType","Proposals_and_Reviewers_Mapping","Only in DEV","0","0",""
+"ReportType","Proposals_with_Animals_with_Animal_Associated_costs","Only in DEV","0","0",""
+"ReportType","ProposalXPCXCE","Different","198","13","[reportTypes/ProposalXPCXCE.reportType-meta.xml] DEV+198/UAT+13 UAT: <field>Proposed_source_of_the_animals__c</field> || UAT: <field>Protocol_for_waste_management__c</field> || UAT: <field>Require_Informed_Consent_from_Study_Pop__c</field> || DEV: <field>Innovation__c</field> || DEV: <field>AI_tools_used__c</field> || DEV: <field>Collaboration__c</field>"
+"ReportType","ProposalXReviewerMappingXReviewerMappingSection","Different","214","14","[reportTypes/ProposalXReviewerMappingXReviewerMappingSection.reportType-meta.xml] DEV+214/UAT+14 UAT: <field>Proposed_source_of_the_animals__c</field> || UAT: <field>Protocol_for_waste_management__c</field> || UAT: <field>Require_Informed_Consent_from_Study_Pop__c</field> || DEV: <field>Innovation__c</field> || DEV: <field>AI_tools_used__c</field> || DEV: <field>Collaboration__c</field>"
+"ReportType","ProposalXRmXPe","Different","216","16","[reportTypes/ProposalXRmXPe.reportType-meta.xml] DEV+216/UAT+16 UAT: <field>Proposed_source_of_the_animals__c</field> || UAT: <field>Protocol_for_waste_management__c</field> || UAT: <field>Require_Informed_Consent_from_Study_Pop__c</field> || DEV: <field>Innovation__c</field> || DEV: <field>AI_tools_used__c</field> || DEV: <field>Collaboration__c</field>"
+"ReportType","Reviewer_Mapping_Outcome_Reviewed","Only in DEV","0","0",""

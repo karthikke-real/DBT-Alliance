@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pages_Name__c</fullName>
+    <label>Pages Name</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Proposal</fullName>
+                <default>false</default>
+                <label>Proposal</label>
+            </value>
+            <value>
+                <fullName>Project Summary</fullName>
+                <default>false</default>
+                <label>Project Summary</label>
+            </value>
+            <value>
+                <fullName>Research Environment</fullName>
+                <default>false</default>
+                <label>Research Environment</label>
+            </value>
+            <value>
+                <fullName>Applicant CV</fullName>
+                <default>false</default>
+                <label>Applicant CV</label>
+            </value>
+            <value>
+                <fullName>Other Grants and Applications</fullName>
+                <default>false</default>
+                <label>Other Grants and Applications</label>
+            </value>
+            <value>
+                <fullName>Additional Section for Letters and Declaration</fullName>
+                <default>false</default>
+                <label>Additional Section for Letters and Declaration</label>
+            </value>
+            <value>
+                <fullName>Budget</fullName>
+                <default>false</default>
+                <label>Budget</label>
+            </value>
+            <value>
+                <fullName>Research Proposal</fullName>
+                <default>false</default>
+                <label>Research Proposal</label>
+            </value>
+            <value>
+                <fullName>Research Involving Human Participants</fullName>
+                <default>false</default>
+                <label>Research Involving Human Participants</label>
+            </value>
+            <value>
+                <fullName>Research Involving Experiment on Animals</fullName>
+                <default>false</default>
+                <label>Research Involving Experiment on Animals</label>
+            </value>
+            <value>
+                <fullName>Host Institution Details</fullName>
+                <default>false</default>
+                <label>Host Institution Details</label>
+            </value>
+            <value>
+                <fullName>Fellowship Supervisor Details</fullName>
+                <default>false</default>
+                <label>Fellowship Supervisor Details</label>
+            </value>
+            <value>
+                <fullName>Work Outside Host Institution (WOHI)</fullName>
+                <default>false</default>
+                <label>Work Outside Host Institution (WOHI)</label>
+            </value>
+            <value>
+                <fullName>Collaboration</fullName>
+                <default>false</default>
+                <label>Collaboration</label>
+            </value>
+            <value>
+                <fullName>Dissemination Plans</fullName>
+                <default>false</default>
+                <label>Dissemination Plans</label>
+            </value>
+            <value>
+                <fullName>Additional Role</fullName>
+                <default>false</default>
+                <label>Additional Role</label>
+            </value>
+            <value>
+                <fullName>Mentor Details</fullName>
+                <default>false</default>
+                <label>Mentor Details</label>
+            </value>
+            <value>
+                <fullName>Sponsor Details</fullName>
+                <default>false</default>
+                <label>Sponsor Details</label>
+            </value>
+            <value>
+                <fullName>Data Management and Data Sharing</fullName>
+                <default>false</default>
+                <label>Data Management and Data Sharing</label>
+            </value>
+            <value>
+                <fullName>Research Team</fullName>
+                <default>false</default>
+                <label>Research Team</label>
+            </value>
+            <value>
+                <fullName>Human Participants</fullName>
+                <default>false</default>
+                <label>Human Participants</label>
+            </value>
+            <value>
+                <fullName>Animal Research</fullName>
+                <default>false</default>
+                <label>Animal Research</label>
+            </value>
+            <value>
+                <fullName>Investigator Profiles / CV</fullName>
+                <default>false</default>
+                <label>Investigator Profiles / CV</label>
+            </value>
+            <value>
+                <fullName>Other Grants &amp; Applications</fullName>
+                <default>false</default>
+                <label>Other Grants &amp; Applications</label>
+            </value>
+            <value>
+                <fullName>Participating Institutions</fullName>
+                <default>false</default>
+                <label>Participating Institutions</label>
+            </value>
+            <value>
+                <fullName>Dissemination &amp; Outputs</fullName>
+                <default>false</default>
+                <label>Dissemination &amp; Outputs</label>
+            </value>
+            <value>
+                <fullName>Milestones &amp; Timeline</fullName>
+                <default>false</default>
+                <label>Milestones &amp; Timeline</label>
+            </value>
+            <value>
+                <fullName>Additional Roles</fullName>
+                <default>false</default>
+                <label>Additional Roles</label>
+            </value>
+            <value>
+                <fullName>Letters &amp; Documents</fullName>
+                <default>false</default>
+                <label>Letters &amp; Documents</label>
+            </value>
+            <value>
+                <fullName>Declarations</fullName>
+                <default>false</default>
+                <label>Declarations</label>
+            </value>
+            <value>
+                <fullName>Potential / Restricted Reviewers</fullName>
+                <default>false</default>
+                <label>Potential / Restricted Reviewers</label>
+            </value>
+            <value>
+                <fullName>Review &amp; Submit</fullName>
+                <default>false</default>
+                <label>Review &amp; Submit</label>
+            </value>
+            <value>
+                <fullName>Animal Experiments</fullName>
+                <default>false</default>
+                <label>Animal Experiments</label>
+            </value>
+            <value>
+                <fullName>Attachments</fullName>
+                <default>false</default>
+                <label>Attachments</label>
+            </value>
+            <value>
+                <fullName>Budget and Justification</fullName>
+                <default>false</default>
+                <label>Budget and Justification</label>
+            </value>
+            <value>
+                <fullName>Collaborative Engagement</fullName>
+                <default>false</default>
+                <label>Collaborative Engagement</label>
+            </value>
+            <value>
+                <fullName>Data Management</fullName>
+                <default>false</default>
+                <label>Data Management</label>
+            </value>
+            <value>
+                <fullName>Data Management and Sharing</fullName>
+                <default>false</default>
+                <label>Data Management and Sharing</label>
+            </value>
+            <value>
+                <fullName>Document Uploads</fullName>
+                <default>false</default>
+                <label>Document Uploads</label>
+            </value>
+            <value>
+                <fullName>Governance and Oversight</fullName>
+                <default>false</default>
+                <label>Governance and Oversight</label>
+            </value>
+            <value>
+                <fullName>Milestones &amp; Gantt</fullName>
+                <default>false</default>
+                <label>Milestones &amp; Gantt</label>
+            </value>
+            <value>
+                <fullName>Other Roles</fullName>
+                <default>false</default>
+                <label>Other Roles</label>
+            </value>
+            <value>
+                <fullName>Programme Integration</fullName>
+                <default>false</default>
+                <label>Programme Integration</label>
+            </value>
+            <value>
+                <fullName>Proposed Output &amp; Dissemination Plans</fullName>
+                <default>false</default>
+                <label>Proposed Output &amp; Dissemination Plans</label>
+            </value>
+            <value>
+                <fullName>Reviewers</fullName>
+                <default>false</default>
+                <label>Reviewers</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

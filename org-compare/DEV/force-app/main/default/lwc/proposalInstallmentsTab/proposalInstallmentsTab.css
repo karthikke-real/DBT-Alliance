@@ -1,0 +1,633 @@
+:host {
+    display: block;
+}
+
+/* outer white shell holding the banner + list card (same as Service Requests' .sra-shell: no outer margin, just padding) */
+.fi-page {
+    padding: 1rem;
+    padding-top: 12px;
+    background: #ffffff;
+    border: 1px solid #e5e9f0;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+}
+
+/* ---- banner (same as My Dashboard) ---- */
+.fi-banner {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 88px;
+    padding: 0 2rem;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.fi-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.fi-banner-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.fi-banner-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.fi-banner-title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.fi-banner-subtitle {
+    margin: 0.125rem 0 0;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ---- white card ---- */
+.fi-card {
+    padding: 16px 0 12px 0;
+    background: #ffffff;
+    border: 1px solid #eef1f6;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.fi-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 0 16px;
+}
+
+.fi-toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.fi-filters {
+    flex-wrap: wrap;
+}
+
+.fi-tab-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.fi-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button.fi-tab-pill {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.fi-tab-pill_inactive {
+    background: #ffffff;
+    color: #8b1e3f;
+    box-shadow: inset 0 0 0 1px #f0d3db;
+}
+
+.fi-tab-pill_inactive:hover {
+    background: #fdf2f4;
+}
+
+.fi-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 1rem;
+    background: #f3d9e0;
+    color: #8b1e3f;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.fi-refresh-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.fi-refresh-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ---- filter boxes (same look as the dashboard filters) ---- */
+.fi-select,
+.fi-search-input {
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid #d8dde5;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172554;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fi-select {
+    min-width: 200px;
+    padding: 0 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.fi-select:hover,
+.fi-search-input:hover {
+    border-color: #8b1e3f;
+}
+
+.fi-select:focus,
+.fi-search-input:focus {
+    border-color: #8b1e3f;
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.12);
+}
+
+.fi-search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 220px;
+}
+
+.fi-search-icon {
+    position: absolute;
+    left: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    --slds-c-icon-color-foreground-default: #64748b;
+}
+
+.fi-search-input {
+    width: 100%;
+    padding: 0 0.6rem 0 2rem;
+}
+
+.fi-search-input::placeholder {
+    color: #94a3b8;
+}
+
+/* ---- table ---- */
+.fi-table-wrap {
+    overflow-x: auto;
+}
+
+.fi-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.fi-table thead tr {
+    background: #f4f7fc;
+}
+
+.fi-th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #16325c;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f4;
+    user-select: none;
+}
+
+.fi-th_sortable {
+    cursor: pointer;
+}
+
+.fi-th_right,
+.fi-td_right {
+    text-align: right;
+}
+
+.fi-sort-icon {
+    margin-left: 0.25rem;
+    vertical-align: middle;
+    opacity: 0.35;
+}
+
+.fi-sort-icon_active {
+    opacity: 1;
+}
+
+.fi-tr {
+    background: #ffffff;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.fi-tr:hover {
+    background: #f7fafe;
+}
+
+.fi-tr:not(:last-child) .fi-td {
+    border-bottom: 1px solid #eef1f6;
+}
+
+.fi-td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    color: #16325c;
+}
+
+.fi-td_action {
+    white-space: nowrap;
+}
+
+.fi-sub {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    color: #8a4b00;
+}
+
+.fi-applicant {
+    color: #8b1e3f;
+    font-weight: 600;
+}
+
+.fi-applicant_link {
+    cursor: pointer;
+}
+
+.fi-applicant_link:hover {
+    text-decoration: underline;
+}
+
+/* ---- proposal cell (icon + id) ---- */
+.fi-cell {
+    display: flex;
+    align-items: center;
+}
+
+.fi-cell-icon {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    background: #f3d9e0;
+}
+
+.fi-cell_clickable {
+    cursor: pointer;
+}
+
+.fi-cell-value {
+    font-weight: 600;
+    font-size: 0.8125rem;
+}
+
+.fi-cell-value_link {
+    color: #8b1e3f;
+}
+
+.fi-cell_clickable:hover .fi-cell-value_link {
+    text-decoration: underline;
+}
+
+.fi-cell-sub {
+    margin-top: 1px;
+    font-size: 0.6875rem;
+    color: #8c8c8c;
+}
+
+/* ---- badges ---- */
+.fi-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px 3px 8px;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.fi-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.fi-badge_success {
+    background: #e3f8ec;
+    color: #1b8a4c;
+}
+
+.fi-badge_warning {
+    background: #fff3e0;
+    color: #b7791f;
+}
+
+.fi-badge_error {
+    background: #fdeceb;
+    color: #c23934;
+}
+
+.fi-badge_purple {
+    background: #f2e9fd;
+    color: #7c3aed;
+}
+
+.fi-badge_neutral {
+    background: #f3f2f2;
+    color: #514f4d;
+}
+
+.fi-badge_lightblue {
+    background: #e3f1fd;
+    color: #0b5cab;
+}
+
+.fi-badge_outline {
+    background: #ffffff;
+    color: #64748b;
+    border: 1px dashed #cbd5e1;
+}
+
+/* ---- Payments button (same as the dashboard row buttons) ---- */
+.fi-open-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    margin: 0;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.fi-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* all action buttons share one size, so Payments, Expenses and the review buttons line up */
+.fi-actions .fi-open-btn {
+    box-sizing: border-box;
+    justify-content: center;
+    min-height: 28px;
+    padding: 5px 12px;
+    line-height: 1;
+}
+
+.fi-open-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    box-shadow: inset 0 0 0 1px #8b1e3f;
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.fi-open-btn_secondary:hover {
+    background: #fdf2f4;
+}
+
+/* the outlined buttons keep their maroon text and a visible maroon icon (the base rules force a white icon) */
+.fi-open-btn.fi-open-btn_secondary .fi-open-btn-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+    --sds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.fi-open-btn.fi-open-btn_secondary:hover {
+    background: #fdf2f4;
+    color: #8b1e3f;
+    box-shadow: inset 0 0 0 1px #8b1e3f, 0 4px 10px rgba(139, 30, 63, 0.18);
+}
+
+.fi-open-btn:hover {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.fi-open-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ---- pager ---- */
+.fi-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 0 16px;
+    border-top: 1px solid #eef1f6;
+}
+
+.fi-range {
+    font-size: 0.75rem;
+    color: #475569;
+}
+
+.fi-pager-buttons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fi-page-btn {
+    min-width: 2rem;
+    height: 2rem;
+    border: 1px solid #d8dde5;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #8b1e3f;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.fi-page-btn:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.fi-page-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.fi-page-label {
+    min-width: 54px;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #8b1e3f;
+}
+
+/* ---- states ---- */
+.fi-loading {
+    position: relative;
+    min-height: 160px;
+}
+
+.fi-error {
+    margin: 0 16px;
+    padding: 10px 14px;
+    color: #b91c3c;
+    background: #fce7ea;
+    border: 1px solid #f5c2cb;
+    border-radius: 8px;
+}
+
+.fi-empty {
+    margin: 0 16px;
+    padding: 36px 16px;
+    text-align: center;
+    background: #fafbfd;
+    border: 1px dashed #d8dde5;
+    border-radius: 8px;
+}
+
+.fi-empty-title {
+    font-weight: 700;
+    color: #172554;
+}
+
+.fi-empty-text {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+/* ---- popup (same behaviour as the dashboard popups) ---- */
+.fi-backdrop {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(71, 79, 94, 0.32);
+}
+
+.fi-modal-anim .slds-modal__container {
+    animation: fi-modal-container-pop 0.28s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes fi-modal-container-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.fi-modal-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 10px 16px;
+    border-bottom: none;
+    box-shadow: none;
+}
+
+.fi-large-modal {
+    /* nearly full screen - leaves room above the card for the close (x) button */
+    box-sizing: border-box;
+    width: 96%;
+    max-width: 96%;
+    height: 100vh;
+    max-height: 100vh;
+    margin: 0 auto;
+    /* Old: padding: 3rem 0 1.25rem 0;  (room for the close icon above the card) */
+    padding: 1.25rem 0;
+}
+
+.fi-large-modal .slds-modal__content {
+    /* Old: border-radius: 0; */
+    border-radius: 8px;
+    overflow-x: hidden;
+}
+
+.fi-large-modal .slds-modal__content {
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .fi-large-modal {
+        max-width: 100%;
+    }
+}
+
+.fi-banner-art {
+    flex-shrink: 0;
+    width: 70px;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+}
+
+.fi-banner-art svg {
+    width: 100%;
+    height: auto;
+}

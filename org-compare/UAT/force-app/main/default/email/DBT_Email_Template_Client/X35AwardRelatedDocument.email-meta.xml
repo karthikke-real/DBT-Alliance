@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>35Award related Document submission</name>
+    <style>none</style>
+    <subject>Action Required: Submit Documents Before Grant Setup – {Award_ID}</subject>
+    <textOnly>Dear {Applicant_First_Name},
+
+Congratulations again on your award for {Scheme_Name} ({Award_ID}). To proceed with grant activation and finance setup, we require a few documents from you. Please upload these on the portal at your earliest convenience.
+
+Award ID: {Award_ID}
+Scheme: {Scheme_Name}
+Submission deadline: {Document_Submission_Deadline}
+
+Documents required:
+
+• {Document_1_Name}
+• {Document_2_Name}
+• {Document_3_Name}
+• {Document_4_Name}
+
+Grant activation and disbursement cannot begin until all required documents are received and verified. Please submit them as early as possible to avoid delays to your grant start date.
+
+If you have any questions about the required documents, please contact us at grants@indiaalliance.org, quoting your Reference ID.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

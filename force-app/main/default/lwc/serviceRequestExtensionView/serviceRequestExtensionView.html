@@ -1,0 +1,303 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-ev-title"
+        class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+        <div class="slds-modal__container vp-modal">
+            <header class="vp-header">
+                <div class="vp-header__icon">
+                    <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+                </div>
+                <h2 id="sra-ev-title" class="vp-header__title slds-truncate">{title}</h2>
+                <div class="vp-header__art" aria-hidden="true"></div>
+            </header>
+
+            <div class="slds-modal__content vp-body">
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative vp-loading">
+                        <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:if={error}>
+                    <div class="vp-error">{error}</div>
+                </template>
+
+                <div class="vp-grid">
+                    <div class="vp-field">
+                        <span class="vp-label">Active Grant<span class="vp-req">*</span></span>
+                        <div class="vp-input">{proposalDisplay}</div>
+                    </div>
+                    <div class="vp-field">
+                        <span class="vp-label">Request Type<span class="vp-req">*</span></span>
+                        <div class="vp-input">{typeDisplay}</div>
+                    </div>
+                </div>
+                <hr class="vp-divider" />
+
+                <template lwc:if={hasDetails}>
+                    <div class="vp-banner">
+                        <lightning-icon icon-name="utility:event" size="x-small"></lightning-icon>
+                        <div>
+                            <div class="vp-banner__title">Extension requested</div>
+                            <div class="vp-banner__text">{bannerText}</div>
+                        </div>
+                    </div>
+
+                    <div class="ev-dates">
+                        <div class="ev-date">
+                            <span class="vp-fact__label">Proposal end date</span>
+                            <span class="ev-date__value">{proposalEnd}</span>
+                        </div>
+                        <div class="ev-date__arrow" aria-hidden="true">
+                            <lightning-icon icon-name="utility:right" size="x-small"></lightning-icon>
+                        </div>
+                        <div class="ev-date ev-date_new">
+                            <span class="vp-fact__label">Extension requested</span>
+                            <span class="ev-date__value">{extensionTo}</span>
+                        </div>
+                    </div>
+
+                    <!-- Project milestones -->
+                    <h3 class="ev-h">Project Milestones</h3>
+                    <template lwc:if={hasMilestones}>
+                        <div class="ev-scroll">
+                            <table class="ev-table">
+                                <thead>
+                                    <tr>
+                                        <th>Milestones</th>
+                                        <th>Deliverables mapped to the objective</th>
+                                        <th>Start Date</th>
+                                        <th>End Date</th>
+                                        <th>Location expected to deliver the milestone/outcome</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={milestones} for:item="m">
+                                        <tr key={m.id}>
+                                            <td>{m.milestone}</td>
+                                            <td>{m.deliverables}</td>
+                                            <td>{m.start}</td>
+                                            <td>{m.end}</td>
+                                            <td>{m.location}</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="vp-empty">No project milestones.</div>
+                    </template>
+
+                    <!-- Gantt chart: responsive, bars are placed in % of the range -->
+                    <template lwc:if={hasGantt}>
+                        <h3 class="ev-h">Gantt Chart</h3>
+                        <div class="ev-gantt">
+                            <div class="ev-gantt__side">
+                                <div class="ev-gantt__corner"></div>
+                                <template for:each={gantt.rows} for:item="row">
+                                    <div key={row.key} class="ev-gantt__name">
+                                        <span class="ev-dot" style={row.dotStyle}></span>
+                                        <span class="ev-gantt__label">{row.name}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <div class="ev-gantt__scroll">
+                                <div class="ev-gantt__inner" style={gantt.trackStyle}>
+                                    <div class="ev-gantt__years">
+                                        <template for:each={gantt.years} for:item="y">
+                                            <div key={y.key} class="ev-gantt__year" style={y.style}>{y.year}</div>
+                                        </template>
+                                    </div>
+                                    <div class="ev-gantt__months">
+                                        <template for:each={gantt.months} for:item="mo">
+                                            <div key={mo.key} class="ev-gantt__month">{mo.label}</div>
+                                        </template>
+                                    </div>
+                                    <template for:each={gantt.rows} for:item="row">
+                                        <div key={row.key} class="ev-gantt__row" style={gantt.gridStyle}>
+                                            <template for:each={row.bars} for:item="b">
+                                                <div key={b.key} class={b.cls} style={b.style} title={b.title}></div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ev-legend">
+                            <span class="ev-legend__item"><span class="ev-dot" style="background:#4f46e5"></span>Milestone</span>
+                            <span class="ev-legend__item"><span class="ev-dot" style="background:#b5173f"></span>Extension</span>
+                        </div>
+                    </template>
+
+                    <!-- Extension details -->
+                    <div class="ev-panel">
+                        <h3 class="ev-panel__title">Extension Details</h3>
+
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Proposal End date</span>
+                            <div class="vp-input">{proposalEnd}</div>
+                        </div>
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Extension requested to<span class="vp-req">*</span></span>
+                            <div class="vp-input">{extensionTo}</div>
+                        </div>
+
+                        <template lwc:if={hasAims}>
+                            <div class="ev-box">
+                                <div class="ev-box__title">Show work plan for the extension period</div>
+                                <div class="ev-scroll">
+                                    <table class="ev-table ev-table_plan">
+                                        <thead>
+                                            <tr>
+                                                <th>Month</th>
+                                                <template for:each={aimHeaders} for:item="aim">
+                                                    <th key={aim.key}>{aim.text}</th>
+                                                </template>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={planRows} for:item="row">
+                                                <tr key={row.key}>
+                                                    <td class="ev-plan__month">
+                                                        <div>{row.label}</div>
+                                                        <div class="ev-plan__sub">{row.sub}</div>
+                                                    </td>
+                                                    <template for:each={row.cells} for:item="cell">
+                                                        <td key={cell.key}>{cell.text}</td>
+                                                    </template>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Justify the extension request with short description of expected outcome and its relevance to overall goals of the project<span class="vp-req">*</span></span>
+                            <div class="vp-input ev-rich"><lightning-formatted-rich-text value={justificationOfExtension}></lightning-formatted-rich-text></div>
+                        </div>
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Provide an explanation for the delay in completion of the approved objectives and any steps you may have taken to mitigate the delay (200 words)<span class="vp-req">*</span></span>
+                            <div class="vp-input ev-rich"><lightning-formatted-rich-text value={explanationForDelay}></lightning-formatted-rich-text></div>
+                        </div>
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Transition plan of research activities and support staff hired on Fellowship<span class="vp-req">*</span></span>
+                            <div class="vp-input ev-rich"><lightning-formatted-rich-text value={transitionPlan}></lightning-formatted-rich-text></div>
+                        </div>
+
+                        <!-- Research output -->
+                        <template lwc:if={hasResearchOutput}>
+                            <div class="ev-box">
+                                <div class="ev-box__title">Research Output</div>
+                                <div class="ev-box__hint">Patents and publications recorded against this grant.</div>
+                                <template lwc:if={hasPatents}>
+                                    <div class="ev-sub">Patents</div>
+                                    <div class="ev-scroll">
+                                        <table class="ev-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Title</th><th>Inventors</th><th>Granting Agency</th><th>Patent Number</th>
+                                                    <th>Filing Date</th><th>Granted date</th><th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={patents} for:item="p">
+                                                    <tr key={p.id}>
+                                                        <td>{p.title}</td><td>{p.inventors}</td><td>{p.agency}</td><td>{p.number}</td>
+                                                        <td>{p.filing}</td><td>{p.granted}</td><td>{p.status}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </template>
+                                <template lwc:if={hasPublications}>
+                                    <div class="ev-sub">Publications</div>
+                                    <div class="ev-scroll">
+                                        <table class="ev-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Title</th><th>Applicant Role</th><th>Citations</th><th>Author Names</th>
+                                                    <th>Journal Name</th><th>PMID / DOI / URL</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={publications} for:item="p">
+                                                    <tr key={p.id}>
+                                                        <td>{p.title}</td><td>{p.role}</td><td>{p.citations}</td><td>{p.authors}</td>
+                                                        <td>{p.journal}</td><td>{p.pmid}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <!-- Financial support -->
+                        <template lwc:if={hasFinance}>
+                            <div class="ev-box">
+                                <div class="ev-box__title">Financial Support<span class="vp-req">*</span></div>
+                                <div class="ev-box__hint">Finance heads with the amount spent so far, and projected expenditure for the extension period.</div>
+                                <div class="ev-scroll">
+                                    <table class="ev-table ev-table_plain">
+                                        <thead>
+                                            <tr>
+                                                <th>Finance head</th>
+                                                <th>Estimated expenditure till current end date (in ₹)</th>
+                                                <th>Projected expenditure in extension period (in ₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={finance} for:item="f">
+                                                <tr key={f.key}>
+                                                    <td>{f.head}</td><td>{f.estimated}</td><td>{f.projected}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </template>
+
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Any fund re-allocation proposed between ring fenced and transferable funds during the extension period?<span class="vp-req">*</span></span>
+                            <div class="ev-radios">
+                                <div class={fundYesClass}><span class="ev-radio__dot"></span>Yes</div>
+                                <div class={fundNoClass}><span class="ev-radio__dot"></span>No</div>
+                            </div>
+                        </div>
+
+                        <div class="vp-field ev-gap">
+                            <span class="vp-label">Justification (500 words)<span class="vp-req">*</span></span>
+                            <div class="vp-input ev-rich"><lightning-formatted-rich-text value={justification}></lightning-formatted-rich-text></div>
+                        </div>
+
+                        <template for:each={documentGroups} for:item="group">
+                            <div key={group.key} class="vp-field ev-gap">
+                                <span class="vp-label">{group.title}</span>
+                                <template for:each={group.files} for:item="file">
+                                    <div key={file.id} class="ev-file">
+                                        <span class="ev-file__name">{file.name}</span>
+                                        <template lwc:if={file.hasUrl}>
+                                            <button type="button" class="ev-file__btn" data-url={file.url} onclick={handleOpenDocument}>
+                                                <lightning-icon icon-name="utility:preview" size="xx-small"></lightning-icon>
+                                                <span>View</span>
+                                            </button>
+                                        </template>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <footer class="vp-footer">
+                <button type="button" class="vp-btn" onclick={handleClose}>Close</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open vp-backdrop"></div>
+</template>

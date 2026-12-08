@@ -1,0 +1,32 @@
+<template>
+    <div class="ccn-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative ccn-loading">
+                <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="ccn-error" role="alert">{error}</p>
+            <button type="button" class="ccn-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="ccn-title">{heading}</h2>
+            <div class="ccn-divider"></div>
+
+            <template for:each={fields} for:item="field">
+                <div key={field.key} class="ccn-field">
+                    <label class="ccn-label">{field.label} <span class="ccn-limit">{field.limitLabel}</span></label>
+                    <template lwc:if={field.hasHelp}>
+                        <p class="ccn-help">{field.help}</p>
+                    </template>
+                    <div class={field.boxClass}>
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

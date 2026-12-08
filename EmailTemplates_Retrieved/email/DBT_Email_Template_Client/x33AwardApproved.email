@@ -1,0 +1,57 @@
+<html>
+<head>
+	<title>Award Approval Notification</title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #dddddd;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px;">
+						<p style="margin: 0 0 16px 0;">Dear {Applicant_last_Name},</p>
+
+						<p style="margin: 0 0 20px 0;">We are delighted to inform you that your application ({Application_ID}) for <strong>{Scheme_Name}</strong> has been <strong>approved</strong> for an award by the India Alliance. Many congratulations on this achievement!</p>
+
+						<table cellpadding="0" cellspacing="0" style="background-color: #f9f9f9; border-left: 4px solid #8b1e3f; margin: 20px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding: 16px 20px;">
+									<p style="margin: 0 0 8px 0;"><strong>Reference ID:</strong> {Award_ID}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Scheme:</strong> {Scheme_Name}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Award amount:</strong> {Award_Amount}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Award duration:</strong> {Award_Duration}</p>
+
+									<p style="margin: 0;"><strong>Host institution:</strong> {Host_Institution}</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p style="margin: 20px 0 16px 0;">Before your grant can be activated, you will need to submit a few documents and complete some setup steps. We will send you a separate email shortly with the full list and instructions.</p>
+
+						<p style="margin: 0 0 20px 0;">Congratulations once again. If you have any questions about your award, please contact us at <a href="mailto:grants@indiaalliance.org" style="color: #8b1e3f; text-decoration: underline;">grants@indiaalliance.org</a>, quoting your Reference ID.</p>
+
+						<p style="margin: 30px 0 0 0;">Regards,<br />
+						<strong>{Senders&rsquo; Name and Designation}</strong><br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

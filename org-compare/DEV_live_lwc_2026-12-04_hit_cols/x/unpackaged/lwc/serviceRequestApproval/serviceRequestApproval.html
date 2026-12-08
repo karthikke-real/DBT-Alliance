@@ -1,0 +1,1021 @@
+<template>
+    <div class="sra-shell">
+        <div class="slds-p-around_medium sra-content">
+            <template lwc:if={showBanner}>
+            <div class="sra-banner slds-m-bottom_medium">
+                <div class="sra-banner__icon">
+                    <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
+                </div>
+                <div class="sra-banner__body">
+                    <h1 class="sra-banner__title">Service Requests</h1>
+                    <p class="sra-banner__subtitle">Review service requests raised on proposals and accept or reject them.</p>
+                </div>
+                <div class="sra-banner__art" aria-hidden="true">
+                    <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="120" cy="35" r="34" fill="#ffffff" opacity="0.18"></circle>
+                        <circle cx="30" cy="105" r="24" fill="#ffffff" opacity="0.14"></circle>
+                        <rect x="42" y="18" width="70" height="94" rx="10" fill="#ffffff" opacity="0.95"></rect>
+                        <rect x="60" y="10" width="34" height="16" rx="4" fill="#8b1e3f"></rect>
+                        <rect x="54" y="40" width="46" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <rect x="54" y="56" width="46" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <rect x="54" y="72" width="30" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <path d="M56 41 l3 3 6 -6" stroke="#b0284f" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M56 57 l3 3 6 -6" stroke="#b0284f" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="104" cy="94" r="16" fill="none" stroke="#8b1e3f" stroke-width="4"></circle>
+                        <line x1="115" y1="105" x2="128" y2="118" stroke="#8b1e3f" stroke-width="4"
+                            stroke-linecap="round"></line>
+                    </svg>
+                </div>
+            </div>
+            </template>
+
+            <lightning-card class="sra-card-soft">
+                <div class="sra-toolbar">
+                    <div class="sra-toolbar-top">
+                        <span class="sra-title-icon">
+                            <lightning-icon icon-name="utility:list" size="x-small" variant="inverse"></lightning-icon>
+                        </span>
+                        <div class="sra-type-wrap">
+                            <label class="sra-type-label" for="sra-type-select">Request Type</label>
+                            <select id="sra-type-select" class="sra-select sra-type-select" onchange={handleSelectTab}>
+                                <template for:each={tabs} for:item="tab">
+                                    <option key={tab.key} value={tab.key} selected={tab.selected} title={tab.title}>
+                                        {tab.label}</option>
+                                </template>
+                            </select>
+                        </div>
+                        <div class="sra-search-wrap">
+                            <lightning-icon icon-name="utility:search" size="xx-small"
+                                class="sra-search-icon"></lightning-icon>
+                            <input type="search" class="sra-search-input" aria-label="Search"
+                                placeholder="Search proposal, applicant, status, type or name..." value={searchTerm}
+                                oninput={handleSearch} />
+                        </div>
+                        <div class="sra-toolbar-actions">
+                            <select class="sra-select sra-created-sort" aria-label="Sort by Created Date"
+                                title="Sort by Created Date" onchange={handleCreatedSort}>
+                                <template for:each={createdSortOptions} for:item="opt">
+                                    <option key={opt.value} value={opt.value} selected={opt.selected}>{opt.label}
+                                    </option>
+                                </template>
+                            </select>
+                            <button type="button" class="sra-refresh-btn" title="Refresh" aria-label="Refresh"
+                                onclick={handleRefresh} disabled={isLoading}>
+                                <lightning-icon icon-name="utility:refresh" size="xx-small"
+                                    class="sra-refresh-btn-icon"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative slds-p-around_large">
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:elseif={error}>
+                    <div class="slds-text-color_error slds-p-around_medium">
+                        <lightning-icon icon-name="utility:error" size="x-small" variant="error"
+                            class="slds-m-right_x-small"></lightning-icon>
+                        {error}
+                    </div>
+                </template>
+                <template lwc:else>
+                    <template lwc:if={showEmpty}>
+                        <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small">
+                            </lightning-icon>
+                            <p>No Service Requests found.</p>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class={tableWrapClass}>
+                            <table class="sra-table">
+                                <thead>
+                                    <tr>
+                                        <template for:each={columns} for:item="col">
+                                            <th key={col.key} class="sra-th sra-th_sortable" data-key={col.key}
+                                                aria-sort={col.ariaSort} onclick={handleSort}>
+                                                <span class="sra-th__label">{col.label}</span>
+                                                <lightning-icon icon-name={col.iconName} size="xx-small"
+                                                    class={col.iconClass}></lightning-icon>
+                                            </th>
+                                        </template>
+                                        <template lwc:if={hasStaffColumn}>
+                                            <th class="sra-th">{detailHeader}</th>
+                                        </template>
+                                        <template lwc:if={hasDocumentsColumn}>
+                                            <th class="sra-th">User Documents</th>
+                                        </template>
+                                        <th class="sra-th sra-th_action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={rows} for:item="row">
+                                        <tr key={row.id} class="sra-tr">
+                                            <template for:each={row.cells} for:item="cell">
+                                                <td key={cell.key} class="sra-td">
+                                                    <template lwc:if={cell.isProposal}>
+                                                        <div class={cell.proposalClass} data-id={cell.proposalRecordId}
+                                                            onclick={handleOpenProposal}>
+                                                            <div class="composite-cell__icon">
+                                                                <lightning-icon icon-name="utility:file" size="x-small">
+                                                                </lightning-icon>
+                                                            </div>
+                                                            <div class="composite-cell__text">
+                                                                <div class="composite-cell__value composite-cell__value_link slds-truncate"
+                                                                    title={cell.display}>{cell.display}</div>
+                                                                <div class="composite-cell__sub">Proposal</div>
+                                                            </div>
+                                                        </div>
+                                                    </template>
+                                                    <template lwc:elseif={cell.isStatus}>
+                                                        <template lwc:if={cell.display}>
+                                                            <span class={cell.statusClass}>
+                                                                <span class="status-dot"></span>{cell.display}
+                                                            </span>
+                                                            <template lwc:if={cell.hasInfo}>
+                                                                <span class="sra-info" title={cell.infoText} tabindex="0"
+                                                                    aria-label={cell.infoText}>
+                                                                    <lightning-icon icon-name="utility:info" size="xx-small"
+                                                                        class="sra-info-icon"></lightning-icon>
+                                                                </span>
+                                                            </template>
+                                                        </template>
+                                                    </template>
+                                                    <template lwc:elseif={cell.isRequest}>
+                                                        <button type="button" class="sra-link slds-truncate" title={cell.display}
+                                                            data-id={cell.requestId} onclick={handleOpenRequest}>{cell.display}</button>
+                                                        <template lwc:if={cell.createdLabel}>
+                                                            <div class="composite-cell__sub" title="Created Date">{cell.createdLabel}</div>
+                                                        </template>
+                                                    </template>
+                                                    <template lwc:elseif={cell.isVisit}>
+                                                        <template lwc:if={cell.visitId}>
+                                                            <button type="button" class="sra-link slds-truncate" title={cell.display}
+                                                                data-id={cell.visitId} onclick={handleOpenVisit}>{cell.display}</button>
+                                                        </template>
+                                                    </template>
+                                                    <template lwc:elseif={cell.isLong}>
+                                                        <div class="composite-cell__value sra-justification" title={cell.display}>
+                                                            {cell.display}</div>
+                                                    </template>
+                                                    <template lwc:else>
+                                                        <div class={cell.valueClass} title={cell.display}>{cell.display}</div>
+                                                    </template>
+                                                </td>
+                                            </template>
+                                            <template lwc:if={hasStaffColumn}>
+                                                <td class="sra-td">
+                                                    <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                        onclick={handleViewStaff}>
+                                                        <span>View</span>
+                                                        <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                            class="sra-btn-icon"></lightning-icon>
+                                                    </button>
+                                                </td>
+                                            </template>
+                                            <template lwc:if={hasDocumentsColumn}>
+                                                <td class="sra-td">
+                                                    <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                        onclick={handleViewDocuments}>
+                                                        <span>View</span>
+                                                        <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                            class="sra-btn-icon"></lightning-icon>
+                                                    </button>
+                                                </td>
+                                            </template>
+                                            <td class="sra-td sra-td_action">
+                                                <div class="sra-action-cell">
+                                                    <template lwc:if={hasViewDetails}>
+                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                            title="View Details" onclick={handleViewDetails}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={hasHostTransferView}>
+                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                            title="View Details" onclick={handleViewHostTransfer}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={hasParticipantChangeView}>
+                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                            title="View Details" onclick={handleViewParticipantChange}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={hasExtensionView}>
+                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
+                                                            title="View Details" onclick={handleViewExtension}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={hasDateChangeView}>
+                                                        <button type="button" class="sra-btn sra-btn_view"
+                                                            data-id={row.id} title="View Details"
+                                                            onclick={handleViewDateChange}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={hasVisitModificationView}>
+                                                        <button type="button" class="sra-btn sra-btn_view"
+                                                            data-id={row.id} title="View Details"
+                                                            onclick={handleViewVisitModification}>
+                                                            <span>View</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="sra-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={row.isPending}>
+                                                        <template lwc:if={row.movedLabel}>
+                                                            <span class="slds-badge slds-badge_lightblue">{row.movedLabel}</span>
+                                                        </template>
+                                                        <template lwc:if={row.showAccept}>
+                                                            <button type="button" class="sra-btn sra-btn_accept"
+                                                                data-id={row.id} onclick={handleAccept}>
+                                                                <span>Accept</span>
+                                                                <lightning-icon icon-name="utility:check" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showMoveToFo}>
+                                                            <button type="button" class="sra-btn sra-btn_accept"
+                                                                data-id={row.id} data-target="Finance Officer" onclick={handleAssign}>
+                                                                <span>Move to Finance Officer</span>
+                                                                <lightning-icon icon-name="utility:forward" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showAssignFm}>
+                                                            <button type="button" class="sra-btn sra-btn_return"
+                                                                data-id={row.id} data-target="Finance Manager" onclick={handleAssign}>
+                                                                <span>Assign to Finance Manager</span>
+                                                                <lightning-icon icon-name="utility:forward" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showAssignFo}>
+                                                            <button type="button" class="sra-btn sra-btn_return"
+                                                                data-id={row.id} data-target="Finance Officer" onclick={handleAssign}>
+                                                                <span>Reassign to Finance Officer</span>
+                                                                <lightning-icon icon-name="utility:undo" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showAssignGt}>
+                                                            <button type="button" class="sra-btn sra-btn_return"
+                                                                data-id={row.id} data-target="Grant Team" onclick={handleAssign}>
+                                                                <span>Reassign to GT</span>
+                                                                <lightning-icon icon-name="utility:undo" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showReject}>
+                                                            <button type="button" class="sra-btn sra-btn_reject"
+                                                                data-id={row.id} onclick={handleReject}>
+                                                                <span>Reject</span>
+                                                                <lightning-icon icon-name="utility:close" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                        <template lwc:if={row.showReturn}>
+                                                            <button type="button" class="sra-btn sra-btn_return"
+                                                                data-id={row.id} onclick={handleReturn}>
+                                                                <span>Return</span>
+                                                                <lightning-icon icon-name="utility:undo" size="xx-small"
+                                                                    class="sra-btn-icon"></lightning-icon>
+                                                            </button>
+                                                        </template>
+                                                    </template>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                </template>
+
+                <div slot="footer" class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <div class="slds-text-body_small slds-text-color_weak slds-m-right_medium">
+                            Showing {showingFrom} to {showingTo} of {totalRecords} entries
+                        </div>
+                        <label class="slds-text-body_small slds-text-color_weak slds-m-right_x-small"
+                            for="sra-page-size">Rows per page</label>
+                        <select id="sra-page-size" class="sra-select" onchange={handlePageSize}>
+                            <template for:each={pageSizeOptions} for:item="opt">
+                                <option key={opt.value} value={opt.value} selected={opt.selected}>{opt.label}</option>
+                            </template>
+                        </select>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center sra-pager">
+                        <lightning-button-icon icon-name="utility:jump_to_left" alternative-text="First" title="First"
+                            variant="border-filled" onclick={handleFirstPage} disabled={isFirstPage}
+                            class="slds-m-right_xxx-small"></lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous"
+                            title="Previous" variant="border-filled" onclick={handlePreviousPage}
+                            disabled={isFirstPage} class="slds-m-right_xxx-small"></lightning-button-icon>
+                        <template for:each={pageNumbers} for:item="page">
+                            <lightning-button key={page.value} label={page.value} name={page.value}
+                                variant={page.variant} onclick={handlePageSelect}
+                                class="slds-m-horizontal_xxx-small sra-page-btn"></lightning-button>
+                        </template>
+                        <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next" title="Next"
+                            variant="border-filled" onclick={handleNextPage} disabled={isLastPage}
+                            class="slds-m-left_xxx-small"></lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:jump_to_right" alternative-text="Last" title="Last"
+                            variant="border-filled" onclick={handleLastPage} disabled={isLastPage}
+                            class="slds-m-left_xxx-small"></lightning-button-icon>
+                    </div>
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+
+    <template lwc:if={showStaff}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-staff-title"
+            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+            <div class="slds-modal__container sra-small-modal sra-staff-modal">
+                <header class="slds-modal__header sra-modal-header">
+                    <h2 id="sra-staff-title" class="sra-modal-title slds-hyphenate">{staffTitle}</h2>
+                </header>
+                <div class="slds-modal__content sra-modal-body">
+                    <template lwc:if={staffLoading}>
+                        <div class="slds-is-relative slds-p-around_large">
+                            <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                        </div>
+                    </template>
+                    <template lwc:if={staffError}>
+                        <div class="slds-text-color_error">{staffError}</div>
+                    </template>
+                    <template lwc:if={showStaffTables}>
+                        <template lwc:if={showOldStaff}>
+                        <h3 class="sra-staff-heading">Old (being replaced)</h3>
+                        <template lwc:if={hasOldStaff}>
+                            <div class="sra-table-wrap">
+                                <table class="sra-table">
+                                    <thead>
+                                        <tr>
+                                            <template for:each={detailHeaders} for:item="h">
+                                                <th key={h.key} class="sra-th">{h.label}</th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={oldStaff} for:item="st">
+                                            <tr key={st.id} class="sra-tr">
+                                                <template for:each={st.cells} for:item="c">
+                                                    <td key={c.key} class="sra-td">{c.value}</td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="sra-modal-message">None.</p>
+                        </template>
+                        </template>
+                        <h3 class="sra-staff-heading">{newStaffHeading}</h3>
+                        <template lwc:if={hasNewStaff}>
+                            <div class="sra-table-wrap">
+                                <table class="sra-table">
+                                    <thead>
+                                        <tr>
+                                            <template for:each={detailHeaders} for:item="h">
+                                                <th key={h.key} class="sra-th">{h.label}</th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={newStaff} for:item="st">
+                                            <tr key={st.id} class="sra-tr">
+                                                <template for:each={st.cells} for:item="c">
+                                                    <td key={c.key} class="sra-td">{c.value}</td>
+                                                </template>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                        <template lwc:else>
+                            <p class="sra-modal-message">None.</p>
+                        </template>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer sra-modal-footer">
+                    <button type="button" class="sra-btn sra-btn_cancel" onclick={closeStaff}>Close</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showDocuments}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-docs-title"
+            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+            <div class="slds-modal__container sra-small-modal">
+                <header class="slds-modal__header sra-modal-header">
+                    <h2 id="sra-docs-title" class="sra-modal-title slds-hyphenate">{documentsTitle}</h2>
+                </header>
+                <div class="slds-modal__content sra-modal-body">
+                    <template lwc:if={docsLoading}>
+                        <div class="slds-is-relative slds-p-around_large">
+                            <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                        </div>
+                    </template>
+                    <template lwc:if={docsError}>
+                        <div class="slds-text-color_error">{docsError}</div>
+                    </template>
+                    <template lwc:if={noDocuments}>
+                        <p class="sra-modal-message">No documents have been uploaded for this request.</p>
+                    </template>
+                    <template for:each={docs} for:item="doc">
+                        <div key={doc.id} class="sra-doc-row">
+                            <div class="composite-cell__icon">
+                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                            </div>
+                            <div class="sra-doc-text">
+                                <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
+                                <div class="composite-cell__sub">{doc.meta}</div>
+                            </div>
+                            <template lwc:if={doc.hasUrl}>
+                                <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
+                                    rel="noopener noreferrer">
+                                    <span>Open</span>
+                                    <lightning-icon icon-name="utility:new_window" size="xx-small"
+                                        class="sra-btn-icon"></lightning-icon>
+                                </a>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer sra-modal-footer">
+                    <button type="button" class="sra-btn sra-btn_cancel" onclick={closeDocuments}>Close</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showExtension}>
+        <c-service-request-extension-view
+            request-id={extensionRow.id}
+            request-name={extensionRow.name}
+            proposal-id={extensionRow.proposalId}
+            request-type={extensionRow.requestType}
+            onclose={closeExtension}>
+        </c-service-request-extension-view>
+    </template>
+
+    <template lwc:if={showParticipantChange}>
+        <c-service-request-participant-change-view
+            request-id={participantChangeRow.id}
+            request-name={participantChangeRow.name}
+            proposal-id={participantChangeRow.proposalId}
+            request-type={participantChangeRow.requestType}
+            replaced-name={participantChangeRow.replacedParticipant}
+            new-name={participantChangeRow.newParticipant}
+            onclose={closeParticipantChange}>
+        </c-service-request-participant-change-view>
+    </template>
+
+    <template lwc:if={showHostTransfer}>
+        <c-service-request-host-transfer-view
+            request-id={hostTransferRow.id}
+            request-name={hostTransferRow.name}
+            proposal-id={hostTransferRow.proposalId}
+            request-type={hostTransferRow.requestType}
+            new-host-institution={hostTransferRow.newHostInstitution}
+            city={hostTransferRow.city}
+            state={hostTransferRow.state}
+            country={hostTransferRow.country}
+            proposed-start-date={hostTransferStartDate}
+            considerations={hostTransferRow.considerations}
+            infrastructure={hostTransferRow.infrastructure}
+            transition-plan={hostTransferRow.transitionPlan}
+            sponsor-name={hostTransferRow.sponsorName}
+            supervisor-name={hostTransferRow.supervisorName}
+            onclose={closeHostTransfer}>
+        </c-service-request-host-transfer-view>
+    </template>
+
+    <template lwc:if={showDetails}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-details-title"
+            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+            <div class="slds-modal__container sra-small-modal sra-details-modal">
+                <header class="slds-modal__header sra-modal-header sra-details-header">
+                    <div class="sra-banner__icon">
+                        <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
+                    </div>
+                    <h2 id="sra-details-title" class="sra-modal-title slds-hyphenate">{details.title}</h2>
+                </header>
+                <div class="slds-modal__content sra-modal-body">
+                    <div class="sra-form-grid sra-form-top">
+                        <div>
+                            <div class="sra-form-label">Active Grant<span class="sra-required">*</span></div>
+                            <div class="sra-form-box">
+                                <span>{details.activeGrant}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="sra-form-label">Request Type<span class="sra-required">*</span></div>
+                            <div class="sra-form-box">
+                                <span>{details.requestType}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <template lwc:if={details.isTransfer}>
+                        <div class="sra-info-note">
+                            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                            <span>Re-allocations are restricted to Transferable heads only up to allowable limits.</span>
+                        </div>
+
+                        <h3 class="sra-form-heading">General Details</h3>
+                        <div class="sra-form-grid">
+                            <div>
+                                <div class="sra-form-label">From Budget Head<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.fromBudgetHead}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sra-form-label">To Budget Head<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.toBudgetHead}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="sra-form-heading">Financial Details</h3>
+                        <div class="sra-form-grid">
+                            <div>
+                                <div class="sra-form-label">Amount (INR)<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.amountInr}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Justification Reason<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <lightning-formatted-rich-text value={details.justification}></lightning-formatted-rich-text>
+                        </div>
+                    </template>
+                    <template lwc:elseif={details.isGeneral}>
+                        <div class="sra-form-label">Request type (50 words)<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <lightning-formatted-rich-text value={details.generalRequestType}></lightning-formatted-rich-text>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Details (300 words)<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <lightning-formatted-rich-text value={details.requestDetails}></lightning-formatted-rich-text>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Upload supporting document<span class="sra-required">*</span></div>
+                        <div class="sra-upload-box">
+                            <template lwc:if={docsLoading}>
+                                <div class="slds-is-relative slds-p-around_large">
+                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                                </div>
+                            </template>
+                            <template lwc:if={docsError}>
+                                <div class="slds-text-color_error">{docsError}</div>
+                            </template>
+                            <template lwc:if={noDocuments}>
+                                <div class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value">No document uploaded</div>
+                                        <div class="composite-cell__sub">No file</div>
+                                    </div>
+                                </div>
+                            </template>
+                            <template for:each={docs} for:item="doc">
+                                <div key={doc.id} class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
+                                        <div class="composite-cell__sub">{doc.meta}</div>
+                                    </div>
+                                    <template lwc:if={doc.hasUrl}>
+                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
+                                            rel="noopener noreferrer">
+                                            <span>Open</span>
+                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
+                                                class="sra-btn-icon"></lightning-icon>
+                                        </a>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:elseif={details.isEthics}>
+                        <div class="sra-declaration">
+                            <span class="sra-declaration__check" role="checkbox" aria-readonly="true"
+                                aria-checked={details.acknowledged} aria-labelledby="sra-declaration-text">
+                                <template lwc:if={details.acknowledged}>
+                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                </template>
+                            </span>
+                            <p id="sra-declaration-text">I hereby declare that no experiments or research activities requiring ethics approval will be conducted without obtaining a valid ethics approval from the appropriate Institutional Ethics Committee (IEC) or relevant regulatory authority. I acknowledge my responsibility to maintain a valid ethics approval throughout the grant period and to submit updated approval certificates whenever required.<span class="sra-required">*</span></p>
+                        </div>
+
+                        <div class="sra-form-grid sra-form-block">
+                            <div>
+                                <div class="sra-form-label">Reference Number / Communication number of Final IEC Approval<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.iecReferenceNumber}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sra-form-label">Name of the Institution where the work / study will be conducted<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.institutionName}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sra-form-label">Nature of Work / Type of Study<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.natureOfWork}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Ethics Approval Valid</div>
+                        <div class="sra-form-grid sra-form-block">
+                            <div>
+                                <div class="sra-form-label">From<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.from}</span>
+                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sra-form-label">To<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.to}</span>
+                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Upload supporting document (Ethics Approval Certificate)<span class="sra-required">*</span></div>
+                        <div class="sra-upload-box">
+                            <template lwc:if={docsLoading}>
+                                <div class="slds-is-relative slds-p-around_large">
+                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                                </div>
+                            </template>
+                            <template lwc:if={docsError}>
+                                <div class="slds-text-color_error">{docsError}</div>
+                            </template>
+                            <template lwc:if={noDocuments}>
+                                <div class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value">No document uploaded</div>
+                                        <div class="composite-cell__sub">No file</div>
+                                    </div>
+                                </div>
+                            </template>
+                            <template for:each={docs} for:item="doc">
+                                <div key={doc.id} class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
+                                        <div class="composite-cell__sub">{doc.meta}</div>
+                                    </div>
+                                    <template lwc:if={doc.hasUrl}>
+                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
+                                            rel="noopener noreferrer">
+                                            <span>Open</span>
+                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
+                                                class="sra-btn-icon"></lightning-icon>
+                                        </a>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:elseif={details.isStaff}>
+                        <!-- HARD CODED sample layout: none of the values below come from the record yet -->
+                        <div class="sra-stats">
+                            <div class="sra-stat">
+                                <div class="sra-stat__label">
+                                    <lightning-icon icon-name="utility:moneybag" size="x-small" class="sra-stat__icon_green"></lightning-icon>
+                                    <span>Current Staff Salary</span>
+                                </div>
+                                <div class="sra-stat__value">&#8377;6,50,000</div>
+                            </div>
+                            <div class="sra-stat">
+                                <div class="sra-stat__label">
+                                    <lightning-icon icon-name="utility:chart" size="x-small" class="sra-stat__icon_pink"></lightning-icon>
+                                    <span>Revised Staff Cost</span>
+                                </div>
+                                <div class="sra-stat__value">&#8212;</div>
+                            </div>
+                            <div class="sra-stat">
+                                <div class="sra-stat__label">
+                                    <lightning-icon icon-name="utility:info" size="x-small" class="sra-stat__icon_orange"></lightning-icon>
+                                    <span>Budget Difference</span>
+                                </div>
+                                <div class="sra-stat__value">&#8212;</div>
+                            </div>
+                        </div>
+
+                        <div class="sra-staffview">
+                            <div class="sra-staffview__title">Approved Staff</div>
+                            <div class="sra-staffview__sub">The approved staff on this grant.</div>
+                            <div class="sra-staffview__scroll">
+                                <table class="sra-staffview__table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Job Title</th>
+                                            <th scope="col">Year 1 (INR)</th>
+                                            <th scope="col">Year 2 (INR)</th>
+                                            <th scope="col">Year 3 (INR)</th>
+                                            <th scope="col">Year 4 (INR)</th>
+                                            <th scope="col">Year 5 (INR)</th>
+                                            <th scope="col">Total Cost (INR)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Project Assistant</td>
+                                            <td>1,00,000</td>
+                                            <td>1,00,000</td>
+                                            <td>1,00,000</td>
+                                            <td>1,00,000</td>
+                                            <td>1,00,000</td>
+                                            <td>5,00,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Student</td>
+                                            <td>30,000</td>
+                                            <td>30,000</td>
+                                            <td>30,000</td>
+                                            <td>30,000</td>
+                                            <td>30,000</td>
+                                            <td>1,50,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Project Assistant</td>
+                                            <td>12,42,342</td>
+                                            <td>12,42,342</td>
+                                            <td>12,42,342</td>
+                                            <td>12,42,342</td>
+                                            <td>12,42,342</td>
+                                            <td>0</td>
+                                        </tr>
+                                        <tr class="sra-staffview__total">
+                                            <td>Total</td>
+                                            <td>13,72,342</td>
+                                            <td>13,72,342</td>
+                                            <td>13,72,342</td>
+                                            <td>13,72,342</td>
+                                            <td>13,72,342</td>
+                                            <td>68,61,710</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-grid sra-form-block">
+                            <div>
+                                <div class="sra-form-label">Enter the amount required<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>12000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">What is the change proposed?<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <strong>What is the change proposed?</strong>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Reason for the change request<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <strong>Reason for the change request</strong>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">If any additional funds will be required for this change, please indicate from which head funds will be reallocated and how the originally intended work will be completed or addressed?<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <strong>If any additional funds will be required for this change, please indicate from which head funds will be reallocated and how the originally intended work will be completed or addressed?</strong>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Detailed Justification<span class="sra-required">*</span></div>
+                        <div class="sra-form-textarea">
+                            <strong>Detailed Justification</strong>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">A letter from the Fellowship Supervisor with an official confirmation of support towards the request.<span class="sra-required">*</span></div>
+                        <div class="sra-upload-box">
+                            <div class="sra-doc-row">
+                                <div class="composite-cell__icon">
+                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                </div>
+                                <div class="sra-doc-text">
+                                    <div class="composite-cell__value">Interest-Statement (1).pdf</div>
+                                    <div class="composite-cell__sub">Sample file</div>
+                                </div>
+                                <span class="sra-btn sra-btn_accept sra-sample-view">
+                                    <lightning-icon icon-name="utility:preview" size="xx-small"
+                                        class="sra-btn-icon"></lightning-icon>
+                                    <span>View</span>
+                                </span>
+                            </div>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="sra-form-grid">
+                            <div>
+                                <div class="sra-form-label">From<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.from}</span>
+                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="sra-form-label">To<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.to}</span>
+                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Upload approval from Host Institution<span class="sra-required">*</span></div>
+                        <div class="sra-upload-box">
+                            <template lwc:if={docsLoading}>
+                                <div class="slds-is-relative slds-p-around_large">
+                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                                </div>
+                            </template>
+                            <template lwc:if={docsError}>
+                                <div class="slds-text-color_error">{docsError}</div>
+                            </template>
+                            <template lwc:if={noDocuments}>
+                                <div class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value">No document uploaded</div>
+                                        <div class="composite-cell__sub">No file</div>
+                                    </div>
+                                </div>
+                            </template>
+                            <template for:each={docs} for:item="doc">
+                                <div key={doc.id} class="sra-doc-row">
+                                    <div class="composite-cell__icon">
+                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    </div>
+                                    <div class="sra-doc-text">
+                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
+                                        <div class="composite-cell__sub">{doc.meta}</div>
+                                    </div>
+                                    <template lwc:if={doc.hasUrl}>
+                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
+                                            rel="noopener noreferrer">
+                                            <span>Open</span>
+                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
+                                                class="sra-btn-icon"></lightning-icon>
+                                        </a>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="sra-form-grid sra-form-block">
+                            <div>
+                                <div class="sra-form-label">Rejoin Date<span class="sra-required">*</span></div>
+                                <div class="sra-form-box">
+                                    <span>{details.rejoinDate}</span>
+                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sra-form-label sra-form-block">Justification for Extension</div>
+                        <div class="sra-form-textarea">
+                            <lightning-formatted-rich-text value={details.justification}></lightning-formatted-rich-text>
+                        </div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer sra-modal-footer">
+                    <button type="button" class="sra-btn sra-btn_cancel" onclick={closeDetails}>Close</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim sra-details-backdrop"></div>
+    </template>
+
+    <template lwc:if={showDocumentPending}>
+        <section role="alertdialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-pending-title"
+            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+            <div class="slds-modal__container sra-small-modal">
+                <header class="slds-modal__header sra-modal-header">
+                    <h2 id="sra-pending-title" class="sra-modal-title slds-hyphenate">Document Not Submitted</h2>
+                </header>
+                <div class="slds-modal__content sra-modal-body">
+                    <p class="sra-modal-message">The WOHI has not submitted the required document.</p>
+                    <p class="sra-modal-message">{documentPendingName} cannot be accepted yet.</p>
+                </div>
+                <footer class="slds-modal__footer sra-modal-footer">
+                    <button type="button" class="sra-btn sra-btn_accept" onclick={closeDocumentPending}>OK</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showVisitModification}>
+        <c-service-request-visit-modification-view
+            request-name={visitModDetails.requestName}
+            proposal-id={visitModDetails.proposalId}
+            request-type={visitModDetails.requestType}
+            drop-replace={visitModDetails.dropReplace}
+            justification={visitModDetails.justification}
+            collaboration-name={visitModDetails.collaborationName}
+            visits={visitModDetails.visits}
+            onclose={closeVisitModification}>
+        </c-service-request-visit-modification-view>
+    </template>
+
+    <template lwc:if={showDateChange}>
+        <c-service-request-date-change-view
+            request-name={dateChangeRow.name}
+            proposal-id={dateChangeRow.proposalId}
+            request-type={dateChangeRow.requestType}
+            start-date={dateChangeStart}
+            end-date={dateChangeEnd}
+            new-start-date={dateChangeNewStart}
+            new-end-date={dateChangeNewEnd}
+            visit-status={dateChangeRow.visitStatus}
+            documents={dateChangeDocs}
+            onclose={closeDateChange}>
+        </c-service-request-date-change-view>
+    </template>
+
+    <template lwc:if={showDialog}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-dialog-title"
+            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+            <div class="slds-modal__container sra-small-modal">
+                <header class="slds-modal__header sra-modal-header">
+                    <h2 id="sra-dialog-title" class="sra-modal-title slds-hyphenate">{dialogTitle}</h2>
+                </header>
+                <div class="slds-modal__content sra-modal-body">
+                    <p class="sra-modal-message">{dialogMessage}</p>
+                    <template lwc:if={isRejectDialog}>
+                        <lightning-textarea label="Rejection Reason" required value={reasonText}
+                            onchange={handleReasonChange}></lightning-textarea>
+                    </template>
+                    <template lwc:if={isReturnDialog}>
+                        <lightning-textarea label="Need Clarification" required value={reasonText}
+                            onchange={handleReasonChange}></lightning-textarea>
+                    </template>
+                    <template lwc:if={reasonError}>
+                        <div class="slds-text-color_error slds-m-top_xx-small">{reasonError}</div>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer sra-modal-footer">
+                    <button type="button" class="sra-btn sra-btn_cancel" onclick={closeDialog}
+                        disabled={isSaving}>Cancel</button>
+                    <button type="button" class={confirmClass} onclick={handleConfirm} disabled={isSaving}>
+                        <span>{confirmLabel}</span>
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+    </template>
+</template>

@@ -1,0 +1,163 @@
+.cca-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cca-loading {
+    min-height: 120px;
+}
+
+.cca-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cca-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.cca-rule {
+    margin: 12px 0 20px;
+    border: none;
+    border-top: 1px solid #cbd5e1;
+}
+
+.cca-pi-block {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.cca-pi-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cca-pi {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.cca-pi-head {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cca-pi-name {
+    margin: 8px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cca-status {
+    margin-left: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.cca-status_ok {
+    color: #047857;
+}
+
+.cca-status_warn {
+    color: #b45309;
+}
+
+.cca-muted {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cca-help {
+    margin: 0 0 24px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cca-rose {
+    color: #e11d48;
+}
+
+.cca-category {
+    margin-bottom: 24px;
+}
+
+.cca-heading {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cca-sub {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.cca-doc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px 0;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.cca-doc-name {
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #be123c;
+}
+
+.cca-doc-view {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #be123c;
+    text-decoration: underline;
+}
+
+.cca-empty {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.cca-warn {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #b45309;
+}
+
+.cca-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

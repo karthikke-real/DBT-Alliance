@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>30InterviewInvitation</name>
+    <style>none</style>
+    <subject>Interview Invitation –{!Application__c.Name}</subject>
+    <textOnly>Interview Invitation
+
+Dear {!Contact.LastName},
+
+Thank you for submitting an application for the India Alliance Early Career Fellowship. The details of your application are provided below:
+
+Application ID: {!Application__c.Name}
+
+Scheme: {!Scheme__c.Name}
+
+Grant Title: {!Project_Milestone__c.Name}
+
+Interview Date/s: {!Interview__c.Start_Date_Time__c}
+
+We are pleased to inform you that your application has been shortlisted by the India Alliance {!Committee_Member__c.First_Name__c} for the interview stage of the competition.
+
+The interviews will be held in person in Hyderabad between {!Interview__c.Start_Date_Time__c}. The exact date and time of your interview will be communicated separately.
+
+As the interview schedule is currently being finalised, we require your confirmation of participation urgently. Please acknowledge receipt of this email and confirm your availability to attend the interview in person in Hyderabad by {!Interview__c.Interview_Acknowledgement_Valid_Till__c}.
+
+Please also inform your Sponsor of this invitation.
+
+Should you have any questions, please do not hesitate to contact us.
+
+We look forward to your confirmation.
+
+Regards,
+{!Interview__c.CreatedBy}
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

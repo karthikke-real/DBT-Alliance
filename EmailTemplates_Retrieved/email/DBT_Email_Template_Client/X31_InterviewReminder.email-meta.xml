@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>31_InterviewReminder</name>
+    <style>none</style>
+    <subject>Reminder: Upcoming Interview – {Interview_Date}</subject>
+    <textOnly>Dear {Applicant_last_Name},
+
+This is a reminder of your upcoming interview for {Scheme_Name} ({Application_ID}), scheduled as follows:
+
+Date: {Interview_Date}
+Time: {Interview_Time} ({Time_Zone})
+Venue / Link: {Interview_Venue_Or_Link}
+
+Please join 30 minutes early and ensure you have any required documents or presentation materials ready beforehand.
+
+If you&apos;re unable to attend at this time, please contact us immediately at grants@indiaalliance.org, quoting your Application ID.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Applicant - Quarterly Expense Report Approved</description>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Expense Report Approved</name>
+    <style>none</style>
+    <subject>Expense report for {{QuarterLabel}} of grant {{ProposalId}} has been approved</subject>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,20 @@
+﻿{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005HF000005x1dQYAQ",
+      "createdByName": "saurabh girhe",
+      "createdDate": "1970-01-01T00:00:00.000Z",
+      "fileName": "unfiled$public",
+      "fullName": "unfiled$public",
+      "id": "",
+      "lastModifiedById": "005HF000005x1dQYAQ",
+      "lastModifiedByName": "saurabh girhe",
+      "lastModifiedDate": "1970-01-01T00:00:00.000Z",
+      "manageableState": "unmanaged",
+      "namespacePrefix": "",
+      "type": "EmailTemplateFolder"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Proposal Participant Document Submitted Email Template</name>
+    <style>none</style>
+    <subject>Document Submitted for Your Proposal {{ProposalId}}</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Applicant_Name}},
+
+Your {{Role}} ({{Participant_Name}}) has submitted the required document for your proposal.
+
+Application Details:
+- Application ID: {{ProposalId}}
+- Role: {{Role}} - {{Participant_Name}}
+
+If you have any questions, please contact us at grants@indiaalliance.org, quoting your Application ID.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

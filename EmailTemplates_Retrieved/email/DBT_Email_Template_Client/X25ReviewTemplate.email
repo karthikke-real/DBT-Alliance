@@ -1,0 +1,72 @@
+<html>
+<head>
+	<title>Confirm Your Review Status</title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #dddddd;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px;">
+						<p style="margin: 0 0 16px 0;">Dear {Reviewer_Name},</p>
+
+						<p style="margin: 0 0 20px 0;">We noted your response as tentative to review the application below. As we have only little time in hand to confirm the reviews, we would appreciate it if you could confirm your decision on reviewing this application. We are really hoping that you would agree. We are waiting for your decision so we can plan accordingly.</p>
+
+						<table cellpadding="0" cellspacing="0" style="background-color: #f9f9f9; border-left: 4px solid #8b1e3f; margin: 20px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding: 16px 20px;">
+									<p style="margin: 0 0 8px 0;"><strong>Application ID:</strong> {Application_ID}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Scheme:</strong> {Scheme_Name}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Review deadline:</strong> {Review_Deadline}</p>
+
+									<p style="margin: 0;"><strong>Current status:</strong> Tentative</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table border="0" cellpadding="0" cellspacing="0" style="margin: 24px 0; width: 100%;">
+							<tbody>
+								<tr>
+									<td align="center">
+									<table border="0" cellpadding="0" cellspacing="0">
+										<tbody>
+											<tr>
+												<td align="center" style="padding-right: 10px;"><a href="{Confirm_Review_URL}" style="background-color: #8b1e3f; border: solid 1px #8b1e3f; border-radius: 4px; box-sizing: border-box; color: #ffffff; display: inline-block; font-size: 14px; font-weight: bold; margin: 0; padding: 12px 24px; text-decoration: none;">Confirm I&#39;ll Review</a></td>
+												<td align="center" style="padding-left: 10px;"><a href="{Decline_Review_URL}" style="background-color: #555555; border: solid 1px #555555; border-radius: 4px; box-sizing: border-box; color: #ffffff; display: inline-block; font-size: 14px; font-weight: bold; margin: 0; padding: 12px 24px; text-decoration: none;">I Can&#39;t Complete This</a></td>
+											</tr>
+										</tbody>
+									</table>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p style="margin: 20px 0 16px 0;">If you are pre-occupied and cannot review this, we will appreciate suggestions about other reviewers.</p>
+
+						<p style="margin: 0 0 20px 0;">Kindly respond to this request by <strong>{Response_Deadline}</strong>. For any questions/queries contact us at <a href="mailto:grants@indiaalliance.org" style="color: #8b1e3f; text-decoration: underline;">grants@indiaalliance.org</a>.</p>
+
+						<p style="margin: 30px 0 0 0;">Regards,<br />
+						<strong>{Senders name and designation}</strong><br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<html>
+<head>
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:14px;
+    color:#333333;
+    line-height:1.6;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    border:1px solid #dcdcdc;
+    padding:25px;
+}
+
+.heading{
+    font-size:22px;
+    color:#0056b3;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+table td{
+    border:1px solid #dcdcdc;
+    padding:10px;
+}
+
+.label{
+    background:#f5f5f5;
+    font-weight:bold;
+    width:180px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 22px;
+    text-decoration:none;
+    color:#ffffff !important;
+    font-weight:bold;
+    border-radius:4px;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+.accept{
+    background:#28a745;
+}
+
+.reject{
+    background:#dc3545;
+}
+
+.tentative{
+    background:#ff9800;
+}
+
+.footer{
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="heading">
+Proposal Review Invitation
+</div>
+
+<p>
+Hello <strong>{!Reviewer__c.First_Name__c} {!Reviewer__c.Last_Name__c}</strong>,
+</p>
+
+<p>
+A proposal has been assigned to you for review under the
+<strong>{!Reviewer_Mapping__c.Scheme_Name__c}</strong> scheme.
+We sincerely appreciate your valuable contribution to the peer review process.
+</p>
+
+<table>
+
+<tr>
+<td class="label">Proposal ID</td>
+<td>{!Reviewer_Mapping__c.Proposal_ID_Text__c}</td>
+</tr>
+
+<tr>
+<td class="label">Scheme</td>
+<td>{!Reviewer_Mapping__c.Scheme_Name__c}</td>
+</tr>
+
+<tr>
+<td class="label">Project Title</td>
+<td>{!Reviewer_Mapping__r.Proposal__r.Project_Title__c}</td>
+</tr>
+
+
+
+</table>
+
+<p>
+Please review the proposal details and indicate your availability by selecting one of the options below.
+</p>
+
+<p>
+
+<a class="btn accept"
+href="https://ia-scheme-management-stagging.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Accepted"
+target="_blank">
+Accept
+</a>
+
+<a class="btn reject"
+href="https://ia-scheme-management-stagging.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Rejected"
+target="_blank">
+Reject
+</a>
+
+<a class="btn tentative"
+href="https://ia-scheme-management-stagging.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Tentative"
+target="_blank">
+Tentative
+</a>
+
+</p>
+
+<p>
+If you choose <strong>Accept</strong>, your acceptance will be recorded in the system.
+</p>
+
+<p>
+If you choose <strong>Reject</strong> or <strong>Tentative</strong>, you will be asked to provide a reason or comments before submitting your response.
+</p>
+
+<p>
+Alternatively, you may access the reviewer portal using the link below:
+</p>
+
+<p>
+<a href="https://ia-scheme-management-stagging.web.app/reviewer_register">
+https://ia-scheme-management-stagging.web.app/reviewer_register
+</a>
+</p>
+
+<p>
+<strong>Note:</strong> The above portal link will automatically redirect you to your personalized reviewer page.
+</p>
+
+<div class="footer">
+
+<p>
+Thank you for your valuable time and support in maintaining the quality and integrity of the DBT India Alliance peer review process.
+</p>
+
+<p>
+Regards,<br>
+<strong>DBT India Alliance</strong>
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>

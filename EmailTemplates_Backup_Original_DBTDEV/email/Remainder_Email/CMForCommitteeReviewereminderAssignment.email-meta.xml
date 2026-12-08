@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>CMForCommitteeReviewerAssignment</name>
+    <style>none</style>
+    <subject>{{CommitteeReviewer}} Committee Reviewer Assignment</subject>
+    <textOnly>Dear {{CommitteeReviewer}},
+
+We are pleased to inform you that you have been assigned a committee review responsibility as part of the DBT Alliance review process.
+
+Your expertise and valuable input are important to the review process. We kindly request you to review the proposal associated with your committee assignment and complete the required review.
+
+Committee Assignment Details
+Proposal	{{ProposalId}}
+Please proceed with the required review at your earliest convenience. If you need any clarification regarding your assignment, please contact the DBT Alliance team.
+
+Thank you for your time, expertise, and continued support of the DBT Alliance review process.
+
+Regards,
+DBT Alliance Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

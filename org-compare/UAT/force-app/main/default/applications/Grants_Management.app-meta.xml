@@ -1,0 +1,1057 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Applicant_Proposal_Association_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Applicant_Proposal_Association__c</pageOrSobjectType>
+    </actionOverrides>
+    <actionOverrides>
+        <actionName>View</actionName>
+        <comment>Action override created by Lightning App Builder during activation.</comment>
+        <content>Applicant_Proposal_Association_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <skipRecordTypeSelect>false</skipRecordTypeSelect>
+        <type>Flexipage</type>
+        <pageOrSobjectType>Applicant_Proposal_Association__c</pageOrSobjectType>
+    </actionOverrides>
+    <brand>
+        <headerColor>#8E2531</headerColor>
+        <logo>main_logo1</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>true</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Grants Management</label>
+    <navType>Standard</navType>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Career_Development_Grants_CDG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Catalytic_Collaborative_Grants_CCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Early_Career_Research_Fellowship_CPHE</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Clinical_and_Public_Health_Intermediate_Research_Fellowship_CPHI</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Early_Career_Fellowship_Basic_ECF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Intermediate_Fellowship_Basic</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.Multi_institutional_Collaborative_Grants_MCG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Fellowships_RMF</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Grants_RMG</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Integration User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Analytics Cloud Security User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Anypoint Integration</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Member based</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Small</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Proposal_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Proposal__c</pageOrSobjectType>
+        <recordType>Proposal__c.RM_Travel_Bursaries_RMTB</recordType>
+        <type>Flexipage</type>
+        <profile>Applicant Profile</profile>
+    </profileActionOverrides>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>Proposal__c</tabs>
+    <tabs>Applicant_Proposal_Association__c</tabs>
+    <tabs>Education_Details__c</tabs>
+    <tabs>Employment_Details__c</tabs>
+    <tabs>Existing_Grants__c</tabs>
+    <tabs>Publications__c</tabs>
+    <tabs>Achievements__c</tabs>
+    <tabs>Patents__c</tabs>
+    <tabs>Grants_Team_Members__c</tabs>
+    <tabs>Document_Masters__c</tabs>
+    <tabs>Applicant_Host_Association__c</tabs>
+    <tabs>Yearly_Scheme_Instructions__c</tabs>
+    <tabs>Proposal_Participant_Association__c</tabs>
+    <tabs>Eligibility_Condition__c</tabs>
+    <tabs>Fields_Master__c</tabs>
+    <tabs>Notification__c</tabs>
+    <tabs>Keywords__c</tabs>
+    <tabs>Reviewer_Mapping__c</tabs>
+    <tabs>Reviewer_Response_Line_Item__c</tabs>
+    <tabs>Reviewer_Question_Template__c</tabs>
+    <tabs>User_Documents__c</tabs>
+    <tabs>Proposal_Eligibility_Check_List__c</tabs>
+    <tabs>Other_Grants__c</tabs>
+    <tabs>Peer_Evaluation__c</tabs>
+    <tabs>Project_Milestone__c</tabs>
+    <tabs>Staff_Budget__c</tabs>
+    <tabs>Equipment__c</tabs>
+    <tabs>Grants_Team_Response__c</tabs>
+    <tabs>Grants_Team_Response_Item__c</tabs>
+    <tabs>Suggested_Reviewer__c</tabs>
+    <tabs>Additional_Partcipant__c</tabs>
+    <tabs>Reviewer_Assignment_Logs__c</tabs>
+    <tabs>Committee_Master__c</tabs>
+    <tabs>Committee_Member__c</tabs>
+    <tabs>Portal_Login_Token__c</tabs>
+    <tabs>WOHI_Allowance__c</tabs>
+    <tabs>Committee_Member_Evaluation__c</tabs>
+    <tabs>RM_Questionnaire__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>DBT_clone_UtilityBar1</utilityBar>
+</CustomApplication>

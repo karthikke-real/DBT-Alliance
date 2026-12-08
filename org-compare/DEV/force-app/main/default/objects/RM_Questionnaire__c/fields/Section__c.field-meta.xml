@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Section__c</fullName>
+    <label>Section</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Eligibility</fullName>
+                <default>false</default>
+                <label>Eligibility</label>
+            </value>
+            <value>
+                <fullName>Host institution Details</fullName>
+                <default>false</default>
+                <label>Host institution Details</label>
+            </value>
+            <value>
+                <fullName>Project Details</fullName>
+                <default>false</default>
+                <label>Project Details</label>
+            </value>
+            <value>
+                <fullName>Applicant CV</fullName>
+                <default>false</default>
+                <label>Applicant CV</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Reviewer Invitation No Response Reminder</name>
+    <style>none</style>
+    <subject>Reminder {{ReminderCount}}: Please respond to your reviewer invitation for Proposal {{ProposalId}}</subject>
+    <textOnly>Dear {{Reviewer_Name}},
+
+This is a friendly reminder (reminder {{ReminderCount}}) that you were invited to review a proposal for the India Alliance, and we have not yet received your response.
+
+Proposal ID: {{ProposalId}}
+Scheme: {{SchemeName}}
+Invited on: {{InvitedOn}}
+Review deadline: {{DeadlineDate}}
+
+Please let us know whether you are able to take on this review:
+
+Accept: {{AcceptedURL_HTML}}
+Tentative: {{TentativeURL_HTML}}
+Reject: {{RejectedURL_HTML}}
+
+If you have a conflict of interest regarding this application, please decline and let us know the reason, if possible.
+
+If you have already responded, please disregard this reminder.
+
+Regards,
+India Alliance
+
+This is an automated reminder. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

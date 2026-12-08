@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>MCG Team PI Invitation</name>
+    <style>none</style>
+    <subject>DBT Alliance - Collaborative Team PI invitation: Complete your CV and declaration</subject>
+    <textOnly>Dear {{Salutation}} {{FirstName}} {{LastName}},
+
+You have been invited by {{LeadPIName}} ({{LeadPIEmail}}), the Team Lead PI, to participate as a Team Principal Investigator (Team PI) in a collaborative grants (MCG, CCG or CDG) proposal.
+
+Proposal reference: {{ProposalId}}
+Invited by (Team Lead PI): {{LeadPIName}} ({{LeadPIEmail}})
+Scheme: collaborative grants (MCG, CCG or CDG)
+Invited email: {{Email}}
+
+Sign in to the application portal using the invited email address. If you do not yet have an account, register and verify that email address first.
+
+Open the proposal and complete your own Investigator Profile / CV and Declarations. Every PI&apos;s CV and declaration must be complete before the proposal can be submitted.
+
+Review Invitation: {{InvitationLink_HTML}}
+
+If you were not expecting this invitation, please contact the Team Lead PI before proceeding.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.
+
+Not interested? Open this link and confirm your decline:
+{{DeclineLink_HTML}}
+
+Confirm interest and complete eligibility before editing the proposal.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

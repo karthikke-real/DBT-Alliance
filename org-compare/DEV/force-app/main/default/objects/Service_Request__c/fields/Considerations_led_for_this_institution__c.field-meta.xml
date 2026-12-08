@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Considerations_led_for_this_institution__c</fullName>
+    <inlineHelpText>What considerations led you to choose this institution for your research? How does your India Alliance funded research relate to existing research at this institution? (Text response 250 words)*</inlineHelpText>
+    <label>Considerations led for this institution</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

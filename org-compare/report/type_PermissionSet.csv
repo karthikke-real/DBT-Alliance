@@ -1,0 +1,6 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"PermissionSet","Collaborative_Outcome_Field_Access","Only in DEV","0","0",""
+"PermissionSet","Contact_Permission_to_Guest_User","Only in DEV","0","0",""
+"PermissionSet","Eligibility_Question_Role_Access","Only in DEV","0","0",""
+"PermissionSet","Proposal_Application_Form_Access","Only in DEV","0","0",""
+"PermissionSet","RM_Schemes_Applications_Access","Different","2","10","[permissionsets/RM_Schemes_Applications_Access.permissionset-meta.xml] DEV+2/UAT+10 UAT: <apexClass>ProposalApplicantDetailsController</apexClass> || UAT: <classAccesses> || UAT: <apexClass>ReviewerMappingController</apexClass> || DEV: <apexClass>RMProposalStageService</apexClass> || DEV: <description>Access to the RM Schemes Applications screens and their Apex classes.</description>"

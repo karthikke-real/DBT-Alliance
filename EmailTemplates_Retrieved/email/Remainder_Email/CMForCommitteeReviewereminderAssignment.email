@@ -1,0 +1,107 @@
+<html>
+<head>
+    <title>Committee Reviewer Assignment</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f5f7; font-family:Arial, Helvetica, sans-serif;">
+
+<table border="0" cellpadding="0" cellspacing="0" width="100%"
+       style="width:100%; margin:0; padding:0; background-color:#f4f5f7; font-family:Arial, Helvetica, sans-serif;">
+    <tbody>
+        <tr>
+            <td align="center" style="padding:30px 15px;">
+
+                <!-- Main Email Container -->
+                <table border="0" cellpadding="0" cellspacing="0" width="650"
+                       style="width:650px; max-width:650px; background-color:#ffffff; border:1px solid #e1e1e1;">
+                    <tbody>
+
+                        <!-- Header -->
+                        <tr>
+                            <td style="background-color:#8b1e3f; padding:22px 35px; text-align:left;">
+                                <img
+                                    src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo"
+                                    alt="India Alliance DBT Wellcome"
+                                    width="200"
+                                    style="display:block; width:200px; max-width:100%; height:auto; border:0;"
+                                />
+                            </td>
+                        </tr>
+
+                        <!-- Email Content -->
+                        <tr>
+                            <td style="padding:35px 40px 30px 40px; color:#222222; font-size:14px; line-height:1.6;">
+
+                                <p style="margin:0 0 18px 0;">
+                                    Dear {{CommitteeReviewer}},
+                                </p>
+
+                                <p style="margin:0 0 18px 0;">
+                                    We are pleased to inform you that you have been assigned a committee review
+                                    responsibility as part of the DBT Alliance review process.
+                                </p>
+
+                                <p style="margin:0 0 18px 0;">
+                                    Your expertise and valuable input are important to the review process.
+                                    We kindly request you to review the proposal associated with your committee
+                                    assignment and complete the required review.
+                                </p>
+
+                                <!-- Committee Details -->
+                                <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                                       style="border-collapse:collapse; margin:25px 0;">
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="2"
+                                                style="background-color:#f5f5f5; padding:12px 15px; font-weight:bold; color:#5c1029; border-bottom:1px solid #dddddd;">
+                                                Committee Assignment Details
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td style="padding:12px 15px; border-bottom:1px solid #eeeeee; font-weight:bold; width:40%;">
+                                                Proposal
+                                            </td>
+                                            <td style="padding:12px 15px; border-bottom:1px solid #eeeeee;">
+                                                {{ProposalId}}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <p style="margin:0 0 18px 0;">
+                                    Please proceed with the required review at your earliest convenience.
+                                    If you need any clarification regarding your assignment, please contact
+                                    the DBT Alliance team.
+                                </p>
+
+                                <p style="margin:0 0 25px 0;">
+                                    Thank you for your time, expertise, and continued support of the
+                                    DBT Alliance review process.
+                                </p>
+
+                                <p style="margin:0;">
+                                    Regards,<br>
+                                    <strong>DBT Alliance Team</strong>
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        <!-- Footer -->
+                        <tr>
+                            <td style="background-color:#f7f7f7; padding:18px 30px; text-align:center; color:#777777; font-size:12px; line-height:1.5;">
+                                This is an automated notification. Please do not reply directly to this email.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

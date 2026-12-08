@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>India_Alliance</letterhead>
+    <name>Application Status Submitted Template</name>
+    <style>freeForm</style>
+    <subject>Acknowledgement: Application Submitted Successfully - {!Grants__c.Reference_Number__c}</subject>
+    <textOnly>Dear {!User.Name},
+
+Application has Submitted Successfully and you need more Clarification on this Application Please click on the below link .
+{!Grants__c.Link}
+
+
+Thanks &amp; Regards,
+Inida Alliance Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

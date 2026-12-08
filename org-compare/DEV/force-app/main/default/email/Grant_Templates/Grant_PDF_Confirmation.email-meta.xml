@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>India_Alliance</letterhead>
+    <name>Grant PDF Confirmation</name>
+    <style>freeForm</style>
+    <subject>Download PDF of you submitted {!Grants__c.Form_Type__c} {!Grants__c.Reference_Number__c}</subject>
+    <textOnly>Hi {!Grants__c.OwnerFullName},
+
+We have successfully processed you PDF request. please have a look at below link to download document.
+{!Grants__c.Applicant_PDF_URL__c}
+
+We wish you success in your future endeavors.
+
+Yours sincerely,
+India Alliance</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

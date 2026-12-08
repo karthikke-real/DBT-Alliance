@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Committee Member</fullName>
+        <default>false</default>
+        <label>Committee Member</label>
+    </customValue>
+    <customValue>
+        <fullName>Grant Team</fullName>
+        <default>false</default>
+        <label>Grant Team</label>
+    </customValue>
+    <customValue>
+        <fullName>Admin</fullName>
+        <default>false</default>
+        <label>Admin</label>
+    </customValue>
+    <customValue>
+        <fullName>System</fullName>
+        <default>false</default>
+        <label>System</label>
+    </customValue>
+    <masterLabel>Sender Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

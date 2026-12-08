@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Committee Multi Proposal Assignment</name>
+    <style>none</style>
+    <subject>New Proposal(s) Assigned</subject>
+    <textOnly>DBT Alliance
+
+Dear {!Committee_Member_Name__c},
+
+{!Reviewer_Assignment_Notice__c}
+
+{!Committee_Assignment_Intro__c} Please review the proposal details below and proceed with the review using the secure portal.
+
+Proposal ID    Scheme
+{!Committee_Proposal_Rows__c}
+
+Please click the link below to access the committee portal and proceed with the assigned proposal(s).
+
+{!Reviewer_Portal_URL__c}
+
+If you have any questions regarding this assignment, please contact the DBT India Alliance team.
+
+Regards,
+DBT India Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,61 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html" "b/org-compare\\UAT_deploy_hit_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+index 3b68210..9fb16ab 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
++++ "b/org-compare\\UAT_deploy_hit_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+@@ -188,8 +188,16 @@
+                                                 </td>
+                                             </template>
+                                             <td class="sra-td sra-td_action">
+-                                                <template lwc:if={row.isPending}>
+-                                                    <div class="sra-action-cell">
++                                                <div class="sra-action-cell">
++                                                    <template lwc:if={hasHostTransferView}>
++                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
++                                                            title="View Details" onclick={handleViewHostTransfer}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
++                                                    <template lwc:if={row.isPending}>
+                                                         <template lwc:if={row.movedLabel}>
+                                                             <span class="slds-badge slds-badge_lightblue">{row.movedLabel}</span>
+                                                         </template>
+@@ -249,8 +257,8 @@
+                                                                     class="sra-btn-icon"></lightning-icon>
+                                                             </button>
+                                                         </template>
+-                                                    </div>
+-                                                </template>
++                                                    </template>
++                                                </div>
+                                             </td>
+                                         </tr>
+                                     </template>
+@@ -378,6 +386,26 @@
+         <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+     </template>
+ 
++    <template lwc:if={showHostTransfer}>
++        <c-service-request-host-transfer-view
++            request-id={hostTransferRow.id}
++            request-name={hostTransferRow.name}
++            proposal-id={hostTransferRow.proposalId}
++            request-type={hostTransferRow.requestType}
++            new-host-institution={hostTransferRow.newHostInstitution}
++            city={hostTransferRow.city}
++            state={hostTransferRow.state}
++            country={hostTransferRow.country}
++            proposed-start-date={hostTransferStartDate}
++            considerations={hostTransferRow.considerations}
++            infrastructure={hostTransferRow.infrastructure}
++            transition-plan={hostTransferRow.transitionPlan}
++            sponsor-name={hostTransferRow.sponsorName}
++            supervisor-name={hostTransferRow.supervisorName}
++            onclose={closeHostTransfer}>
++        </c-service-request-host-transfer-view>
++    </template>
++
+     <template lwc:if={showDocuments}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-docs-title"
+             class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">

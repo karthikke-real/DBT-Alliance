@@ -1,0 +1,203 @@
+﻿diff --git "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalController.cls" "b/org-compare\\UAT_deploy_ss_2026-12-04\\classes\\ServiceRequestApprovalController.cls"
+index 3512a8c..c597c7f 100644
+--- "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalController.cls"
++++ "b/org-compare\\UAT_deploy_ss_2026-12-04\\classes\\ServiceRequestApprovalController.cls"
+@@ -20,6 +20,7 @@ public with sharing class ServiceRequestApprovalController {
+     private static final String SPONSOR_TYPE = 'External Sponsor Modification (WOHI)';
+     private static final String SPONSOR_REPLACED = 'Replaced';
+     private static final String HOST_TRANSFER_TYPE = 'Host Institution Transfer (HIT)';
++    private static final String PARTICIPANT_CHANGE_TYPE = 'Sponsor / Supervisor Change';
+     private static final String ASSIGNED_GRANT_TEAM = 'Grant Team';
+     private static final String ASSIGNED_FINANCE_OFFICER = 'Finance Officer';
+     private static final String ASSIGNED_FINANCE_MANAGER = 'Finance Manager';
+@@ -87,6 +88,10 @@ public with sharing class ServiceRequestApprovalController {
+         @AuraEnabled public String transitionPlan;
+         @AuraEnabled public String sponsorName;
+         @AuraEnabled public String supervisorName;
++        // Sponsor / Supervisor Change: the role, the participant being replaced and the new one (the request's PPA and its Old PPA)
++        @AuraEnabled public String participantRole;
++        @AuraEnabled public String replacedParticipant;
++        @AuraEnabled public String newParticipant;
+         // External Sponsor Modification (WOHI)
+         @AuraEnabled public String dropReplaceSponsor;
+         @AuraEnabled public String dropReplaceVisit;
+@@ -171,6 +176,28 @@ public with sharing class ServiceRequestApprovalController {
+         @AuraEnabled public String email;
+     }
+ 
++    // Sponsor / Supervisor Change View popup: the request's new Participant (PPA) and the old one it replaces (Old_PPA__c),
++    // each with its Contact's data
++    public class ParticipantChangeDetails {
++        @AuraEnabled public String role;
++        @AuraEnabled public ParticipantCard oldParticipant;
++        @AuraEnabled public ParticipantCard newParticipant;
++    }
++
++    public class ParticipantCard {
++        @AuraEnabled public Id ppaId;
++        @AuraEnabled public Id contactId;
++        @AuraEnabled public String name;
++        @AuraEnabled public String email;
++        @AuraEnabled public String phone;
++        @AuraEnabled public String institution;
++        @AuraEnabled public String department;
++        @AuraEnabled public String currentPosition;
++        @AuraEnabled public String nationality;
++        @AuraEnabled public String gender;
++        @AuraEnabled public String ppaStatus;
++    }
++
+     // Copies of the old Collaboration's Visits, pointed at the new Collaboration (one query for both). EVERY writable field of
+     // the Visit is copied (found by describe, so a field added later is copied too); the copy is made Active and each old
+     // Visit is added to oldVisitsToInactivate. Nothing is copied when the new Collaboration already has Visits, so a repeat
+@@ -271,7 +298,9 @@ public with sharing class ServiceRequestApprovalController {
+                 'Active_Grant__c, Active_Grant__r.Proposal_Id__c, Applicant__r.Name, ' +
+                 'WOHI_Collaborator_Visit__c, WOHI_Collaborator_Visit__r.Name, ' +
+                 'WOHI_Collaborator_Visit__r.Start_Date__c, WOHI_Collaborator_Visit__r.End_Date__c, ' +
+-                'WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c ' +
++                'WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c, ' +
++                'Proposal_Participant_Association__r.Roles__c, Proposal_Participant_Association__r.Participant__r.Name, ' +
++                'Proposal_Participant_Association__r.Old_PPA__r.Participant__r.Name ' +
+                 'FROM Service_Request__c' + whereClause + ' ORDER BY CreatedDate DESC LIMIT 2000';
+             for (Service_Request__c sr : Database.query(soql)) {
+                 RequestRow row = new RequestRow();
+@@ -334,6 +363,9 @@ public with sharing class ServiceRequestApprovalController {
+                 row.endDate = sr.WOHI_Collaborator_Visit__r.End_Date__c;
+                 row.newStartDate = sr.WOHI_Collaborator_Visit__r.New_Start_Date__c;
+                 row.newEndDate = sr.WOHI_Collaborator_Visit__r.New_End_Date__c;
++                row.participantRole = sr.Proposal_Participant_Association__r?.Roles__c;
++                row.newParticipant = sr.Proposal_Participant_Association__r?.Participant__r?.Name;
++                row.replacedParticipant = sr.Proposal_Participant_Association__r?.Old_PPA__r?.Participant__r?.Name;
+                 rows.add(row);
+             }
+         } catch (Exception e) {
+@@ -536,6 +568,79 @@ public with sharing class ServiceRequestApprovalController {
+         return docs;
+     }
+ 
++    // Sponsor / Supervisor Change View popup. The request points at the NEW Participant (Proposal_Participant_Association__c);
++    // its Old_PPA__c is the one it replaces. Each card carries the Contact's data. Either card is null when it is not there.
++    @AuraEnabled
++    public static ParticipantChangeDetails getParticipantChangeDetails(Id serviceRequestId) {
++        if (serviceRequestId == null) {
++            throw new AuraHandledException('Service Request Id is required.');
++        }
++        ParticipantChangeDetails result = new ParticipantChangeDetails();
++        try {
++            List<Service_Request__c> requests = [
++                SELECT Id, Proposal_Participant_Association__c FROM Service_Request__c WHERE Id = :serviceRequestId LIMIT 1
++            ];
++            if (requests.isEmpty()) {
++                throw new AuraHandledException('Service Request not found.');
++            }
++            Id newPpaId = requests[0].Proposal_Participant_Association__c;
++            if (newPpaId == null) {
++                return result;
++            }
++            Map<Id, Proposal_Participant_Association__c> ppas = new Map<Id, Proposal_Participant_Association__c>([
++                SELECT Id, Roles__c, Status__c, Old_PPA__c, Participant__c, Participant__r.Name, Participant__r.Salutation,
++                       Participant__r.Email, Participant__r.Phone, Participant__r.Department, Participant__r.Position__c,
++                       Participant__r.Nationality__c, Participant__r.Gender__c, Participant__r.Account.Name
++                FROM Proposal_Participant_Association__c WHERE Id = :newPpaId
++            ]);
++            Proposal_Participant_Association__c newPpa = ppas.get(newPpaId);
++            if (newPpa == null) {
++                return result;
++            }
++            result.role = newPpa.Roles__c;
++            result.newParticipant = toParticipantCard(newPpa);
++            if (newPpa.Old_PPA__c != null) {
++                Id oldPpaId = newPpa.Old_PPA__c;
++                for (Proposal_Participant_Association__c oldPpa : [
++                    SELECT Id, Roles__c, Status__c, Old_PPA__c, Participant__c, Participant__r.Name, Participant__r.Salutation,
++                           Participant__r.Email, Participant__r.Phone, Participant__r.Department, Participant__r.Position__c,
++                           Participant__r.Nationality__c, Participant__r.Gender__c, Participant__r.Account.Name
++                    FROM Proposal_Participant_Association__c WHERE Id = :oldPpaId
++                ]) {
++                    result.oldParticipant = toParticipantCard(oldPpa);
++                    if (String.isBlank(result.role)) {
++                        result.role = oldPpa.Roles__c;
++                    }
++                }
++            }
++        } catch (AuraHandledException e) {
++            throw e;
++        } catch (Exception e) {
++            throw new AuraHandledException(e.getMessage());
++        }
++        return result;
++    }
++
++    private static ParticipantCard toParticipantCard(Proposal_Participant_Association__c ppa) {
++        ParticipantCard card = new ParticipantCard();
++        card.ppaId = ppa.Id;
++        card.ppaStatus = ppa.Status__c;
++        Contact c = ppa.Participant__r;
++        if (c != null) {
++            card.contactId = c.Id;
++            // Contact.Name has no salutation, so it goes in front when there is one
++            card.name = String.isBlank(c.Salutation) ? c.Name : c.Salutation + ' ' + c.Name;
++            card.email = c.Email;
++            card.phone = c.Phone;
++            card.institution = c.Account?.Name;
++            card.department = c.Department;
++            card.currentPosition = c.Position__c;
++            card.nationality = c.Nationality__c;
++            card.gender = c.Gender__c;
++        }
++        return card;
++    }
++
+     // Host Institution Transfer View popup. The proposed new host is the Host Account of the Applicant Host Association
+     // added at the Service Request (Added_at_Service_Request__c) on the request's proposal: the one whose Account name is the
+     // request's Name of Proposed New Host Institution, else the latest. Participants are the PPAs added at the Service Request.
+@@ -750,7 +855,7 @@ public with sharing class ServiceRequestApprovalController {
+         }
+ 
+         List<Service_Request__c> current = [
+-            SELECT Id, Status__c, Request_Type__c, Name_of_Proposed_New_Host_institution__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
++            SELECT Id, Status__c, Request_Type__c, Name_of_Proposed_New_Host_institution__c, Proposal_Participant_Association__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
+                    WOHI_Collaboration__r.WOHI_Collaboration_Replace_With__c,
+                    WOHI_Collaboration__r.Notify_through_Email__c, WOHI_Collaboration__r.Re_Notify_Count__c, Active_Grant__c, Leave_Duration_in_Days__c, Equipment__c,
+                    Staff_Budget__c, Change_Proposed_for_Staff__c, Project_Milestone__c,
+@@ -984,6 +1089,40 @@ public with sharing class ServiceRequestApprovalController {
+             }
+         }
+ 
++        // Sponsor / Supervisor Change: accepting swaps the old and the new Participant (PPA). The request points at the NEW PPA
++        // (it becomes Active) and its Old_PPA__c is the one it replaces (it becomes Inactive). Both must exist, be different and
++        // belong to the request's proposal, otherwise the Accept is refused and nothing changes. Reject leaves both untouched.
++        if (decision == ACCEPT && sr.Request_Type__c == PARTICIPANT_CHANGE_TYPE) {
++            if (sr.Proposal_Participant_Association__c == null) {
++                throw new AuraHandledException('Cannot accept the Sponsor / Supervisor Change - the request has no new Participant (PPA).');
++            }
++            List<Proposal_Participant_Association__c> newPpas = [
++                SELECT Id, Proposal__c, Old_PPA__c FROM Proposal_Participant_Association__c WHERE Id = :sr.Proposal_Participant_Association__c
++            ];
++            if (newPpas.isEmpty() || newPpas[0].Old_PPA__c == null) {
++                throw new AuraHandledException(
++                    'Cannot accept the Sponsor / Supervisor Change - the new Participant (PPA) is not linked to an old Participant (Old PPA).'
++                );
++            }
++            Id newPpaId = newPpas[0].Id;
++            Id oldPpaId = newPpas[0].Old_PPA__c;
++            List<Proposal_Participant_Association__c> oldPpas = [
++                SELECT Id, Proposal__c FROM Proposal_Participant_Association__c WHERE Id = :oldPpaId
++            ];
++            if (oldPpas.isEmpty() || oldPpaId == newPpaId) {
++                throw new AuraHandledException(
++                    'Cannot accept the Sponsor / Supervisor Change - the old Participant (PPA) could not be found or is the same as the new one.'
++                );
++            }
++            if (sr.Active_Grant__c != null && (newPpas[0].Proposal__c != sr.Active_Grant__c || oldPpas[0].Proposal__c != sr.Active_Grant__c)) {
++                throw new AuraHandledException(
++                    'Cannot accept the Sponsor / Supervisor Change - the old and the new Participant (PPA) must belong to the request\'s proposal.'
++                );
++            }
++            participantsToUpdate.add(new Proposal_Participant_Association__c(Id = oldPpaId, Status__c = VISIT_INACTIVE));
++            participantsToUpdate.add(new Proposal_Participant_Association__c(Id = newPpaId, Status__c = VISIT_ACTIVE));
++        }
++
+         try {
+             update toUpdate;
+             if (!hostsToUpdate.isEmpty()) {

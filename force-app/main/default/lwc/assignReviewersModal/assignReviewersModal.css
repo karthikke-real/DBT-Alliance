@@ -1,0 +1,395 @@
+:host {
+    display: block;
+}
+
+.arm-container {
+    padding: 0;
+}
+
+/* ================================================================
+   BANNER
+   ================================================================ */
+
+.arm-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 16px 20px;
+    margin: 0 13px 16px;
+
+    border-radius: 0.75rem;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.arm-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 0.6rem;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arm-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.arm-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.arm-banner-subtitle {
+    margin-top: 2px;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.arm-table-wrap {
+    margin: 0 13px;
+    /* Not a scroll box - the Decision dropdown menu is absolutely positioned and must be able
+       to pop out past the table's bottom edge without being clipped. */
+    overflow: visible;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+}
+
+.arm-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.arm-th {
+    background: #8b1e3f;
+    color: #ffffff;
+
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.arm-th_checkbox {
+    width: 60px;
+    text-align: center;
+}
+
+.arm-td {
+    padding: 0.6rem 0.9rem;
+    vertical-align: top;
+
+    font-size: 0.8125rem;
+    color: #334155;
+
+    border-bottom: 1px solid #eef1f6;
+}
+
+.arm-td_checkbox {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.arm-tr:last-child .arm-td {
+    border-bottom: none;
+}
+
+.arm-tr_org-conflict {
+    background: #fff7e6;
+}
+
+.arm-actions-cell {
+    width: 200px;
+    min-width: 200px;
+}
+
+.arm-decision-combo {
+    width: 100%;
+}
+
+/* ================================================================
+   DECISION DROPDOWN (replaces lightning-combobox)
+   ================================================================ */
+
+.arm-dd {
+    position: relative;
+}
+
+.arm-dd-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    box-sizing: border-box;
+    width: 100%;
+    height: 32px;
+    padding: 0 0.75rem;
+    margin: 0;
+
+    border: 1px solid #d8dde5;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172554;
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.arm-dd-trigger:hover {
+    border-color: #8b1e3f;
+}
+
+.arm-dd-trigger:disabled {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+    border-color: #e2e8f0;
+}
+
+.arm-tr_locked .arm-td {
+    color: #94a3b8;
+}
+
+.arm-dd-trigger_open {
+    border-color: #8b1e3f;
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.12);
+}
+
+.arm-dd-trigger-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.arm-dd-caret {
+    --slds-c-icon-color-foreground-default: #64748b;
+    flex-shrink: 0;
+    transition: transform 0.18s ease;
+}
+
+.arm-dd-trigger_open .arm-dd-caret {
+    transform: rotate(180deg);
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.arm-dd-menu {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+
+    max-height: 200px;
+    overflow-y: auto;
+
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+
+    border-radius: 10px;
+    border: 1px solid #eef1f6;
+
+    background: #ffffff;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+
+    transform-origin: top center;
+    animation: arm-dd-open 0.16s ease-out;
+}
+
+@keyframes arm-dd-open {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scaleY(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+.arm-dd-item {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    margin: 0;
+    border: none;
+    border-radius: 6px;
+
+    background: transparent;
+    color: #334155;
+
+    font-size: 0.8125rem;
+    font-family: inherit;
+    text-align: left;
+
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.arm-dd-item:hover {
+    background: #fdf2f4;
+    color: #8b1e3f;
+}
+
+.arm-dd-item_selected {
+    background: #8b1e3f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.arm-dd-item_selected:hover {
+    background: #741832;
+    color: #ffffff;
+}
+
+.arm-conflict-cell {
+    width: 90px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.arm-existing-conflict {
+    margin-top: 6px;
+    padding: 6px 8px;
+
+    border-radius: 0.4rem;
+    background: #fdf2f4;
+
+    font-size: 0.75rem;
+    color: #5c1029;
+    cursor: pointer;
+}
+
+.arm-conflict-label {
+    font-weight: 700;
+    margin-right: 4px;
+}
+
+.arm-conflict-editor {
+    margin-top: 8px;
+}
+
+.arm-character-count {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    color: #8a5163;
+    text-align: right;
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+
+.arm-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 14px 13px 0;
+}
+
+.arm-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+    --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.arm-add-btn,
+.arm-save-btn,
+.arm-save-reviewers-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0.5rem 1.25rem;
+
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #ffffff;
+
+    background: linear-gradient(120deg, #7a1a37 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.25);
+}
+
+.arm-save-btn {
+    margin-top: 8px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+}
+
+.arm-save-reviewers-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+.arm-ghost-btn {
+    padding: 0.5rem 1.25rem;
+
+    border: 1px solid #d8dde3;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    cursor: pointer;
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+/* ================================================================
+   ADD REVIEWER MODAL
+   ================================================================ */
+
+.arm-info-message {
+    margin-bottom: 12px;
+    padding: 8px 12px;
+
+    border-radius: 0.5rem;
+    background: #fdf2f4;
+    color: #5c1029;
+
+    font-size: 0.8125rem;
+}
+
+.arm-modal-anim {
+    z-index: 9010;
+}
+
+.arm-modal-container {
+    max-width: 760px;
+}
+
+.arm-modal-header {
+    padding: 1.25rem 1.5rem 0.75rem;
+}
+
+.arm-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}

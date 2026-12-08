@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Old_PPA_Participant_Name__c</fullName>
+        <description>Name (first + last) of the participant (contact) of the old PPA (Old_PPA__c); &quot;Not exist&quot; when there is none.</description>
+        <externalId>false</externalId>
+        <formula>IF(ISBLANK(Old_PPA__c) || ISBLANK(Old_PPA__r.Participant__c), &quot;Not exist&quot;, TRIM(Old_PPA__r.Participant__r.FirstName &amp; &quot; &quot; &amp; Old_PPA__r.Participant__r.LastName))</formula>
+        <label>Old PPA Participant Name</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Old_PPA_Roles__c</fullName>
+        <description>Role of the old PPA (Old_PPA__c); &quot;Not exist&quot; when there is none.</description>
+        <externalId>false</externalId>
+        <formula>IF(ISBLANK(Old_PPA__c) || ISBLANK(TEXT(Old_PPA__r.Roles__c)), &quot;Not exist&quot;, TEXT(Old_PPA__r.Roles__c))</formula>
+        <label>Old PPA Roles</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>

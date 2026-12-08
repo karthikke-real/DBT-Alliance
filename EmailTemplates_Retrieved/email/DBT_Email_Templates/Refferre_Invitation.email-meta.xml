@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Refferre Invitation</name>
+    <style>none</style>
+    <subject>Please Complete Details</subject>
+    <textOnly>Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been added on the following India Alliance Fellowship application to provide a letter of recommendation.
+
+Applicant Name:  {{FirstName}} {{LastName}}
+Reference Number:  {{ProposalId}}
+Scheme:  {{SchemeName}}
+
+Complete Your Details
+
+If the button above does not work, copy and paste the following link into your browser:
+
+{{InvitationLink}}
+
+If you were not expecting this invitation, please contact our support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

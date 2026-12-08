@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; margin: 0; padding: 20px; background-color: #f4f4f4;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 30px;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="border-bottom: 2px solid #0056b3; padding-bottom: 15px;">
+                            <h2 style="color: #0056b3; margin: 0; font-size: 20px;">DBT Wellcome Trust India Alliance</h2>
+                        </td>
+                    </tr>
+                    
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding-top: 20px; font-size: 14px;">
+                            <p>Dear Approver,</p>
+                            
+                            <p>A new scheme configuration has been prepared and requires your review and approval before it can be published.</p>
+                            
+                            <!-- Scheme Details Card -->
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f8f9fa; border-left: 4px solid #0056b3; margin: 20px 0;">
+                                <tr>
+                                    <td style="padding: 15px;">
+                                        <strong>Scheme Name:</strong> {!Yearly_Schemes__c.Scheme_Items__r.Name}<br>
+                                        <strong>Action:</strong> Approval Required Prior to Publishing
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <p>Please log in to Salesforce to review the scheme details and complete the approval process.</p>
+                            
+                            <p style="margin-top: 25px;">
+                                Best regards,<br>
+                                <strong>Grants Team</strong><br>
+                                DBT Wellcome Trust India Alliance
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #eeeeee; font-size: 12px; color: #777777; text-align: center;">
+                            <p style="margin: 0;">This is an automated notification sent from Salesforce. Please do not reply directly to this message.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

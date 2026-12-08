@@ -1,0 +1,109 @@
+﻿diff --git "a/org-compare\\DEV_fresh_2026-12-04\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js" "b/force-app\\main\\default\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+index 330fa59..322eb62 100644
+--- "a/org-compare\\DEV_fresh_2026-12-04\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
++++ "b/force-app\\main\\default\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+@@ -74,6 +74,7 @@ function htmlToText(html) {
+ // Request Type is not a column on a tab of its own (it is the tab); "documents" adds the User Documents (View) column.
+ // "viewDetails" instead puts a View button first in the Action column, opening the request (with its documents) in a popup.
+ // Any type without a tab falls under "Other" so no request is hidden.
++const DATE_CHANGE_TYPE = 'Work Outside Host Institution (WOHI) - Date Change';
+ const OTHER_TAB = 'other';
+ const TRANSFER_TYPE = 'Transfer Funds';
+ const ETHICS_TYPE = 'Ethics Approval Management';
+@@ -101,10 +102,6 @@ const TABS = [
+             APPLICANT,
+             STATUS,
+             { key: 'visitName', label: 'WOHI-Collaborator Visit', type: 'visit' },
+-            { key: 'startDate', label: 'Old Start Date', type: 'date' },
+-            { key: 'endDate', label: 'Old End Date', type: 'date' },
+-            { key: 'newStartDate', label: 'New Start Date', type: 'date' },
+-            { key: 'newEndDate', label: 'New End Date', type: 'date' },
+             REQUEST_NAME
+         ]
+     },
+@@ -398,6 +395,10 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     staffLoading = false;
+     staffError;
+ 
++    // WOHI Date Change view popup
++    dateChangeRow;
++    dateChangeDocs = [];
++
+     // confirmation dialog
+     dialogRow;
+     dialogDecision;
+@@ -659,7 +660,9 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     }
+ 
+     get tableWrapClass() {
+-        return 'sra-table-wrap';
++        return this.currentTab.key === DATE_CHANGE_TYPE
++            ? 'sra-table-wrap sra-table-wrap_date-change'
++            : 'sra-table-wrap';
+     }
+ 
+     get detailHeader() {
+@@ -1013,6 +1016,63 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         this.load();
+     }
+ 
++    async handleViewDateChange(event) {
++        const id = event.currentTarget.dataset.id;
++        this.dateChangeRow = this.allRows.find((r) => r.id === id);
++        this.dateChangeDocs = [];
++        try {
++            const result = await getDocuments({ serviceRequestId: id });
++            this.dateChangeDocs = result.map((d) => ({
++                ...d,
++                hasUrl: !!d.url,
++                meta: [d.documentType, d.uploadStatus].filter(Boolean).join(' · ')
++            }));
++        } catch (e) {
++            this.dateChangeDocs = [];
++        }
++    }
++
++    closeDateChange() {
++        this.dateChangeRow = undefined;
++        this.dateChangeDocs = [];
++    }
++
++    get showDateChange() {
++        return !!this.dateChangeRow;
++    }
++
++    get dateChangeStart() {
++        return formatDate(this.dateChangeRow?.startDate);
++    }
++
++    get dateChangeEnd() {
++        return formatDate(this.dateChangeRow?.endDate);
++    }
++
++    get dateChangeNewStart() {
++        return formatDate(this.dateChangeRow?.newStartDate);
++    }
++
++    get dateChangeNewEnd() {
++        return formatDate(this.dateChangeRow?.newEndDate);
++    }
++
++    get dateChangeFrom() {
++        return formatDate(this.dateChangeRow?.fromDate);
++    }
++
++    get dateChangeTo() {
++        return formatDate(this.dateChangeRow?.toDate);
++    }
++
++    get dateChangeRejoin() {
++        return formatDate(this.dateChangeRow?.rejoinDate);
++    }
++
++    get dateChangeJustification() {
++        return this.dateChangeRow?.justification || this.dateChangeRow?.justificationReason || '';
++    }
++
+     // ---- confirmation dialog ----
+     async handleAccept(event) {
+         const id = event.currentTarget.dataset.id;

@@ -1,0 +1,5 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"ApprovalProcess","Account.Account_approval","Different","1","1","[approvalProcesses/Account.Account_approval.approvalProcess-meta.xml] DEV+1/UAT+1 UAT: <name>saurabh.rg@utilitarianlabs.com.dbtuat</name>DEV: <name>karthik.ke@utildbt.com</name>"
+"ApprovalProcess","Proposal__c.Approve_Yearly_Installment","Only in DEV","0","0",""
+"ApprovalProcess","Proposal__c.RequestedStartDateApproval","Only in DEV","0","0",""
+"ApprovalProcess","Yearly_Schemes__c.Yearly_Scheme_Approval","Different","1","1","[approvalProcesses/Yearly_Schemes__c.Yearly_Scheme_Approval.approvalProcess-meta.xml] DEV+1/UAT+1 UAT: <name>saurabh.rg@utilitarianlabs.com.dbtuat</name>DEV: <name>karthik.ke@utildbt.com</name>"

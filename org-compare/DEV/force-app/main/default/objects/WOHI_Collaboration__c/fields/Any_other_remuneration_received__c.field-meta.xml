@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Any_other_remuneration_received__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Was there any other remuneration received by the Fellow during this visit in addition to WOHI allowance and personal support from the Host Institution/India Alliance?</inlineHelpText>
+    <label>Any other remuneration received</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

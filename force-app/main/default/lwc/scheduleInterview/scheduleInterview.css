@@ -1,0 +1,226 @@
+:host {
+    display: block;
+}
+
+.sis-card {
+    position: relative;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.sis-card_modal {
+    width: 560px;
+    max-width: calc(100vw - 32px);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.sis-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.sis-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+}
+
+.sis-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 0.6rem;
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sis-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.sis-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+}
+
+.sis-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.sis-banner-subtitle {
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.sis-close-btn {
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.sis-close-btn lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.sis-body {
+    position: relative;
+    padding: 20px;
+}
+
+.sis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.sis-grid + .sis-grid {
+    margin-top: 16px;
+}
+
+.sis-section-label {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+}
+
+/* Field look = the My Dashboard filter / search boxes (myEligibilityChecks .myec-dd-trigger, .myec-search-input):
+   1px #d8dde5 border, 8px radius, white background, #172554 text, maroon border on hover and a soft maroon
+   focus ring. lightning-input-field is styled through SLDS styling hooks (custom properties pass into its
+   shadow DOM); text inputs, date/time pickers and the picklist each have their own hook family. */
+.sis-field {
+    min-width: 0;
+    width: 100%;
+
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-color-border: #d8dde5;
+    --slds-c-input-color-border-focus: #8b1e3f;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #172554;
+    --slds-c-input-label-color: #475569;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-color-border: #d8dde5;
+    --sds-c-input-color-border-focus: #8b1e3f;
+    --sds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --sds-c-input-color-background: #ffffff;
+    --sds-c-input-text-color: #172554;
+
+    --slds-c-select-radius-border: 8px;
+    --slds-c-select-color-border: #d8dde5;
+    --slds-c-select-color-border-focus: #8b1e3f;
+    --slds-c-select-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-select-color-background: #ffffff;
+    --slds-c-select-text-color: #172554;
+
+    --slds-c-checkbox-radius-border: 4px;
+    --slds-c-checkbox-color-border: #d8dde5;
+    --slds-c-checkbox-color-border-focus: #8b1e3f;
+    --slds-c-checkbox-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-checkbox-color-background-checked: #8b1e3f;
+    --slds-c-checkbox-color-border-checked: #8b1e3f;
+}
+
+.sis-field:hover {
+    --slds-c-input-color-border: #8b1e3f;
+    --sds-c-input-color-border: #8b1e3f;
+    --slds-c-select-color-border: #8b1e3f;
+    --slds-c-checkbox-color-border: #8b1e3f;
+}
+
+.sis-field_full {
+    grid-column: 1 / -1;
+}
+
+.sis-field_checkbox {
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 6px;
+}
+
+@media (max-width: 640px) {
+    .sis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.sis-error {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.8125rem;
+}
+
+.sis-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px 18px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.sis-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.sis-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.sis-btn_primary {
+    border: none;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.sis-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.sis-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.sis-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}

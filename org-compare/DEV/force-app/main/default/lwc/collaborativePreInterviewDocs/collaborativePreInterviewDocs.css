@@ -1,0 +1,28 @@
+.cpi-container { position: relative; padding: 0.5rem 0; }
+.cpi-banner { padding: 0.75rem 1rem; margin-bottom: 1rem; border-radius: 0.5rem; background: #8b1e3f; color: #ffffff; }
+.cpi-banner-title { font-size: 1.1rem; font-weight: 700; }
+.cpi-banner-subtitle { font-size: 0.8rem; opacity: 0.9; }
+.cpi-loading { position: relative; min-height: 5rem; }
+.cpi-error { padding: 0.75rem 1rem; color: #ba0517; background: #fef1ee; border-radius: 0.25rem; }
+.cpi-applicant { margin-bottom: 1.5rem; }
+.cpi-applicant-heading { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: #252525; }
+.cpi-card { border: 1px solid #e0e0e0; border-radius: 0.5rem; background: #ffffff; padding: 0.75rem 1rem; margin-bottom: 0.75rem; }
+.cpi-card-title { display: flex; align-items: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #5c1029; margin-bottom: 0.5rem; }
+.cpi-card-icon { margin-right: 0.5rem; }
+.cpi-empty { font-size: 0.8rem; color: #707070; font-style: italic; }
+.cpi-scroll { overflow-x: auto; }
+.cpi-table { font-size: 0.8rem; }
+.cpi-th { white-space: normal; background: #8b1e3f; color: #ffffff; font-weight: 700; }
+.cpi-td { white-space: normal; word-break: break-word; vertical-align: top; min-width: 7rem; }
+.cpi-footer { display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.5rem; }
+.cpi-added { text-align: center; min-width: 6rem; }
+
+.cpi-link {
+    color: #8b1e3f;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.cpi-link:hover {
+    color: #5c1029;
+}

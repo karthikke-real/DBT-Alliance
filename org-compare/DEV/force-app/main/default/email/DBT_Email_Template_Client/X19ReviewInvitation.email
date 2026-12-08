@@ -1,0 +1,128 @@
+<html>
+<head>
+	<title></title>
+	<style type="text/css">body{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:14px;
+    color:#333333;
+    line-height:1.6;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    border:1px solid #dcdcdc;
+    padding:25px;
+}
+
+.heading{
+    font-size:22px;
+    color:#0056b3;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-top:15px;
+    margin-bottom:20px;
+}
+
+table td{
+    border:1px solid #dcdcdc;
+    padding:10px;
+}
+
+.label{
+    background:#f5f5f5;
+    font-weight:bold;
+    width:180px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 22px;
+    text-decoration:none;
+    color:#ffffff !important;
+    font-weight:bold;
+    border-radius:4px;
+    margin-right:10px;
+    margin-top:10px;
+}
+
+.accept{
+    background:#28a745;
+}
+
+.reject{
+    background:#dc3545;
+}
+
+.tentative{
+    background:#ff9800;
+}
+
+.footer{
+    margin-top:30px;
+}
+	</style>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center" style="border: none; padding: 0;">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #e0e0e0;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px; border: none;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px; max-width: 600px;">
+						<p>Dear {!Reviewer__c.First_Name__c} {!Reviewer__c.Last_Name__c},</p>
+
+						<p>The India Alliance is a partnership between the Department of Biotechnology, Government of India and the Wellcome Trust, UK. We provide Fellowships to outstanding biomedical researchers who wish to pursue research careers in India.</p>
+
+						<p>As part of our review process, we require opinions from experts in the applicant&#39;s proposed research area. We believe that your comments would be very useful for this application.</p>
+
+						<p>A review is requested of <strong>{Applicants_name}</strong>&#39;s application for a/an <strong>{!Reviewer_Mapping__c.Scheme_Name__c}</strong>. These Fellowships support exceptional recent graduates and early postdoctoral researchers as they transition to independent research careers.</p>
+
+						<p>Please let us know whether you are able to take on this review by selecting one of the options below. If you accept, you will receive another email to access the full application and review form on the portal and you will have three weeks from the date of acceptance to complete the review.</p>
+
+						<table border="0" cellpadding="0" cellspacing="0" style="margin: 24px auto; border: none;">
+							<tbody>
+								<tr>
+									<td align="center" style="border: none; padding: 0 8px 0 0;"><a href="https://ia-scheme-management-dev.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Accepted" style="display:inline-block; padding:12px 22px; text-decoration:none; color:#ffffff !important; background-color:#28a745; font-weight:bold; border-radius:4px; font-family:Arial, Helvetica, sans-serif; font-size:14px;">Accept </a></td>
+									<td align="center" style="border: none; padding: 0 8px;"><a href="https://ia-scheme-management-dev.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Tentative" style="display:inline-block; padding:12px 22px; text-decoration:none; color:#ffffff !important; background-color:#ff9800; font-weight:bold; border-radius:4px; font-family:Arial, Helvetica, sans-serif; font-size:14px;">Tentative </a></td>
+									<td align="center" style="border: none; padding: 0 0 0 8px;"><a href="https://ia-scheme-management-dev.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&reviewerId={!Reviewer__c.Id}&reviewerMappingId={!Reviewer_Mapping__c.Id}&actionType=Rejected" style="display:inline-block; padding:12px 22px; text-decoration:none; color:#ffffff !important; background-color:#dc3545; font-weight:bold; border-radius:4px; font-family:Arial, Helvetica, sans-serif; font-size:14px;">Reject </a></td>
+								</tr>
+							</tbody>
+						</table>
+
+						<div style="background-color: #fce8e8; border-left: 4px solid #d32f2f; padding: 16px 20px; margin: 20px 0;">
+						<p style="margin: 0 0 8px 0;"><strong>Lead Applicant:</strong> {Applicants_name}</p>
+
+						<p style="margin: 0 0 8px 0;"><strong>Organisation:</strong> {HostInstitution}</p>
+
+						<p style="margin: 0 0 8px 0;"><strong>Grant Title:</strong>{!Reviewer_Mapping__c.Scheme_Name__c}</p>
+
+						<p style="margin: 0;"><strong>Abstract of Proposed Work:</strong> {!Reviewer_Mapping__r.Proposal__r.Proposed_Research_highlighting_Elements__c}</p>
+						</div>
+
+						<p>If you have a conflict of interest regarding this application, please decline and let us know the reason, if possible.</p>
+
+						<p style="margin-top: 30px;">Regards,<br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

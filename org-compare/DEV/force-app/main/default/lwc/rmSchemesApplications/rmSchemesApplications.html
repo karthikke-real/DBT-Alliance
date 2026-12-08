@@ -1,0 +1,390 @@
+<template>
+    <div class="myec-shell">
+        <div class="slds-p-around_medium myec-content">
+            <div class="eligibility-banner slds-m-bottom_medium">
+                <div class="eligibility-banner__icon">
+                    <lightning-icon icon-name="utility:task" size="small"></lightning-icon>
+                </div>
+                <div class="eligibility-banner__body">
+                    <h1 class="eligibility-banner__title">RM Schemes Applications</h1>
+                    <p class="eligibility-banner__subtitle">Research Management Programme [RM] proposals across
+                        Fellowships, Grants and Travel Bursaries, grouped by proposal status.</p>
+                </div>
+                <div class="eligibility-banner__art" aria-hidden="true">
+                    <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="120" cy="35" r="34" fill="#ffffff" opacity="0.18"></circle>
+                        <circle cx="30" cy="105" r="24" fill="#ffffff" opacity="0.14"></circle>
+                        <rect x="42" y="18" width="70" height="94" rx="10" fill="#ffffff" opacity="0.95"></rect>
+                        <rect x="60" y="10" width="34" height="16" rx="4" fill="#8b1e3f"></rect>
+                        <rect x="54" y="40" width="46" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <rect x="54" y="56" width="46" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <rect x="54" y="72" width="30" height="6" rx="3" fill="#f3d9e0"></rect>
+                        <path d="M56 41 l3 3 6 -6" stroke="#b0284f" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                        <path d="M56 57 l3 3 6 -6" stroke="#b0284f" stroke-width="2.5" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="104" cy="94" r="16" fill="none" stroke="#8b1e3f" stroke-width="4"></circle>
+                        <line x1="115" y1="105" x2="128" y2="118" stroke="#8b1e3f" stroke-width="4"
+                            stroke-linecap="round">
+                        </line>
+                    </svg>
+                </div>
+            </div>
+
+            <lightning-card class="myec-card-soft">
+                <div class="myec-toolbar">
+                    <div class="slds-grid slds-grid_vertical-align-center myec-toolbar-tabs">
+                        <span class="eligibility-title-icon">
+                            <lightning-icon icon-name="utility:list" size="x-small" variant="inverse"></lightning-icon>
+                        </span>
+                        <div class="myec-list-tabs">
+                            <template for:each={tabs} for:item="tab">
+                                <button key={tab.key} type="button" class={tab.className} data-tab={tab.key}
+                                    title={tab.tooltip} onclick={handleSelectListTab}>{tab.label}</button>
+                            </template>
+                        </div>
+                        <div class="myec-toolbar-actions">
+                            <button type="button" class="myec-refresh-btn" title="Refresh" aria-label="Refresh"
+                                onclick={handleRefresh} disabled={isRefreshing}>
+                                <lightning-icon icon-name="utility:refresh" size="xx-small"
+                                    class="myec-refresh-btn-icon"></lightning-icon>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="slds-grid slds-gutters_x-small slds-grid_vertical-align-center myec-toolbar-filters">
+                        <div class="myec-dd slds-m-right_x-small" style="width: 300px;">
+                            <button type="button" class={schemeItemTriggerClass}
+                                onclick={handleToggleSchemeItemDropdown}>
+                                <span class="myec-dd-trigger-label">{selectedSchemeItemLabel}</span>
+                                <lightning-icon icon-name="utility:chevrondown" size="xx-small"
+                                    class="myec-dd-caret"></lightning-icon>
+                            </button>
+                            <template lwc:if={isSchemeItemDropdownOpen}>
+                                <ul class="myec-dd-menu">
+                                    <template for:each={schemeItemMenuOptions} for:item="opt">
+                                        <li key={opt.value}>
+                                            <button type="button" class={opt.itemClass} data-value={opt.value}
+                                                onclick={handleSelectSchemeItem}>{opt.label}</button>
+                                        </li>
+                                    </template>
+                                </ul>
+                            </template>
+                        </div>
+                        <div class="myec-search-wrap" style="width: 220px;">
+                            <lightning-icon icon-name="utility:search" size="xx-small"
+                                class="myec-search-icon"></lightning-icon>
+                            <input type="search" class="myec-search-input" aria-label="Search" placeholder="Search..."
+                                value={searchKey} oninput={handleSearch} />
+                        </div>
+                    </div>
+                </div>
+
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative slds-p-around_large">
+                        <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:elseif={error}>
+                    <div class="slds-text-color_error slds-p-around_medium">
+                        <lightning-icon icon-name="utility:error" size="x-small" variant="error"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        {error}
+                    </div>
+                </template>
+                <template lwc:else>
+                    <template lwc:if={noData}>
+                        <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                            <lightning-icon icon-name="utility:info" size="small" class="slds-m-bottom_x-small">
+                            </lightning-icon>
+                            <p>No RM scheme applications found.</p>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <div class="eligibility-table-wrap">
+                            <table class="eligibility-table">
+                                <thead>
+                                    <tr>
+                                        <template for:each={columnMeta} for:item="col">
+                                            <th key={col.key} class={col.thClass} data-key={col.key}
+                                                onclick={handleSort}>
+                                                <span class="eligibility-th__label">{col.label}</span>
+                                                <template lwc:if={col.sortable}>
+                                                    <lightning-icon icon-name={col.sortIconName} size="xx-small"
+                                                        class={col.sortIconClass}></lightning-icon>
+                                                </template>
+                                            </th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={paginatedData} for:item="row">
+                                        <tr key={row.proposalId} class="eligibility-tr">
+                                            <td class="eligibility-td">
+                                                <div class="composite-cell composite-cell_clickable"
+                                                    data-proposal-id={row.proposalId} onclick={handleOpenProposalRecord}>
+                                                    <div class="composite-cell__icon composite-cell__icon_blue">
+                                                        <lightning-icon icon-name="utility:file" size="x-small">
+                                                        </lightning-icon>
+                                                    </div>
+                                                    <div class="composite-cell__text">
+                                                        <div class="composite-cell__value composite-cell__value_link slds-truncate"
+                                                            title={row.proposalIdDisplay}>{row.proposalIdDisplay}</div>
+                                                        <div class="composite-cell__sub">{row.proposalName}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="eligibility-td">
+                                                <template lwc:if={row.applicantContactId}>
+                                                    <button type="button" class="myec-applicant-link slds-truncate"
+                                                        title={row.applicantName}
+                                                        data-contact-id={row.applicantContactId}
+                                                        onclick={handleOpenApplicantContact}>{row.applicantName}</button>
+                                                </template>
+                                                <template lwc:else>
+                                                    <div class="composite-cell__value slds-truncate"
+                                                        title={row.applicantName}>{row.applicantName}</div>
+                                                </template>
+                                            </td>
+                                            <td class="eligibility-td">
+                                                <div class="composite-cell__text">
+                                                    <div class="composite-cell__value slds-truncate"
+                                                        title={row.yearlySchemeLabel}>{row.yearlySchemeLabel}</div>
+                                                    <div class="composite-cell__sub">{row.yearlySchemeSubLabel}</div>
+                                                </div>
+                                            </td>
+                                            <td class="eligibility-td">
+                                                <div class="composite-cell__value slds-truncate"
+                                                    title={row.schemeItemName}>{row.schemeItemName}</div>
+                                            </td>
+                                            <td class="eligibility-td">
+                                                <span class={row.proposalStatusBadgeClass}>
+                                                    <span class="status-dot"></span>{row.proposalStatus}
+                                                </span>
+                                            </td>
+                                            <template lwc:if={showMyResponseColumn}>
+                                                <td class="eligibility-td">
+                                                    <span class={row.myResponseBadgeClass}>
+                                                        <span class="status-dot"></span>{row.myResponseLabel}
+                                                    </span>
+                                                </td>
+                                            </template>
+                                            <td class="eligibility-td">
+                                                <div class="composite-cell">
+                                                    <div class="composite-cell__icon composite-cell__icon_neutral">
+                                                        <lightning-icon icon-name="utility:event" size="x-small">
+                                                        </lightning-icon>
+                                                    </div>
+                                                    <div class="composite-cell__text">
+                                                        <div class="composite-cell__value slds-truncate">
+                                                            {row.updatedDateLabel}</div>
+                                                        <div class="composite-cell__sub">{row.updatedTimeLabel}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="eligibility-td eligibility-td_action">
+                                                <div class="slds-grid slds-grid_vertical-align-center myec-action-cell">
+                                                    <button type="button" class="myec-open-btn myec-open-btn_compact"
+                                                        data-proposal-id={row.proposalId} onclick={handleOpenClick}>
+                                                        <span>Open</span>
+                                                        <lightning-icon icon-name="utility:new_window" size="xx-small"
+                                                            class="myec-open-btn-icon"></lightning-icon>
+                                                    </button>
+                                                    <template lwc:if={row.canCheckEligibility}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId}
+                                                            onclick={handleOpenCheckEligibility}>
+                                                            <span>Check Eligibility</span>
+                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={showTeamResponseButton}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId}
+                                                            onclick={handleOpenTeamResponse}>
+                                                            <span>Grant Team Response</span>
+                                                            <lightning-icon icon-name="utility:groups" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={showCommitteeMembersButton}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId}
+                                                            onclick={handleOpenCommitteeList}>
+                                                            <span>Committee Members</span>
+                                                            <lightning-icon icon-name="utility:groups" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={showCommitteeEvaluationButton}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId}
+                                                            onclick={handleOpenCommitteeEvaluation}>
+                                                            <span>{committeeEvaluationButtonLabel}</span>
+                                                            <lightning-icon icon-name="utility:table" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={showMoveButton}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId} onclick={handleOpenMove}>
+                                                            <span>{moveButtonLabel}</span>
+                                                            <lightning-icon icon-name="utility:forward" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                    <template lwc:if={showRejectButton}>
+                                                        <button type="button"
+                                                            class="myec-open-btn myec-open-btn_compact"
+                                                            data-proposal-id={row.proposalId} onclick={handleOpenReject}>
+                                                            <span>Reject</span>
+                                                            <lightning-icon icon-name="utility:close" size="xx-small"
+                                                                class="myec-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </template>
+                </template>
+
+                <div slot="footer" class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread">
+                    <div class="slds-text-body_small slds-text-color_weak">
+                        Showing {showingFrom} to {showingTo} of {totalRecords} entries
+                    </div>
+                    <div class="slds-grid slds-grid_vertical-align-center eligibility-pager">
+                        <lightning-button-icon icon-name="utility:jump_to_left" alternative-text="First" title="First"
+                            aria-label="First" variant="border-filled" onclick={handleFirstPage}
+                            class="slds-m-right_xxx-small"></lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:chevronleft" alternative-text="Previous"
+                            title="Previous" aria-label="Previous" variant="border-filled" onclick={handlePreviousPage}
+                            class="slds-m-right_xxx-small"></lightning-button-icon>
+                        <template for:each={pageNumbers} for:item="page">
+                            <lightning-button key={page.value} label={page.value} name={page.value}
+                                variant={page.variant} onclick={handlePageSelect}
+                                class="slds-m-horizontal_xxx-small eligibility-page-btn"></lightning-button>
+                        </template>
+                        <lightning-button-icon icon-name="utility:chevronright" alternative-text="Next" title="Next"
+                            aria-label="Next" variant="border-filled" onclick={handleNextPage}
+                            class="slds-m-left_xxx-small"></lightning-button-icon>
+                        <lightning-button-icon icon-name="utility:jump_to_right" alternative-text="Last" title="Last"
+                            aria-label="Last" variant="border-filled" onclick={handleLastPage}
+                            class="slds-m-left_xxx-small"></lightning-button-icon>
+                    </div>
+                </div>
+            </lightning-card>
+        </div>
+    </div>
+
+    <template lwc:if={showCheckEligibilityModal}>
+        <div class="slds-modal slds-fade-in-open slds-modal_large myec-modal-anim">
+            <div class="slds-modal__container myec-large-modal">
+                <header class="slds-modal__header myec-modal-header-plain">
+                    <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                        variant="bare" onclick={handleCloseCheckEligibility}>
+                    </lightning-button-icon>
+                </header>
+                <div class="slds-modal__content slds-p-horizontal_medium slds-p-bottom_medium">
+                    <c-rm-grants-manager-response-items record-id={selectedProposalId} show-save-draft
+                        onclose={handleCloseCheckEligibility}>
+                    </c-rm-grants-manager-response-items>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open myec-backdrop-blur myec-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showTeamResponseModal}>
+        <div class="slds-modal slds-fade-in-open slds-modal_large myec-modal-anim">
+            <div class="slds-modal__container myec-large-modal">
+                <header class="slds-modal__header myec-modal-header-plain">
+                    <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                        variant="bare" onclick={handleCloseTeamResponse}>
+                    </lightning-button-icon>
+                </header>
+                <div class="slds-modal__content slds-p-horizontal_medium slds-p-bottom_medium">
+                    <c-rm-grant-team-response-summary record-id={selectedProposalId}>
+                    </c-rm-grant-team-response-summary>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open myec-backdrop-blur myec-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showCommitteeListModal}>
+        <div class="slds-modal slds-fade-in-open slds-modal_large myec-modal-anim myec-modal-no-transform">
+            <div class="slds-modal__container myec-large-modal">
+                <header class="slds-modal__header myec-modal-header-plain">
+                    <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                        variant="bare" onclick={handleCloseCommitteeList}>
+                    </lightning-button-icon>
+                </header>
+                <div class="slds-modal__content slds-p-horizontal_medium slds-p-bottom_medium">
+                    <c-rm-proposal-committee-list record-id={selectedProposalId} oncancel={handleCloseCommitteeList}>
+                    </c-rm-proposal-committee-list>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open myec-backdrop-blur myec-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showCommitteeEvaluationModal}>
+        <div class="slds-modal slds-fade-in-open slds-modal_large myec-modal-anim">
+            <div class="slds-modal__container myec-large-modal">
+                <header class="slds-modal__header myec-modal-header-plain">
+                    <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                        variant="bare" onclick={handleCloseCommitteeEvaluation}>
+                    </lightning-button-icon>
+                </header>
+                <div class="slds-modal__content slds-p-horizontal_medium slds-p-bottom_medium">
+                    <c-rm-committee-evaluation-matrix record-id={selectedProposalId} current-status={activeListTab}
+                        onclose={handleCloseCommitteeEvaluation}>
+                    </c-rm-committee-evaluation-matrix>
+                </div>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open myec-backdrop-blur myec-backdrop-anim"></div>
+    </template>
+
+    <template lwc:if={showStageActionModal}>
+        <div class="slds-modal slds-fade-in-open slds-modal_small myec-modal-anim">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                        variant="bare" onclick={handleCloseStageAction}>
+                    </lightning-button-icon>
+                    <h2 class="slds-text-heading_medium">{stageActionTitle}</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p class="slds-m-bottom_small"><strong>{stageActionProposalLabel}</strong></p>
+                    <template lwc:if={isRejectMode}>
+                        <label class="slds-form-element__label" for="rm-reject-reason">Reason for Rejection</label>
+                        <textarea id="rm-reject-reason" class="slds-textarea" value={rejectionReason}
+                            onchange={handleRejectionReasonChange} placeholder="Enter reason for rejection..."
+                            disabled={isSavingStageAction}></textarea>
+                    </template>
+                    <template lwc:else>
+                        <p>{moveConfirmMessage}</p>
+                    </template>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button type="button" class="slds-button slds-button_neutral" onclick={handleCloseStageAction}
+                        disabled={isSavingStageAction}>Cancel</button>
+                    <button type="button" class="slds-button slds-button_brand" onclick={handleConfirmStageAction}
+                        disabled={isSavingStageAction}>{stageActionConfirmLabel}</button>
+                </footer>
+            </div>
+        </div>
+        <div class="slds-backdrop slds-backdrop_open myec-backdrop-blur myec-backdrop-anim"></div>
+    </template>
+</template>

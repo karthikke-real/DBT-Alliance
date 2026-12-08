@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Scheme Updated / Version Changed</name>
+    <style>none</style>
+    <subject>Update to Scheme Guidelines – {!Yearly_Schemes__c.Scheme_Items__r.Name}</subject>
+    <textOnly>Dear Colleague,
+
+Please be informed that the guidelines for the scheme listed below have been updated:
+
+Scheme Name: {!Yearly_Schemes__c.Scheme_Items__r.Name}
+Notification Type: Guideline / Version Update
+
+We recommend reviewing the updated guidelines to ensure all current applications, reports, and administrative tasks adhere to the revised requirements.
+
+If you have any questions or require further assistance, please contact the Grants Team.
+
+Best regards,
+Grants Team
+DBT Wellcome Trust India Alliance
+
+--------------------------------------------------
+This is an automated email notification. Please do not reply directly to this message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

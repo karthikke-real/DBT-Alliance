@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Eligible</fullName>
+        <default>false</default>
+        <label>Eligible</label>
+    </customValue>
+    <customValue>
+        <fullName>Not Eligible</fullName>
+        <default>false</default>
+        <label>Not Eligible</label>
+    </customValue>
+    <customValue>
+        <fullName>Conflict</fullName>
+        <default>false</default>
+        <label>Conflict</label>
+    </customValue>
+    <customValue>
+        <fullName>Pending</fullName>
+        <default>true</default>
+        <label>Pending</label>
+    </customValue>
+    <masterLabel>Eligibility Status</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>CMForCommitteeReviewer</name>
+    <style>none</style>
+    <subject>Reminder {{ReminderCount}}</subject>
+    <textOnly>Dear {{CommitteeReviewer}},
+
+This is a friendly reminder regarding your committee review responsibilities. We would appreciate your attention to the pending review associated with the following committee assignment.
+
+Committee Details
+Proposal	{{ProposalId}}
+We kindly request you to review the relevant proposal and complete the required committee review at your earliest convenience.
+
+If you have already completed the required review, please disregard this reminder.
+
+Thank you for your time and continued support of the DBT Alliance review process.
+
+Regards,
+DBT Alliance Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

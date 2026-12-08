@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>29_CommitteeDecisionCompleted</name>
+    <style>none</style>
+    <subject>Committee Evaluation Completed – {Committee_Name}</subject>
+    <textOnly>Dear Team,
+
+This is to notify you that {Committee_Name} has completed its evaluation of all assigned applications. The results are now available for review and further processing.
+
+Committee: {Committee_Name}
+Applications evaluated: {Number_Of_Applications}
+Date completed: {Completion_Date}
+
+View Evaluation Results: {Portal_URL}
+
+Regards,
+Grants Management System
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#5B0607</headerColor>
+        <logo>businessfinancelogotemplateillustra</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Finance</label>
+    <navType>Standard</navType>
+    <tabs>Proposal__c</tabs>
+    <tabs>Yearly_Installments__c</tabs>
+    <tabs>Payments__c</tabs>
+    <tabs>Expense__c</tabs>
+    <tabs>Transfer_Funds__c</tabs>
+    <tabs>Outcomes__c</tabs>
+    <tabs>Bank_Details__c</tabs>
+    <tabs>Service_Request__c</tabs>
+    <tabs>Outcome_Items__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Finance_UtilityBar</utilityBar>
+</CustomApplication>

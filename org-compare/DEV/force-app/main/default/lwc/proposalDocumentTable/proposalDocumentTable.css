@@ -1,0 +1,531 @@
+:host {
+    --slds-c-button-radius-border: 0.375rem;
+    --slds-c-button-icon-radius-border: 0.375rem;
+    --slds-c-button-brand-color-background: #8b1e3f;
+    --slds-c-button-brand-color-border: #8b1e3f;
+    --slds-c-button-brand-color-background-hover: #741832;
+    --slds-c-button-brand-color-border-hover: #741832;
+    --slds-c-button-brand-color-background-active: #5f1329;
+    --slds-c-button-brand-color-border-active: #5f1329;
+}
+
+/* ================================================================
+   SHELL
+   ================================================================ */
+
+:host {
+    display: block;
+}
+
+.proposal-documents-shell {
+    border: 1px solid #e5e9f0;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.06);
+    overflow: visible;
+}
+
+/* ================================================================
+   CARD / HEADER
+   ================================================================ */
+
+.proposal-documents-card {
+    --slds-c-card-color-border: #eef1f6;
+    --slds-c-card-radius-border: 12px;
+    --slds-c-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Lightning card title */
+.proposal-documents-card .slds-card__header {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.proposal-documents-card .slds-card__header-title {
+    color: #16325c;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+/* ================================================================
+   PAGE TITLE
+   ================================================================ */
+
+.proposal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #16325c;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.proposal-title-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: #8b1e3f;
+}
+
+.proposal-title-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ================================================================
+   TABLE CONTAINER
+   ================================================================ */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    border-top: 1px solid #eef1f6;
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.document-table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+}
+
+/* ================================================================
+   TABLE HEADER
+   ================================================================ */
+
+.document-table thead tr {
+    background: #f4f7fc;
+}
+
+.document-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #16325c;
+    white-space: nowrap;
+    border-bottom: 1px solid #e2e8f4;
+    user-select: none;
+    vertical-align: middle;
+}
+
+/* Individual column widths */
+
+.proposal-column {
+   width: 220px;
+    min-width: 220px;
+}
+
+.action-column {
+    width: 180px;
+    min-width: 180px;
+}
+
+/* ================================================================
+   TABLE ROWS
+   ================================================================ */
+
+.document-row,
+.proposal-row,
+.proposal-loading-row {
+    background: #ffffff;
+    transition: background-color 0.1s ease-in-out;
+}
+
+.document-row:hover,
+.proposal-row:hover {
+    background: #f7fafe;
+}
+
+/* Border between rows */
+
+.document-row td,
+.proposal-row td {
+    border-bottom: 1px solid #eef1f6;
+}
+
+/* ================================================================
+   TABLE CELLS
+   ================================================================ */
+
+.document-table td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+/* Proposal ID cell */
+
+.proposal-cell {
+    vertical-align: middle !important;
+    background: #ffffff;
+    border-right: 1px solid #eef1f6;
+}
+
+.proposal-cell strong {
+    display: block;
+    color: #16325c;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    word-break: break-word;
+}
+
+/* Keep rowspan proposal cell visually consistent on hover */
+
+.document-row:hover .proposal-cell {
+    background: #f7fafe;
+}
+
+/* ================================================================
+   FORM / OBJECT
+   ================================================================ */
+
+.form-type {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 1rem;
+    background: #f3d9e0;
+    color: #8b1e3f;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ================================================================
+   DOCUMENT NAME
+   ================================================================ */
+
+.document-table td:nth-child(3) {
+    color: #16325c;
+    font-weight: 400;
+}
+
+.document-table td:nth-child(3) {
+    max-width: 260px;
+    word-break: break-word;
+}
+
+/* ================================================================
+   DOCUMENT URL
+   ================================================================ */
+
+.document-table a {
+    color: #8b1e3f;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.document-table a:hover {
+    color: #741832;
+    text-decoration: underline;
+}
+
+.no-url {
+    color: #8c8c8c;
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+/* ================================================================
+   STATUS
+   ================================================================ */
+
+.document-table td:nth-child(5) {
+    white-space: nowrap;
+}
+
+/* Status text */
+
+.status-text {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px 3px 8px;
+    border-radius: 1rem;
+    background: #f3f2f2;
+    color: #514f4d;
+    font-weight: 600;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* Optional status classes if added to JS later */
+
+.status-approved {
+    background: #e3f8ec;
+    color: #1b8a4c;
+}
+
+.status-pending {
+    background: #fff3e0;
+    color: #b7791f;
+}
+
+.status-rejected {
+    background: #fdeceb;
+    color: #c23934;
+}
+.status-submitted{
+    background: #e3f1fd;
+    color: #0b5cab;
+}
+.status-resubmit {
+    background: #f3d9e0;
+    color: #8b1e3f;
+}
+
+
+.status-default {
+    background: #f3d9e0;
+    color: #8b1e3f;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+    margin-right: 6px;
+}
+
+/* ================================================================
+   ACTION COLUMN
+   ================================================================ */
+
+.action-column {
+    text-align: left;
+}
+
+.action-combobox {
+    display: block;
+    width: 150px;
+}
+
+/* Make Lightning combobox compact */
+
+.action-combobox lightning-base-combobox {
+    --slds-c-input-radius-border: 8px;
+}
+
+/* ================================================================
+   LOADING
+   ================================================================ */
+
+.loading-container {
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.proposal-loading-row {
+    background: #ffffff;
+}
+
+.loading-cell {
+    position: relative;
+    height: 70px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.loading-cell lightning-spinner {
+    position: relative;
+}
+
+/* ================================================================
+   NO DOCUMENTS
+   ================================================================ */
+
+.proposal-row td {
+    height: 58px;
+}
+
+.proposal-row td:not(.proposal-cell) {
+    color: #8c8c8c;
+}
+
+.proposal-row td:nth-child(3) {
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* ================================================================
+   PAGINATION
+   ================================================================ */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #eef1f6;
+    background: #ffffff;
+}
+
+.pagination-info {
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Previous / Next buttons */
+
+.pagination-buttons lightning-button {
+    --slds-c-button-radius-border: 9px;
+    --slds-c-button-font-size: 12px;
+    --slds-c-button-font-weight: 600;
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+
+@media (max-width: 900px) {
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .document-table {
+        min-width: 1000px;
+    }
+
+    .pagination {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .pagination {
+        justify-content: center;
+    }
+
+    .pagination-info {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ================================================================
+   PROPOSAL LIST
+   ================================================================ */
+
+.proposal-list-table td {
+    height: 58px;
+}
+
+.proposal-list-table .proposal-cell {
+    white-space: nowrap;
+}
+
+/* ================================================================
+   DOCUMENT MODAL
+   ================================================================ */
+
+.document-modal {
+    position:fixed;
+    inset:0;
+    z-index:9002;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:2rem;
+}
+
+.document-modal-container {
+    position:relative;
+    z-index:9003;
+    width:90%;
+    max-width:1200px;
+    max-height:90vh;
+}
+
+.document-modal-header {
+    background: #ffffff;
+    border-bottom: 1px solid #eef1f6;
+    padding: 1rem 1.25rem;
+}
+
+.document-modal-header .slds-modal__title {
+    color: #16325c;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.modal-proposal-id {
+    margin-top: 4px;
+    color: #8b1e3f;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.document-modal-content {
+    min-height: 180px;
+    max-height: 65vh;
+    overflow: auto;
+    background: #ffffff;
+}
+
+.modal-table-container {
+    border-top: 1px solid #eef1f6;
+}
+
+.modal-loading {
+    position: relative;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-no-documents {
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 0.8125rem;
+}
+
+.document-modal-footer {
+    border-top: 1px solid #eef1f6;
+    background: #ffffff;
+}
+
+.document-modal-footer lightning-button {
+    --slds-c-button-radius-border: 9px;
+}
+.document-modal + .slds-backdrop {
+    position:fixed;
+    inset:0;
+    z-index:9001;
+}
+.search-container {
+    width:320px;
+    margin:.75rem 1rem;
+}
+
+.search-container lightning-input {
+    display:block;
+}

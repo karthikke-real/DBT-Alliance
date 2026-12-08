@@ -1,0 +1,106 @@
+﻿diff --git "a/C:\\Users\\KarthikKE\\New folder\\DBT Alliance\\org-compare\\UAT_2026-12-04\\classes\\ServiceRequestApprovalController.cls" "b/force-app\\main\\default\\classes\\ServiceRequestApprovalController.cls"
+index 5018171..3aa0c70 100644
+--- "a/C:\\Users\\KarthikKE\\New folder\\DBT Alliance\\org-compare\\UAT_2026-12-04\\classes\\ServiceRequestApprovalController.cls"	
++++ "b/force-app\\main\\default\\classes\\ServiceRequestApprovalController.cls"
+@@ -18,6 +18,8 @@ public with sharing class ServiceRequestApprovalController {
+     private static final String VISIT_ACTIVE = 'Active';
+     private static final String VISIT_INACTIVE = 'Inactive';
+     private static final String SPONSOR_TYPE = 'External Sponsor Modification (WOHI)';
++    private static final String SPONSOR_REPLACE_OPTION = 'Replace Existing Sponsor';
++    private static final String WOHI_DOCUMENT_MISSING = 'The WOHI has not submitted the required document.';
+     private static final String SPONSOR_REPLACED = 'Replaced';
+     private static final String HOST_TRANSFER_TYPE = 'Host Institution Transfer (HIT)';
+     private static final String ASSIGNED_GRANT_TEAM = 'Grant Team';
+@@ -49,6 +51,7 @@ public with sharing class ServiceRequestApprovalController {
+         @AuraEnabled public Date endDate;
+         @AuraEnabled public Date newStartDate;
+         @AuraEnabled public Date newEndDate;
++        @AuraEnabled public String visitStatus;
+         // Maternity: leave period (From/To), rejoin date and justification
+         @AuraEnabled public Date fromDate;
+         @AuraEnabled public Date toDate;
+@@ -241,7 +244,8 @@ public with sharing class ServiceRequestApprovalController {
+                 'Active_Grant__c, Active_Grant__r.Proposal_Id__c, Applicant__r.Name, ' +
+                 'WOHI_Collaborator_Visit__c, WOHI_Collaborator_Visit__r.Name, ' +
+                 'WOHI_Collaborator_Visit__r.Start_Date__c, WOHI_Collaborator_Visit__r.End_Date__c, ' +
+-                'WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c ' +
++                'WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c, ' +
++                'WOHI_Collaborator_Visit__r.Service_Request_Status2__c ' +
+                 'FROM Service_Request__c' + whereClause + ' ORDER BY CreatedDate DESC LIMIT 2000';
+             for (Service_Request__c sr : Database.query(soql)) {
+                 RequestRow row = new RequestRow();
+@@ -304,6 +308,7 @@ public with sharing class ServiceRequestApprovalController {
+                 row.endDate = sr.WOHI_Collaborator_Visit__r.End_Date__c;
+                 row.newStartDate = sr.WOHI_Collaborator_Visit__r.New_Start_Date__c;
+                 row.newEndDate = sr.WOHI_Collaborator_Visit__r.New_End_Date__c;
++                row.visitStatus = sr.WOHI_Collaborator_Visit__r.Service_Request_Status2__c;
+                 rows.add(row);
+             }
+         } catch (Exception e) {
+@@ -591,13 +596,40 @@ public with sharing class ServiceRequestApprovalController {
+     }
+ 
+     // decision: 'Accept' or 'Reject' (the Status__c picklist values). Reject needs a reason, stored on
+-    // Rejection_Reason__c. Only Pending or Under Approval requests can be actioned. Accepting a WOHI - Date Change request also
++    // Rejection_Reason__c. Only Pending, Under Approval or Resubmitted requests can be actioned. Accepting a WOHI - Date Change request also
+     // copies the Visit's New Start/End Date onto its Start/End Date and sets the Visit's Service Request Status
+     // to Accepted. Accept or Reject of a WOHI - Date Change request stamps the Visit's Service Request Status Updated Date
+     // with today. Accepting a Maternity request copies its Leave Duration in Days to the Proposal. Any failure rolls back
+     // the Service Request update too.
+     @AuraEnabled
+     public static void decide(Id serviceRequestId, String decision, String rejectionReason) {
++        decideRequest(serviceRequestId, decision, rejectionReason);
++    }
++
++    // Checked when Accept is clicked (not cacheable, so a document submitted after the list loaded counts):
++    // true when this is an External Sponsor Modification whose WOHI Collaboration has not submitted the document
++    @AuraEnabled
++    public static Boolean isWohiDocumentPending(Id serviceRequestId) {
++        List<Service_Request__c> requests = [
++            SELECT Id, Request_Type__c, Drop_replace_external_sponsor__c, WOHI_Collaboration__c,
++                   WOHI_Collaboration__r.Change_Request__c, WOHI_Collaboration__r.Wohi_User_Document_Status__c
++            FROM Service_Request__c WHERE Id = :serviceRequestId LIMIT 1
++        ];
++        return !requests.isEmpty() && isWohiDocumentMissing(requests[0]);
++    }
++
++    // Replace only: the Collaboration on the request is then the NEW sponsor, who must have submitted the document.
++    // A Drop (the sponsor being removed) does not need it.
++    private static Boolean isWohiDocumentMissing(Service_Request__c sr) {
++        if (sr.Request_Type__c != SPONSOR_TYPE || sr.WOHI_Collaboration__c == null) {
++            return false;
++        }
++        Boolean isReplace = sr.WOHI_Collaboration__r.Change_Request__c == SPONSOR_REPLACED
++            || sr.Drop_replace_external_sponsor__c == SPONSOR_REPLACE_OPTION;
++        return isReplace && sr.WOHI_Collaboration__r.Wohi_User_Document_Status__c != true;
++    }
++
++    private static void decideRequest(Id serviceRequestId, String decision, String rejectionReason) {
+         if (serviceRequestId == null) {
+             throw new AuraHandledException('Service Request Id is required.');
+         }
+@@ -609,9 +641,9 @@ public with sharing class ServiceRequestApprovalController {
+         }
+ 
+         List<Service_Request__c> current = [
+-            SELECT Id, Status__c, Request_Type__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
+-                   WOHI_Collaboration__r.WOHI_Collaboration_Replace_With__c,
+-                   WOHI_Collaboration__r.Notify_through_Email__c, WOHI_Collaboration__r.Re_Notify_Count__c, Active_Grant__c, Leave_Duration_in_Days__c, Equipment__c,
++            SELECT Id, Status__c, Request_Type__c, Drop_replace_external_sponsor__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
++                   WOHI_Collaboration__r.WOHI_Collaboration_Replace_With__c, WOHI_Collaboration__r.Wohi_User_Document_Status__c,
++                   WOHI_Collaboration__r.Notify_through_Email__c,WOHI_Collaboration__r.Re_Notify_Count__c, Active_Grant__c, Leave_Duration_in_Days__c, Equipment__c,
+                    Staff_Budget__c, Change_Proposed_for_Staff__c, Project_Milestone__c,
+                    Project_Milestone__r.New_Start_Date__c, Project_Milestone__r.New_End_Date__c,
+                    WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c,
+@@ -626,6 +658,11 @@ public with sharing class ServiceRequestApprovalController {
+             throw new AuraHandledException('Only Pending, Under Approval or Resubmitted requests can be accepted or rejected.');
+         }
+ 
++        // External Sponsor Modification cannot be accepted until the WOHI has submitted the required document
++        if (decision == ACCEPT && isWohiDocumentMissing(current[0])) {
++            throw new AuraHandledException(WOHI_DOCUMENT_MISSING);
++        }
++
+         Service_Request__c toUpdate = new Service_Request__c(Id = serviceRequestId, Status__c = decision);
+         if (decision == REJECT) {
+             toUpdate.Rejection_Reason__c = rejectionReason.trim();

@@ -1,0 +1,38 @@
+﻿diff --git "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html" "b/org-compare\\UAT_deploy_ss_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+index 9fb16ab..8e27821 100644
+--- "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
++++ "b/org-compare\\UAT_deploy_ss_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+@@ -197,6 +197,14 @@
+                                                                 class="sra-btn-icon"></lightning-icon>
+                                                         </button>
+                                                     </template>
++                                                    <template lwc:if={hasParticipantChangeView}>
++                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
++                                                            title="View Details" onclick={handleViewParticipantChange}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
+                                                     <template lwc:if={row.isPending}>
+                                                         <template lwc:if={row.movedLabel}>
+                                                             <span class="slds-badge slds-badge_lightblue">{row.movedLabel}</span>
+@@ -386,6 +394,18 @@
+         <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+     </template>
+ 
++    <template lwc:if={showParticipantChange}>
++        <c-service-request-participant-change-view
++            request-id={participantChangeRow.id}
++            request-name={participantChangeRow.name}
++            proposal-id={participantChangeRow.proposalId}
++            request-type={participantChangeRow.requestType}
++            replaced-name={participantChangeRow.replacedParticipant}
++            new-name={participantChangeRow.newParticipant}
++            onclose={closeParticipantChange}>
++        </c-service-request-participant-change-view>
++    </template>
++
+     <template lwc:if={showHostTransfer}>
+         <c-service-request-host-transfer-view
+             request-id={hostTransferRow.id}

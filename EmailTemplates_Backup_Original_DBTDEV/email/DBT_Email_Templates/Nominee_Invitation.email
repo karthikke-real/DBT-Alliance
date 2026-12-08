@@ -1,0 +1,66 @@
+<html>
+<head>
+	<title>DBT Alliance – Nominee Invitation: Complete Your Details</title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color:#ffffff;border:1px solid #e0e0e0;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding:32px;color:#333333;font-size:14px;line-height:1.6;">
+						<p style="margin-top:0;">Dear {{Title}} {{FirstName}} {{LastName}},</p>
+
+						<p>You will be added as a Nominee for the proposal below. To proceed, please confirm and complete your details using the secure link below.</p>
+
+						<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:12px 0;">
+							<tbody>
+								<tr>
+									<td style="color:#666666;">Reference Number:</td>
+									<td style="color:#333333;">{{ProposalId}}</td>
+								</tr>
+								<tr>
+									<td style="color:#666666;">Grant Title:</td>
+									<td style="color:#333333;">{{SchemeName}}</td>
+								</tr>
+								<tr>
+									<td style="color:#666666;">Registered Email:</td>
+									<td style="color:#333333;">{{Email}}</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table cellpadding="0" cellspacing="0" style="margin:24px 0;">
+							<tbody>
+								<tr>
+									<td align="center" style="border-radius:4px;background:linear-gradient(135deg, #8b1e3f 0%, #741832 100%);background-color:#8b1e3f;"><a href="{{InvitationLink}}" style="display:inline-block;padding:12px 28px;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;">Complete Your Details</a></td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p>If the button above does not work, copy and paste the following link into your browser:</p>
+
+						<p style="word-break:break-all;color:#8b1e3f;">{{InvitationLink}}</p>
+
+						<p>If you were not expecting this invitation, please contact our support team.</p>
+
+						<p style="margin-bottom:0;">Regards,<br />
+						DBT Alliance Team</p>
+						</td>
+					</tr>
+					<tr>
+						<td style="background-color:#f0f0f0;padding:16px 32px;color:#999999;font-size:11px;">This is an automated message. Please do not reply directly to this email.</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

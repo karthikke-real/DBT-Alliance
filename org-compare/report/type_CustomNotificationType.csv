@@ -1,0 +1,7 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"CustomNotificationType","Finance_Manager_Notification","Only in DEV","0","0",""
+"CustomNotificationType","Finance_Officer_Notification","Only in DEV","0","0",""
+"CustomNotificationType","Full_Application_Notification_to_Applicant","Only in UAT","0","0",""
+"CustomNotificationType","NotificationForGmToChangeProposalStartdate","Only in DEV","0","0",""
+"CustomNotificationType","Outcome_Review_Submitted","Only in DEV","0","0",""
+"CustomNotificationType","Service_Request_Alert","Only in DEV","0","0",""

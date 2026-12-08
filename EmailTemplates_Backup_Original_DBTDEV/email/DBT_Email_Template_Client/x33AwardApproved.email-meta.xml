@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>33AwardApproved</name>
+    <style>none</style>
+    <subject>India Alliance Fellowship/ grant award confirmation</subject>
+    <textOnly>Dear {Applicant_last_Name},
+
+We are delighted to inform you that your application ({Application_ID}) for {Scheme_Name} has been approved for an award by the India Alliance. Many congratulations on this achievement!
+
+Reference ID: {Award_ID}
+Scheme: {Scheme_Name}
+Award amount: {Award_Amount}
+Award duration: {Award_Duration}
+Host institution: {Host_Institution}
+
+Before your grant can be activated, you will need to submit a few documents and complete some setup steps. We will send you a separate email shortly with the full list and instructions.
+
+Congratulations once again. If you have any questions about your award, please contact us at grants@indiaalliance.org, quoting your Reference ID.
+
+Regards,
+{Senders’ Name and Designation}
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

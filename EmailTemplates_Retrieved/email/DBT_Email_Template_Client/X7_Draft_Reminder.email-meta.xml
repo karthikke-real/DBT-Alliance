@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>7_Draft Reminder</name>
+    <style>none</style>
+    <subject>Your Application is still incomplete</subject>
+    <textOnly>Dear {Applicant_Last_Name}, 
+
+Our records show that your application for {Scheme_Name} on the India Alliance Grants Portal is still incomplete. The submission deadline is {Deadline_Date} —and applications that are not submitted by this date will not be considered for the competition. 
+
+Application Details:
+- Scheme: {Scheme_Name} 
+- Pre-submission ID: {Application_ID} 
+- Sections completed: {Sections_Completed} of {Total_Sections} 
+- Deadline: {Deadline_Date} 
+
+For any questions or difficulties completing your application, contact us at grants@indiaalliance.org. 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>MCG Sponsor Invitation</name>
+    <style>none</style>
+    <subject>DBT Alliance - Sponsor invitation: Complete your details</subject>
+    <textOnly>Dear {{FirstName}} {{LastName}},
+
+You have been invited to act as a Sponsor for a grant proposal.
+
+Proposal reference: {{ProposalId}}
+Invited email: {{Email}}
+
+Open the Sponsor portal, register or sign in using the invited email address, and complete the Sponsor details and submission requested for this proposal.
+
+Open Sponsor Portal: {{InvitationLink}}
+
+If you were not expecting this invitation, please contact the Team Lead PI before proceeding.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

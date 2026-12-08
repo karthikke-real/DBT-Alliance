@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>CUST_NAME</field>
+    </columns>
+    <columns>
+        <field>Proposal__c.Outcome_Review_Status__c</field>
+    </columns>
+    <columns>
+        <field>Proposal__c.Outcome_Applicant_Notified_Date__c</field>
+    </columns>
+    <columns>
+        <field>Proposal__c.Outcome_Notification_Review_Date__c</field>
+    </columns>
+    <columns>
+        <field>Proposal__c.Outcome_Review_Date__c</field>
+    </columns>
+    <currency>INR</currency>
+    <filter>
+        <criteriaItems>
+            <column>Proposal__c.Outcome_Review_Status__c</column>
+            <columnToColumn>false</columnToColumn>
+            <isUnlocked>true</isUnlocked>
+            <operator>equals</operator>
+            <value>Initiate</value>
+        </criteriaItems>
+    </filter>
+    <format>Tabular</format>
+    <name>Outcome Review Report - Initiate</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>CustomEntity$Proposal__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>CUST_CREATED_DATE</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

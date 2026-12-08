@@ -1,0 +1,63 @@
+<html>
+<head>
+	<title>Interview Invitation</title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #dddddd;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px;">
+						<p style="margin: 0 0 16px 0;">Dear {{Applicant_Last_Name}},</p>
+
+						<p style="margin: 0 0 20px 0;">Thank you for submitting an application for the India Alliance Early Career Fellowship. The details of your application are provided below:</p>
+
+						<table cellpadding="0" cellspacing="0" style="background-color: #f9f9f9; border-left: 4px solid #8b1e3f; margin: 20px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding: 16px 20px;">
+									<p style="margin: 0 0 8px 0;"><strong>Application ID:</strong> {{Application_ID}}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Scheme:</strong> {{Scheme_Name}}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Grant Title:</strong> {{Project_Title}}</p>
+
+									<p style="margin: 0;"><strong>Interview date/s:</strong> {{Interview_Date}}</p>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p style="margin: 20px 0 16px 0;">We are pleased to inform you that your application has been shortlisted by the India Alliance for the interview stage of the competition.</p>
+
+						<p style="margin: 0 0 16px 0;">The interviews will be held {{Interview_Location}} {{Interview_Date_Range}}. The exact date and time of your interview will be communicated separately.</p>
+
+						<p style="margin: 0 0 16px 0;">As the interview schedule is currently being finalised, we require your confirmation of participation urgently. Please acknowledge receipt of this email and confirm your availability to attend the interview {{Interview_Location}} by {{Acknowledgement_Valid_Till}}.</p>
+
+						<p style="margin: 0 0 16px 0;">Please also inform your Sponsor of this invitation.</p>
+
+						<p style="margin: 0 0 16px 0;">Should you have any questions, please do not hesitate to contact us.</p>
+
+						<p style="margin: 0 0 20px 0;">We look forward to your confirmation.</p>
+
+						<p style="margin: 30px 0 0 0;">Regards,<br />
+						<strong>{{Sender_Name}}</strong><br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

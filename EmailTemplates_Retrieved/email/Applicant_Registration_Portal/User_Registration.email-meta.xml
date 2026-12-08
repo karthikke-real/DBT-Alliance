@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>User Registration</name>
+    <style>none</style>
+    <subject>Verify Your Email Address – India Alliance Grants Portal</subject>
+    <textOnly>Dear User,
+
+Thank you for registering on the India Alliance Grants Portal. To complete your registration and secure your account, please verify your email address using the link below:
+
+{!Email_Verification_URL}
+
+If you did not initiate this request, please ignore this message or contact support.
+
+Best regards,
+Grants Team
+DBT Wellcome Trust India Alliance
+
+--------------------------------------------------
+This is an automated notification sent from Salesforce. Please do not reply directly to this message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,52 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js" "b/org-compare\\UAT_deploy_hit_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+index 5b9fe3a..3eae23d 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
++++ "b/org-compare\\UAT_deploy_hit_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+@@ -204,6 +204,8 @@ const TABS = [
+         label: 'Host Institution Transfer',
+         title: 'Host Institution Transfer (HIT)',
+         documents: true,
++        // a View button in the Action column opens the whole request (new host, participants, documents) in a popup
++        hostTransferView: true,
+         columns: [
+             PROPOSAL,
+             APPLICANT,
+@@ -355,6 +357,9 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     pageSize = 10;
+     pageNumber = 1;
+ 
++    // Host Institution Transfer View popup
++    hostTransferRow;
++
+     // documents dialog
+     docsRow;
+     docs = [];
+@@ -753,6 +758,28 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         this.pageNumber = parseInt(event.target.name, 10);
+     }
+ 
++    // ---- Host Institution Transfer View popup ----
++    get hasHostTransferView() {
++        return !!this.currentTab.hostTransferView;
++    }
++
++    handleViewHostTransfer(event) {
++        const id = event.currentTarget.dataset.id;
++        this.hostTransferRow = this.allRows.find((r) => r.id === id);
++    }
++
++    closeHostTransfer() {
++        this.hostTransferRow = undefined;
++    }
++
++    get showHostTransfer() {
++        return !!this.hostTransferRow;
++    }
++
++    get hostTransferStartDate() {
++        return formatDate(this.hostTransferRow?.proposedStartDate);
++    }
++
+     // ---- documents dialog ----
+     async handleViewDocuments(event) {
+         const id = event.currentTarget.dataset.id;

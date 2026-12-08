@@ -1,0 +1,18 @@
+{
+  "status": 0,
+  "result": {
+    "records": [
+      {
+        "attributes": {
+          "type": "LightningComponentBundle",
+          "url": "/services/data/v68.0/tooling/sobjects/LightningComponentBundle/0RbC3000000MopQKAS"
+        },
+        "DeveloperName": "serviceRequestApproval",
+        "LastModifiedDate": "2026-12-04T07:28:52.000+0000"
+      }
+    ],
+    "totalSize": 1,
+    "done": true
+  },
+  "warnings": []
+}

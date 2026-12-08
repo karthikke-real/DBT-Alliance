@@ -1,0 +1,72 @@
+﻿diff --git "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js" "b/org-compare\\UAT_deploy_ss_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+index 3eae23d..9ddf06c 100644
+--- "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
++++ "b/org-compare\\UAT_deploy_ss_2026-12-04\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+@@ -250,6 +250,22 @@ const TABS = [
+             REQUEST_NAME
+         ]
+     },
++    {
++        key: 'Sponsor / Supervisor Change',
++        label: 'Sponsor / Supervisor Change',
++        title: 'Sponsor / Supervisor Change',
++        // a View button in the Action column shows the replaced and the new Sponsor / Supervisor side by side in a popup
++        participantChangeView: true,
++        columns: [
++            PROPOSAL,
++            APPLICANT,
++            STATUS,
++            { key: 'participantRole', label: 'Role', type: 'text' },
++            { key: 'replacedParticipant', label: 'Replaced Participant', type: 'text' },
++            { key: 'newParticipant', label: 'New Participant', type: 'text' },
++            REQUEST_NAME
++        ]
++    },
+     {
+         key: OTHER_TAB,
+         label: 'Other',
+@@ -272,7 +288,8 @@ const TYPE_ORDER = [
+     'Joining Report',
+     'General Request (\u201cAny Other\u201d)',
+     'Closure of Grant',
+-    'Sickness'
++    'Sickness',
++    'Sponsor / Supervisor Change'
+ ];
+ // Old: every tab showed the Created Date as its own column, just before the Service Request Name.
+ // TABS.forEach((t) => {
+@@ -360,6 +377,9 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     // Host Institution Transfer View popup
+     hostTransferRow;
+ 
++    // Sponsor / Supervisor Change View popup
++    participantChangeRow;
++
+     // documents dialog
+     docsRow;
+     docs = [];
+@@ -780,6 +800,24 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         return formatDate(this.hostTransferRow?.proposedStartDate);
+     }
+ 
++    // ---- Sponsor / Supervisor Change View popup ----
++    get hasParticipantChangeView() {
++        return !!this.currentTab.participantChangeView;
++    }
++
++    handleViewParticipantChange(event) {
++        const id = event.currentTarget.dataset.id;
++        this.participantChangeRow = this.allRows.find((r) => r.id === id);
++    }
++
++    closeParticipantChange() {
++        this.participantChangeRow = undefined;
++    }
++
++    get showParticipantChange() {
++        return !!this.participantChangeRow;
++    }
++
+     // ---- documents dialog ----
+     async handleViewDocuments(event) {
+         const id = event.currentTarget.dataset.id;

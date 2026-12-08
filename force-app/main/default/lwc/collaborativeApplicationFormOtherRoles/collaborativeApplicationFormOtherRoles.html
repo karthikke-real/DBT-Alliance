@@ -1,0 +1,93 @@
+<template>
+    <div class="cao-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cao-loading">
+                <lightning-spinner alternative-text="Loading Other Roles..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cao-error" role="alert">{error}</p>
+            <button type="button" class="cao-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cao-title">{heading}</h2>
+            <div class="cao-divider"></div>
+
+            <!-- a. Sponsors -->
+            <section class="cao-section">
+                <h3 class="cao-heading">a. Sponsors</h3>
+                <p class="cao-help">Select an institution from Research Team, then choose one of its contacts. Each
+                    contact shows their name and email address.</p>
+                <template for:each={sponsors} for:item="sponsor">
+                    <div key={sponsor.key} class="cao-item">
+                        <div class="cao-item-head">
+                            <h4 class="cao-item-title">{sponsor.heading}</h4>
+                            <template lwc:if={sponsor.hasDocument}>
+                                <a class="cao-view-btn" href={sponsor.documentUrl} target="_blank"
+                                    rel="noopener noreferrer">View</a>
+                            </template>
+                            <template lwc:else>
+                                <span class="cao-status">No document uploaded</span>
+                            </template>
+                        </div>
+                        <div class="cao-grid">
+                            <div>
+                                <label class="cao-label">Institution</label>
+                                <div class="cao-input">{sponsor.institution}</div>
+                            </div>
+                            <div>
+                                <label class="cao-label">Contact</label>
+                                <div class="cao-input">{sponsor.contact}</div>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={noSponsors}>
+                    <p class="cao-empty">No sponsors have been added.</p>
+                </template>
+            </section>
+
+            <!-- b. Team PI-Alternate (MCG only; CCG is Sponsors-only) -->
+            <template lwc:if={showAlternates}>
+            <section class="cao-section">
+                <h3 class="cao-heading">b. Team PI-Alternate</h3>
+                <p class="cao-help">Choose one alternate for each Team Lead PI and Team PI. Contacts must belong to
+                    that PI’s institution. Each option shows name and email.</p>
+                <p class="cao-help">Assignments are saved to Salesforce. Notification emails are informational; no
+                    recipient response is required.</p>
+                <template for:each={alternates} for:item="card">
+                    <div key={card.key} class="cao-item cao-alt">
+                        <div class="cao-pi">
+                            <span class="cao-tag">{card.roleLabel}</span>
+                            <h4 class="cao-pi-name">{card.piName}</h4>
+                            <p class="cao-pi-email">{card.piEmail}</p>
+                            <p class="cao-pi-inst">{card.institution}</p>
+                        </div>
+                        <div class="cao-alt-body">
+                            <div class="cao-alt-row">
+                                <div class="cao-alt-contact">
+                                    <label class="cao-label">Alternate Contact</label>
+                                    <div class="cao-input">{card.contact}</div>
+                                </div>
+                                <div class="cao-exp">
+                                    <span class={card.boxClass}>
+                                        <template lwc:if={card.experienceChecked}>&#10003;</template>
+                                    </span>
+                                    <span>3 yrs experience</span>
+                                </div>
+                            </div>
+                            <p class="cao-alt-status"><span class={card.statusClass}>{card.statusText}</span></p>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={noAlternates}>
+                    <p class="cao-empty">No investigators have been added to the Research Team.</p>
+                </template>
+            </section>
+            </template>
+        </template>
+    </div>
+</template>

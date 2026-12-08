@@ -1,0 +1,64 @@
+<html>
+<head>
+<title></title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0" width="100%">
+<tbody>
+<tr>
+<td align="center">
+<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #e0e0e0" width="600">
+<tbody>
+<tr>
+<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+</tr>
+<tr>
+<td style="padding: 32px; color: #333333; font-size: 14px; line-height: 1.6">
+<p style="margin-top: 0">Dear {{ApplicantName}},</p>
+ 
+						<p>We are pleased to confirm that your application has been submitted successfully to DBT Alliance.</p>
+ 
+						<p><strong>Submission details:</strong></p>
+ 
+						<table cellpadding="6" cellspacing="0" style="border-collapse: collapse; margin: 12px 0">
+<tbody>
+<tr>
+<td style="color: #666666;
+                                                width: 110px;
+                                                white-space: nowrap;
+                                                vertical-align: top;">Proposal ID:</td>
+<td style="color: #333333">{{ProposalId}}</td>
+</tr>
+<tr>
+<td style="color: #666666;
+                                                width: 110px;
+                                                white-space: nowrap;
+                                                vertical-align: top;">Project Title:</td>
+<td style="color: #333333">{{ProjectTitle}}</td>
+</tr>
+</tbody>
+</table>
+ 
+						<p>You can log in to the DBT Alliance portal at any time to track the status of your application.</p>
+ 
+						<p>If you have any questions, please contact us at grants@indiaalliance.org, quoting your Application ID</p>
+ 
+						<p style="margin-bottom: 0">Regards,<br />
+						Grants Team<br />
+						India Alliance</p>
+</td>
+</tr>
+<tr>
+<td style="background-color: #f0f0f0;
+                                    padding: 16px 32px;
+                                    color: #999999;
+                                    font-size: 11px;">This is an automated message. Please do not reply directly to this email.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

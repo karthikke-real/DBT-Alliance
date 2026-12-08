@@ -1,0 +1,267 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls" "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls"
+index 4d049f6..930b3d4 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls"
++++ "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls"
+@@ -330,18 +330,22 @@ private class ServiceRequestApprovalControllerTest {
+         Account oldHost = new Account(Name = 'Old Host');
+         Account newHost = new Account(Name = 'New Host');
+         insert new List<Account>{ oldHost, newHost };
+-        Contact oldPerson = new Contact(LastName = 'Old Sponsor');
+-        Contact newPerson = new Contact(LastName = 'New Sponsor');
++        // a participant's Account is the Host it belongs to
++        Contact oldPerson = new Contact(LastName = 'Old Sponsor', AccountId = oldHost.Id);
++        Contact newPerson = new Contact(LastName = 'New Sponsor', AccountId = newHost.Id);
+         insert new List<Contact>{ oldPerson, newPerson };
+-        insert new Applicant_Host_Association__c(
++        Applicant_Host_Association__c oldAha = new Applicant_Host_Association__c(
+             Proposal__c = proposal.Id, Host__c = oldHost.Id, Status__c = 'Active', Added_at_Service_Request__c = false
+         );
++        insert oldAha;
+         insert new Proposal_Participant_Association__c(
+             Proposal__c = proposal.Id, Participant__c = oldPerson.Id, Status__c = 'Active', Added_at_Service_Request__c = false
+         );
+         if (withNewRecords) {
++            // the new AHA is tagged with the old one it replaces
+             insert new Applicant_Host_Association__c(
+-                Proposal__c = proposal.Id, Host__c = newHost.Id, Status__c = 'Inactive', Added_at_Service_Request__c = true
++                Proposal__c = proposal.Id, Host__c = newHost.Id, Status__c = 'Inactive', Added_at_Service_Request__c = true,
++                Old_AhaId__c = oldAha.Id
+             );
+             insert new Proposal_Participant_Association__c(
+                 Proposal__c = proposal.Id, Participant__c = newPerson.Id, Status__c = 'Inactive', Added_at_Service_Request__c = true
+@@ -379,6 +383,126 @@ private class ServiceRequestApprovalControllerTest {
+         System.assertEquals('Active', [SELECT Status__c FROM Applicant_Host_Association__c LIMIT 1].Status__c);
+     }
+ 
++    // The Accept is refused (AuraHandledException; its text is not asserted because getMessage() is generic in tests) and
++    // nothing changed: the request is still Pending and no Host / Participant was swapped.
++    private static void assertHostTransferRefused(Service_Request__c sr) {
++        try {
++            ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assert(true);
++        }
++        System.assertEquals('Pending', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        // nothing was swapped
++        System.assertEquals(1, [SELECT COUNT() FROM Applicant_Host_Association__c WHERE Status__c = 'Active']);
++        System.assertEquals(1, [SELECT COUNT() FROM Proposal_Participant_Association__c WHERE Status__c = 'Active']);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferNeedsTheNewAhaToBeTaggedWithTheOldAha() {
++        Service_Request__c sr = hostTransferRequest(true);
++        Applicant_Host_Association__c newAha = [SELECT Id FROM Applicant_Host_Association__c WHERE Added_at_Service_Request__c = true];
++        newAha.Old_AhaId__c = null;
++        update newAha;
++        assertHostTransferRefused(sr);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferNeedsTheOldAhaToBeActiveAndNotAddedAtAServiceRequest() {
++        Service_Request__c sr = hostTransferRequest(true);
++        Applicant_Host_Association__c oldAha = [SELECT Id FROM Applicant_Host_Association__c WHERE Added_at_Service_Request__c = false];
++        oldAha.Status__c = 'Inactive';
++        update oldAha;
++        try {
++            ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assert(true);
++        }
++        System.assertEquals('Pending', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        // the new AHA was not activated either
++        System.assertEquals(0, [SELECT COUNT() FROM Applicant_Host_Association__c WHERE Status__c = 'Active']);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferUsesTheParticipantsAccountToPickOldAndNewParticipants() {
++        Service_Request__c sr = hostTransferRequest(true);
++        // an Active participant of another Account (not the old host) must stay Active
++        Account other = new Account(Name = 'Other Institute');
++        insert other;
++        Contact bystander = new Contact(LastName = 'Bystander', AccountId = other.Id);
++        insert bystander;
++        Proposal_Participant_Association__c bystanderPpa = new Proposal_Participant_Association__c(
++            Proposal__c = sr.Active_Grant__c, Participant__c = bystander.Id, Status__c = 'Active', Added_at_Service_Request__c = false
++        );
++        insert bystanderPpa;
++
++        ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++
++        System.assertEquals('Active', [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Id = :bystanderPpa.Id].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Participant__r.LastName = 'Old Sponsor'].Status__c);
++        System.assertEquals('Active', [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Participant__r.LastName = 'New Sponsor'].Status__c);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferSwapsOnlyTheHostWhenNoParticipantMatches() {
++        Service_Request__c sr = hostTransferRequest(true);
++        // the new participant is not of the new host, so it is not swapped; the old participant still is
++        Account other = new Account(Name = 'Other Institute');
++        insert other;
++        Contact newPerson = [SELECT Id FROM Contact WHERE LastName = 'New Sponsor'];
++        newPerson.AccountId = other.Id;
++        update newPerson;
++
++        ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++
++        System.assertEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        System.assertEquals('Active', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Host__r.Name = 'New Host'].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Host__r.Name = 'Old Host'].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Participant__r.LastName = 'Old Sponsor'].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Participant__r.LastName = 'New Sponsor'].Status__c);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferWorksWithoutAnyParticipants() {
++        Service_Request__c sr = hostTransferRequest(true);
++        delete [SELECT Id FROM Proposal_Participant_Association__c];
++
++        ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++
++        System.assertEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        System.assertEquals('Active', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Host__r.Name = 'New Host'].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Host__r.Name = 'Old Host'].Status__c);
++    }
++
++    @isTest
++    static void decide_acceptHostTransferPicksTheNewAhaByTheProposedNewHostName() {
++        Service_Request__c sr = hostTransferRequest(true);
++        Applicant_Host_Association__c oldAha = [SELECT Id FROM Applicant_Host_Association__c WHERE Added_at_Service_Request__c = false];
++        Account rival = new Account(Name = 'Rival Host');
++        insert rival;
++        Applicant_Host_Association__c rivalAha = new Applicant_Host_Association__c(
++            Proposal__c = sr.Active_Grant__c, Host__c = rival.Id, Status__c = 'Inactive', Added_at_Service_Request__c = true, Old_AhaId__c = oldAha.Id
++        );
++        insert rivalAha;
++
++        // two candidates and no name to tell them apart: refused
++        try {
++            ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assertEquals('Pending', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        }
++
++        // the request names its new host: that one is swapped, the other stays Inactive
++        sr.Name_of_Proposed_New_Host_institution__c = 'new host';
++        update sr;
++        ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Id = :rivalAha.Id].Status__c);
++        System.assertEquals('Active', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Host__r.Name = 'New Host'].Status__c);
++        System.assertEquals('Inactive', [SELECT Status__c FROM Applicant_Host_Association__c WHERE Id = :oldAha.Id].Status__c);
++    }
++
+     @isTest
+     static void decide_rejectHostTransferLeavesHostAndParticipantUntouched() {
+         Service_Request__c sr = hostTransferRequest(true);
+@@ -418,6 +542,58 @@ private class ServiceRequestApprovalControllerTest {
+         System.assertEquals('https://example.com/b.pdf', docs[1].url);
+     }
+ 
++    @isTest
++    static void getHostTransferDetails_returnsNewHostParticipantsAndDocuments() {
++        Service_Request__c sr = hostTransferRequest(true);
++        sr.Name_of_Proposed_New_Host_institution__c = 'new host';
++        update sr;
++        Account newHost = [SELECT Id FROM Account WHERE Name = 'New Host' LIMIT 1];
++        newHost.District__c = 'Bengaluru';
++        newHost.BillingCity = 'Bengaluru';
++        newHost.BillingState = 'Karnataka';
++        newHost.BillingCountry = 'India';
++        newHost.BillingPostalCode = '560001';
++        newHost.Phone = '+919876543210';
++        update newHost;
++        Applicant_Host_Association__c aha = [SELECT Id FROM Applicant_Host_Association__c WHERE Added_at_Service_Request__c = true LIMIT 1];
++        aha.Is_the_Host_Instituition_not_for_profit__c = 'Yes';
++        update aha;
++        Proposal_Participant_Association__c ppa = [SELECT Id FROM Proposal_Participant_Association__c WHERE Added_at_Service_Request__c = true LIMIT 1];
++        ppa.Roles__c = 'Sponsor';
++        update ppa;
++        insert new User_Documents__c(
++            Service_Request__c = sr.Id, Title__c = 'Sponsor Support Letter', User_Document_Name__c = 'Letter.pdf', URL__c = 'https://example.com/l.pdf'
++        );
++
++        ServiceRequestApprovalController.HostTransferDetails details = ServiceRequestApprovalController.getHostTransferDetails(sr.Id);
++
++        System.assertEquals('New Host', details.host.name);
++        System.assertEquals('Bengaluru', details.host.district);
++        System.assertEquals('Karnataka', details.host.state);
++        System.assertEquals('560001', details.host.pincode);
++        System.assertEquals('Yes', details.host.isNonProfit);
++        System.assertEquals(1, details.participants.size());
++        System.assertEquals('Sponsor', details.participants[0].role);
++        System.assertEquals('New Sponsor', details.participants[0].name);
++        System.assertEquals(1, details.documents.size());
++        System.assertEquals('Sponsor Support Letter', details.documents[0].title);
++    }
++
++    @isTest
++    static void getHostTransferDetails_withoutProposalReturnsOnlyDocuments() {
++        Service_Request__c sr = fetch();
++        ServiceRequestApprovalController.HostTransferDetails details = ServiceRequestApprovalController.getHostTransferDetails(sr.Id);
++        System.assertEquals(null, details.host);
++        System.assertEquals(0, details.participants.size());
++        System.assertEquals(0, details.documents.size());
++        try {
++            ServiceRequestApprovalController.getHostTransferDetails(null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assert(true);
++        }
++    }
++
+     @isTest
+     static void getServiceRequests_includesClosureDate() {
+         Service_Request__c sr = fetch();
+@@ -739,7 +915,8 @@ private class ServiceRequestApprovalControllerTest {
+ 
+     private static Id sponsorRequest(String changeRequest) {
+         WOHI_Collaboration__c collaboration = new WOHI_Collaboration__c(
+-            FirstName__c = 'A', Service_Request_Status__c = 'Change Request', WOHI_Status__c = 'Active', Change_Request__c = changeRequest
++            FirstName__c = 'A', Service_Request_Status__c = 'Change Request', WOHI_Status__c = 'Active', Change_Request__c = changeRequest,
++            Wohi_User_Document_Status__c = true
+         );
+         insert collaboration;
+         Service_Request__c sr = fetch();
+@@ -749,6 +926,39 @@ private class ServiceRequestApprovalControllerTest {
+         return sr.Id;
+     }
+ 
++    @isTest
++    static void decide_acceptSponsorWithoutWohiDocumentFails() {
++        Id srId = sponsorRequest('Replaced');
++        Id collaborationId = [SELECT WOHI_Collaboration__c FROM Service_Request__c WHERE Id = :srId].WOHI_Collaboration__c;
++        System.assertEquals(false, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++        update new WOHI_Collaboration__c(Id = collaborationId, Wohi_User_Document_Status__c = false);
++        System.assertEquals(true, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++
++        Boolean blocked = false;
++        try {
++            ServiceRequestApprovalController.decide(srId, 'Accept', null);
++        } catch (AuraHandledException e) {
++            blocked = true;
++        }
++        System.assert(blocked, 'Accept must be blocked until the WOHI submits the document');
++        System.assertNotEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++
++        // Reject does not need the document
++        ServiceRequestApprovalController.decide(srId, 'Reject', 'No');
++        System.assertEquals('Reject', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++    }
++
++    @isTest
++    static void decide_acceptDroppedSponsorDoesNotNeedWohiDocument() {
++        Id srId = sponsorRequest('Dropped');
++        Id collaborationId = [SELECT WOHI_Collaboration__c FROM Service_Request__c WHERE Id = :srId].WOHI_Collaboration__c;
++        update new WOHI_Collaboration__c(Id = collaborationId, Wohi_User_Document_Status__c = false);
++        System.assertEquals(false, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++
++        ServiceRequestApprovalController.decide(srId, 'Accept', null);
++        System.assertEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++    }
++
+     @isTest
+     static void decide_acceptSponsorModificationMarksCollaborationAccepted() {
+         Id srId = sponsorRequest();

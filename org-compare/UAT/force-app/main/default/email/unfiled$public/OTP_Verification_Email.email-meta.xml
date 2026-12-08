@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>OTP Verification Email</name>
+    <style>none</style>
+    <subject>OTP Verification</subject>
+    <textOnly>Dear,
+
+Please use the following One-Time Password (OTP) to complete your verification process. This code is valid for the next 30 minutes.
+
+Your Verification Code: {{otpVerification}}
+
+If you did not request this code, please securely ignore and delete this email.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Bulk Eligibility Check Notification</name>
+    <style>none</style>
+    <subject>Eligibility Check Assigned: {!Yearly_Scheme__c.Name}</subject>
+    <textOnly>Dear {!Grants_Team_Members__r.Name},
+
+You have been assigned to perform a Bulk Eligibility Check for the following scheme.
+Scheme Name: {!Yearly_Scheme__c.Name}
+Review the assigned applications and complete the eligibility check process at your earliest convenience.
+
+If you encounter any issues or have questions regarding this assignment, please reach out to the grants administration team.
+
+Best Regards,
+DBT India Alliance Team
+
+***
+This is an automated system notification. Please do not reply directly to this email.
+© DBT India Alliance. All rights reserved.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

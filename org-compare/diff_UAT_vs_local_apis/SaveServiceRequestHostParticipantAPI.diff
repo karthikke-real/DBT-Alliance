@@ -1,0 +1,53 @@
+﻿diff --git "a/org-compare\\UAT_apis_2026-12-04\\unpackaged\\unpackaged\\classes\\SaveServiceRequestHostParticipantAPI.cls" "b/force-app\\main\\default\\classes\\SaveServiceRequestHostParticipantAPI.cls"
+index 7ebefbf..9edb649 100644
+--- "a/org-compare\\UAT_apis_2026-12-04\\unpackaged\\unpackaged\\classes\\SaveServiceRequestHostParticipantAPI.cls"
++++ "b/force-app\\main\\default\\classes\\SaveServiceRequestHostParticipantAPI.cls"
+@@ -33,6 +33,7 @@
+  * }
+  *
+  * Every AHA / PPA written here has Added_at_Service_Request__c = true. A blank / missing field is left untouched.
++ * Every AHA written here also gets Old_AhaId__c = the proposal's old AHA (Status__c = 'Active' and Added_at_Service_Request__c = false).
+  * A newly created AHA / PPA gets Status__c = 'Inactive'; updating an existing row does not change its Status__c.
+  */
+ @RestResource(urlMapping='/SaveServiceRequestHostParticipant/*')
+@@ -116,6 +117,9 @@ global without sharing class SaveServiceRequestHostParticipantAPI {
+             }
+         }
+ 
++        // The host being replaced: tagged on every AHA written here (Old_AhaId__c)
++        Id oldAhaId = findOldAssociationId(proposalId);
++
+         Set<Id> handledAhaIds = new Set<Id>();
+         for (HostInput h : reqBody.hosts) {
+             Id hostAccountId = resolveAccount(h.host, null, true, response);
+@@ -135,6 +139,9 @@ global without sharing class SaveServiceRequestHostParticipantAPI {
+             if (h.isNonProfit != null) {
+                 aha.Is_the_Host_Instituition_not_for_profit__c = h.isNonProfit;
+             }
++            if (oldAhaId != null && oldAhaId != ahaId) {
++                aha.Old_AhaId__c = oldAhaId;   // an AHA never points at itself
++            }
+             if (ahaId != null) {
+                 aha.Id = ahaId;
+                 update aha;
+@@ -149,6 +156,20 @@ global without sharing class SaveServiceRequestHostParticipantAPI {
+         }
+     }
+ 
++    // The old AHA of the proposal: Active and not added at a Service Request (the latest when there are several).
++    private static Id findOldAssociationId(Id proposalId) {
++        for (Applicant_Host_Association__c old : [
++            SELECT Id
++            FROM Applicant_Host_Association__c
++            WHERE Proposal__c = :proposalId AND Status__c = 'Active' AND Added_at_Service_Request__c = false
++            ORDER BY CreatedDate DESC
++            LIMIT 1
++        ]) {
++            return old.Id;
++        }
++        return null;
++    }
++
+     // The AHA to update: the supplied associationId (must belong to the proposal), else the flagged AHA of the same host.
+     private static Id findAssociationId(String associationId, Id hostAccountId, Id proposalId) {
+         if (String.isNotBlank(associationId)) {

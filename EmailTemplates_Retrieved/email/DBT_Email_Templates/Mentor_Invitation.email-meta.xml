@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Mentor Invitation</name>
+    <style>none</style>
+    <subject>Please Complete Details</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been identified as a WOHI (Wellcome-DBT India Alliance) Collaborator. To proceed, please confirm and complete your details using the secure link below.
+
+Applicant Name:  {{FirstName}} {{LastName}}
+Reference Number:  {{ProposalId}}
+Grant Title:  {{SchemeName}}
+
+If you were not expecting this invitation, please contact our support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Due_Amount__c</fullName>
+    <description>What is to be paid for the year: the Revised Amount, or the Amount Approved when no revision was entered.</description>
+    <formula>BLANKVALUE(Revised_Amount__c, BLANKVALUE(Amount_Approved__c, 0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Due Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

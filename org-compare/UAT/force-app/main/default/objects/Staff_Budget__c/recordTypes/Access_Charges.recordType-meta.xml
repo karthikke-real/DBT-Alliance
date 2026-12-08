@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Access_Charges</fullName>
+    <active>true</active>
+    <description>Access Charges</description>
+    <label>Access Charges</label>
+    <picklistValues>
+        <picklist>Job_Title__c</picklist>
+        <values>
+            <fullName>Consultant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Field Worker</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Junior Research Fellows</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Nurses</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Other</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Post Doctoral Fellow</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Project Assistant</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Research Assistants</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Research Associates</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senior Research Fellows</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Senior Resident</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Student</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Technician</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Active</fullName>
+            <default>true</default>
+        </values>
+        <values>
+            <fullName>Inactive</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status_for_Change_Request__c</picklist>
+        <values>
+            <fullName>Accepted</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Change Request</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Rejected</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

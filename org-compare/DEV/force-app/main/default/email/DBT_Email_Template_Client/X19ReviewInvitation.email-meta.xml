@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>19ReviewInvitation</name>
+    <style>none</style>
+    <subject>The DBT Wellcome Trust India Alliance Fellowship application review request</subject>
+    <textOnly>Dear {!Reviewer__c.First_Name__c} {!Reviewer__c.Last_Name__c}, 
+
+The India Alliance is a partnership between the Department of Biotechnology, Government of India and the Wellcome Trust, UK. We provide Fellowships to outstanding biomedical researchers who wish to pursue research careers in India. 
+
+As part of our review process, we require opinions from experts in the applicant&apos;s proposed research area. We believe that your comments would be very useful for this application. 
+
+A review is requested of {Applicants_name}&apos;s application for a/an {!Reviewer_Mapping__c.Scheme_Name__c}. These Fellowships support exceptional recent graduates and early postdoctoral researchers as they transition to independent research careers. 
+
+Please let us know whether you are able to take on this review by using one of the links below. If you accept, you will receive another email to access the full application and review form on the portal and you will have three weeks from the date of acceptance to complete the review. 
+
+- Accept: https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Accepted
+- Tentative: https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Tentative
+- Reject: https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Rejected
+
+Lead Applicant: {Applicants_name} 
+Organisation: {HostInstitution} 
+Grant Title: {!Reviewer_Mapping__c.Scheme_Name__c} 
+Abstract of Proposed Work: {!Reviewer_Mapping__r.Proposal__r.Proposed_Research_highlighting_Elements__c} 
+
+If you have a conflict of interest regarding this application, please decline and let us know the reason, if possible. 
+
+Regards, 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

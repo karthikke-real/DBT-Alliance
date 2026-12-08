@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>9ReturnedForCorrection</name>
+    <style>none</style>
+    <subject>Applicants’ Name application returned for modifications</subject>
+    <textOnly>Dear {Applicant_last_Name}, 
+
+Regretfully, the India Alliance cannot send {applicants’ name}&apos;s application titled &quot;{grant Title}&quot; out to reviewers in its present state. 
+
+Your application for {Scheme_Name} has been reviewed and returned for correction. Please review the comments below, make the necessary changes, and resubmit your application before the deadline. 
+
+Application ID: {Application_ID} 
+Scheme: {Scheme_Name} 
+Resubmission deadline: {Resubmission_Deadline} 
+
+Corrections requested: 
+{Section No. ____ Correction_Comments} 
+
+Please note that all these steps must be completed including submission by the final approval by the {Resubmission Deadline}. 
+
+Applications not resubmitted by {Resubmission_Deadline} may not be considered further. 
+
+Please acknowledge the receipt of this email. 
+
+Regards, 
+
+{Sender Name} 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

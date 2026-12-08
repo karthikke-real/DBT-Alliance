@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Reopen Section Detail</name>
+    <style>none</style>
+    <subject>Proposal Submitted</subject>
+    <textOnly>Dear {{ApplicantName}},
+
+A section of your proposal has been reopened and requires your attention.
+
+REOPENING DETAILS
+
+Proposal ID: {{ProposalId}}
+Section Name: {{SectionName}}
+Status: Reopened
+
+Please log in to the DBT Alliance Portal to review the reopened section and take the necessary action.
+If you did not expect this section to be reopened, please contact the DBT Alliance support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated email from the DBT Alliance Portal. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

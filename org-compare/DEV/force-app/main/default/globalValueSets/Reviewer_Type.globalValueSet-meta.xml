@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Ex-Grantee</fullName>
+        <default>false</default>
+        <label>Ex-Grantee</label>
+    </customValue>
+    <customValue>
+        <fullName>International</fullName>
+        <default>false</default>
+        <label>International</label>
+    </customValue>
+    <masterLabel>Reviewer Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

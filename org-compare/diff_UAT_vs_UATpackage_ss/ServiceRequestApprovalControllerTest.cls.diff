@@ -1,0 +1,179 @@
+﻿diff --git "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls" "b/org-compare\\UAT_deploy_ss_2026-12-04\\classes\\ServiceRequestApprovalControllerTest.cls"
+index 6a352b0..28b3698 100644
+--- "a/org-compare\\UAT_ss_2026-12-04_17-12\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalControllerTest.cls"
++++ "b/org-compare\\UAT_deploy_ss_2026-12-04\\classes\\ServiceRequestApprovalControllerTest.cls"
+@@ -594,6 +594,174 @@ private class ServiceRequestApprovalControllerTest {
+         }
+     }
+ 
++    // Sponsor / Supervisor Change: the request points at the new PPA, which points at the old PPA it replaces
++    private static Service_Request__c participantChangeRequest() {
++        Proposal__c proposal = new Proposal__c(Requested_Start_Date__c = Date.newInstance(2026, 10, 1));
++        insert proposal;
++        Account institute = new Account(Name = 'IIT Kharagpur');
++        insert institute;
++        Contact oldPerson = new Contact(
++            Salutation = 'Dr.', FirstName = 'Kartik', LastName = 'Old Sponsor', AccountId = institute.Id, Email = 'old@example.com',
++            Phone = '111', Department = 'Physics', Position__c = 'Professor', Nationality__c = 'India', Gender__c = 'Male'
++        );
++        Contact newPerson = new Contact(FirstName = 'Deepa', LastName = 'New Sponsor', AccountId = institute.Id, Email = 'new@example.com');
++        insert new List<Contact>{ oldPerson, newPerson };
++        Proposal_Participant_Association__c oldPpa = new Proposal_Participant_Association__c(
++            Proposal__c = proposal.Id, Participant__c = oldPerson.Id, Roles__c = 'Sponsor', Status__c = 'Active', Added_at_Service_Request__c = false
++        );
++        insert oldPpa;
++        Proposal_Participant_Association__c newPpa = new Proposal_Participant_Association__c(
++            Proposal__c = proposal.Id, Participant__c = newPerson.Id, Roles__c = 'Sponsor', Status__c = 'Inactive',
++            Added_at_Service_Request__c = true, Old_PPA__c = oldPpa.Id
++        );
++        insert newPpa;
++        Service_Request__c sr = fetch();
++        sr.Request_Type__c = 'Sponsor / Supervisor Change';
++        sr.Active_Grant__c = proposal.Id;
++        sr.Proposal_Participant_Association__c = newPpa.Id;
++        update sr;
++        return sr;
++    }
++
++    @isTest
++    static void getParticipantChangeDetails_returnsTheReplacedAndTheNewParticipant() {
++        Service_Request__c sr = participantChangeRequest();
++
++        ServiceRequestApprovalController.ParticipantChangeDetails details = ServiceRequestApprovalController.getParticipantChangeDetails(sr.Id);
++
++        System.assertEquals('Sponsor', details.role);
++        System.assertEquals('Dr. Kartik Old Sponsor', details.oldParticipant.name);
++        System.assertEquals('old@example.com', details.oldParticipant.email);
++        System.assertEquals('111', details.oldParticipant.phone);
++        System.assertEquals('IIT Kharagpur', details.oldParticipant.institution);
++        System.assertEquals('Physics', details.oldParticipant.department);
++        System.assertEquals('Professor', details.oldParticipant.currentPosition);
++        System.assertEquals('India', details.oldParticipant.nationality);
++        System.assertEquals('Male', details.oldParticipant.gender);
++        System.assertEquals('Active', details.oldParticipant.ppaStatus);
++        System.assertEquals('Deepa New Sponsor', details.newParticipant.name); // no salutation: the name alone
++        System.assertEquals('Inactive', details.newParticipant.ppaStatus);
++    }
++
++    @isTest
++    static void getParticipantChangeDetails_withoutAnOldParticipantOrWithoutAPpa() {
++        Service_Request__c sr = participantChangeRequest();
++        Proposal_Participant_Association__c newPpa = [SELECT Id FROM Proposal_Participant_Association__c WHERE Added_at_Service_Request__c = true];
++        newPpa.Old_PPA__c = null;
++        update newPpa;
++        ServiceRequestApprovalController.ParticipantChangeDetails noOld = ServiceRequestApprovalController.getParticipantChangeDetails(sr.Id);
++        System.assertEquals(null, noOld.oldParticipant);
++        System.assertEquals('Deepa New Sponsor', noOld.newParticipant.name);
++
++        sr.Proposal_Participant_Association__c = null;
++        update sr;
++        ServiceRequestApprovalController.ParticipantChangeDetails none = ServiceRequestApprovalController.getParticipantChangeDetails(sr.Id);
++        System.assertEquals(null, none.newParticipant);
++        System.assertEquals(null, none.oldParticipant);
++
++        try {
++            ServiceRequestApprovalController.getParticipantChangeDetails(null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assert(true);
++        }
++    }
++
++    @isTest
++    static void getServiceRequests_includesTheParticipantChangeColumns() {
++        participantChangeRequest();
++
++        ServiceRequestApprovalController.RequestRow row = ServiceRequestApprovalController.getServiceRequests()[0];
++
++        System.assertEquals('Sponsor', row.participantRole);
++        System.assertEquals('Deepa New Sponsor', row.newParticipant);
++        System.assertEquals('Kartik Old Sponsor', row.replacedParticipant);
++    }
++
++    @isTest
++    static void getServiceRequests_otherTypesHaveNoParticipantColumns() {
++        ServiceRequestApprovalController.RequestRow row = ServiceRequestApprovalController.getServiceRequests()[0];
++        System.assertEquals(null, row.participantRole);
++        System.assertEquals(null, row.newParticipant);
++        System.assertEquals(null, row.replacedParticipant);
++    }
++
++    // ---------------- Sponsor / Supervisor Change: Accept swaps the old and the new Participant ----------------
++
++    private static String ppaStatusOf(String lastName) {
++        return [SELECT Status__c FROM Proposal_Participant_Association__c WHERE Participant__r.LastName = :lastName].Status__c;
++    }
++
++    private static void assertParticipantChangeRefused(Service_Request__c sr) {
++        try {
++            ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++            System.assert(false, 'Expected exception');
++        } catch (AuraHandledException e) {
++            System.assert(true);   // its text is not asserted: getMessage() is generic in tests
++        }
++        System.assertEquals('Pending', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        // nothing was swapped
++        System.assertEquals('Active', ppaStatusOf('Old Sponsor'));
++        System.assertEquals('Inactive', ppaStatusOf('New Sponsor'));
++    }
++
++    @isTest
++    static void decide_acceptParticipantChangeSwapsTheOldAndTheNewPpa() {
++        Service_Request__c sr = participantChangeRequest();
++        // another Active participant of the proposal must stay as it is
++        Contact bystander = new Contact(LastName = 'Bystander');
++        insert bystander;
++        insert new Proposal_Participant_Association__c(
++            Proposal__c = sr.Active_Grant__c, Participant__c = bystander.Id, Roles__c = 'Supervisor', Status__c = 'Active', Added_at_Service_Request__c = false
++        );
++
++        ServiceRequestApprovalController.decide(sr.Id, 'Accept', null);
++
++        System.assertEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        System.assertEquals('Inactive', ppaStatusOf('Old Sponsor'));
++        System.assertEquals('Active', ppaStatusOf('New Sponsor'));
++        System.assertEquals('Active', ppaStatusOf('Bystander'));
++    }
++
++    @isTest
++    static void decide_rejectParticipantChangeLeavesBothPpasUntouched() {
++        Service_Request__c sr = participantChangeRequest();
++
++        ServiceRequestApprovalController.decide(sr.Id, 'Reject', 'Not needed');
++
++        System.assertEquals('Reject', [SELECT Status__c FROM Service_Request__c WHERE Id = :sr.Id].Status__c);
++        System.assertEquals('Active', ppaStatusOf('Old Sponsor'));
++        System.assertEquals('Inactive', ppaStatusOf('New Sponsor'));
++    }
++
++    @isTest
++    static void decide_acceptParticipantChangeRefusedWithoutAnOldPpa() {
++        Service_Request__c sr = participantChangeRequest();
++        Proposal_Participant_Association__c newPpa = [SELECT Id FROM Proposal_Participant_Association__c WHERE Added_at_Service_Request__c = true];
++        newPpa.Old_PPA__c = null;
++        update newPpa;
++        assertParticipantChangeRefused(sr);
++    }
++
++    @isTest
++    static void decide_acceptParticipantChangeRefusedWithoutAPpaOnTheRequest() {
++        Service_Request__c sr = participantChangeRequest();
++        sr.Proposal_Participant_Association__c = null;
++        update sr;
++        assertParticipantChangeRefused(sr);
++    }
++
++    @isTest
++    static void decide_acceptParticipantChangeRefusedWhenTheOldPpaIsOfAnotherProposal() {
++        Service_Request__c sr = participantChangeRequest();
++        Proposal__c other = new Proposal__c(Requested_Start_Date__c = Date.newInstance(2026, 10, 1));
++        insert other;
++        Proposal_Participant_Association__c oldPpa = [SELECT Id FROM Proposal_Participant_Association__c WHERE Added_at_Service_Request__c = false];
++        oldPpa.Proposal__c = other.Id;
++        update oldPpa;
++        assertParticipantChangeRefused(sr);
++    }
++
+     @isTest
+     static void getServiceRequests_includesClosureDate() {
+         Service_Request__c sr = fetch();

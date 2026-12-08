@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Service Request Acknowledgement</name>
+    <style>none</style>
+    <subject>Acknowledgement: Service Request {{Service_Request_Id}} received</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Applicant_Name}},
+
+Your Service Request has been received. Our team will review it and keep you informed of the outcome/decision.
+
+Service Request Details:
+- Service Request ID: {{Service_Request_Id}}
+- Request Type: {{Request_Type}}
+- Application ID: {{ProposalId}}
+- Date Submitted: {{Submitted_Date}}
+
+If you have any questions, please contact us at grants@indiaalliance.org.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

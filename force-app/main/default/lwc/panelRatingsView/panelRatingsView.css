@@ -1,0 +1,252 @@
+:host {
+    display: block;
+}
+
+.prv-container {
+    padding: 0;
+}
+
+.prv-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 72px;
+    padding: 0 24px;
+    margin-bottom: 16px;
+
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.prv-banner-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.18);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.prv-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.prv-banner-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.prv-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 20px;
+}
+
+.prv-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 16px;
+}
+
+.prv-banner-score {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.prv-banner-score-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.prv-banner-score-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 24px;
+}
+
+.prv-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+}
+
+.prv-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prv-table th {
+    background: #8b1e3f;
+    color: #ffffff;
+
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.prv-table td {
+    padding: 0.55rem 0.9rem;
+    vertical-align: middle;
+
+    font-size: 0.8125rem;
+    color: #334155;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #eef1f6;
+}
+
+.prv-table tr:last-child td {
+    border-bottom: none;
+}
+
+.prv-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+}
+
+.prv-badge_submitted {
+    background: #ecf8f0;
+    color: #16633f;
+}
+
+.prv-badge_pending {
+    background: #fff7e6;
+    color: #946200;
+}
+
+.prv-badge_reject {
+    background: #fdecec;
+    color: #8f1a1a;
+}
+
+/* I-DCM (Interview DCM) committee member - highlighted so it stands out in the list. */
+.prv-row_idcm td {
+    background: #fdf2f6;
+}
+
+.prv-row_idcm td:first-child {
+    box-shadow: inset 3px 0 0 #8b1e3f;
+    font-weight: 700;
+}
+/* Committee decision buttons */
+.prv-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 14px 4px 4px 4px;
+}
+
+.prv-footer-current {
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.prv-footer-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Decision buttons - same look as the Approve / Re-Submit buttons (applicantDocumentsViewer) */
+.prv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 16px;
+    border: none;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.prv-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+.prv-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+.prv-btn_approve {
+    background: linear-gradient(120deg, #1b8a4c 0%, #24a45d 100%);
+    box-shadow: 0 4px 10px rgba(27, 138, 76, 0.28);
+}
+.prv-btn_approve:hover:not(:disabled) {
+    background: linear-gradient(120deg, #207f4a 0%, #2bb368 100%);
+    box-shadow: 0 6px 14px rgba(27, 138, 76, 0.35);
+}
+.prv-btn_reject {
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+.prv-btn_reject:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+.prv-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+.prv-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.prv-reject-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #fdf2f4;
+    border: 1px solid #e4b8c5;
+    border-radius: 8px;
+}
+
+.prv-reject-error {
+    margin-top: 4px;
+    font-size: 0.75rem;
+    color: #ba0517;
+}
+
+.prv-reject-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}

@@ -1,0 +1,164 @@
+<html>
+<head>
+    <title>Eligible for Post-Interview / Pre-Award</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f5f7; font-family:Arial, Helvetica, sans-serif;">
+
+<table
+    border="0"
+    cellpadding="0"
+    cellspacing="0"
+    width="100%"
+    style="width:100%; margin:0; padding:0; background-color:#f4f5f7; font-family:Arial, Helvetica, sans-serif;"
+>
+    <tbody>
+        <tr>
+            <td align="center" style="padding:30px 15px;">
+
+                <!-- Main Email Container -->
+                <table
+                    border="0"
+                    cellpadding="0"
+                    cellspacing="0"
+                    width="650"
+                    style="width:650px; max-width:650px; background-color:#ffffff; border:1px solid #e1e1e1;"
+                >
+                    <tbody>
+
+                        <!-- Header -->
+                        <tr>
+                            <td style="background-color:#8b1e3f; padding:22px 35px; text-align:left;">
+                                <img
+                                    src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId="
+                                    alt="India Alliance DBT Wellcome"
+                                    width="200"
+                                    style="display:block; width:200px; max-width:100%; height:auto; border:0;"
+                                />
+                            </td>
+                        </tr>
+
+                        <!-- Email Content -->
+                        <tr>
+                            <td style="padding:35px 40px 30px 40px; color:#222222; font-size:14px; line-height:1.6;">
+
+                                <p style="margin:0 0 18px 0;">
+                                    Dear {{ApplicantName}},
+                                </p>
+
+                                <p style="margin:0 0 18px 0;">
+                                    We are pleased to inform you that your proposal has been marked
+                                    <strong>Eligible for Post-Interview / Pre-Award</strong>.
+                                </p>
+
+                                <p style="margin:0 0 18px 0;">
+                                    To proceed with the next steps, please log in to the DBT Alliance
+                                    portal using the link below.
+                                </p>
+
+                                <!-- Login Button -->
+                                <table border="0" cellpadding="0" cellspacing="0" style="margin:25px 0;">
+                                    <tr>
+                                        <td
+                                            align="center"
+                                            style="background-color:#8b1e3f; border-radius:4px;"
+                                        >
+                                            <a
+                                                href="{{LoginLink}}"
+                                                target="_blank"
+                                                style="display:inline-block; padding:12px 28px; color:#ffffff; text-decoration:none; font-size:14px; font-weight:bold;"
+                                            >
+                                                Login to Portal
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <p style="margin:0 0 18px 0;">
+                                    If the button above does not work, copy and paste the following
+                                    link into your browser:
+                                </p>
+
+                                <p style="margin:0 0 22px 0; word-break:break-all;">
+                                    <a
+                                        href="{{LoginLink}}"
+                                        target="_blank"
+                                        style="color:#8b1e3f; text-decoration:underline;"
+                                    >{{LoginLink}}</a>
+                                </p>
+
+                                <!-- Proposal Details -->
+                                <table
+                                    cellpadding="0"
+                                    cellspacing="0"
+                                    width="100%"
+                                    style="border-collapse:collapse; margin:25px 0;"
+                                >
+                                    <tr>
+                                        <td
+                                            colspan="2"
+                                            style="background-color:#f5f5f5; padding:12px 15px; font-weight:bold; color:#5c1029; border-bottom:1px solid #dddddd;"
+                                        >
+                                            Proposal Details
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee; font-weight:bold; width:40%;">
+                                            Proposal ID
+                                        </td>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee;">
+                                            {{ProposalId}}
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee; font-weight:bold;">
+                                            Project Title
+                                        </td>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee;">
+                                            {{ProjectTitle}}
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee; font-weight:bold;">
+                                            Scheme
+                                        </td>
+                                        <td style="padding:12px 15px; border-bottom:1px solid #eeeeee;">
+                                            {{SchemeName}}
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <p style="margin:0 0 25px 0;">
+                                    Thank you for your time and continued engagement with the
+                                    DBT Alliance process.
+                                </p>
+
+                                <p style="margin:0;">
+                                    Regards,<br>
+                                    <strong>DBT Alliance Team</strong>
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        <!-- Footer -->
+                        <tr>
+                            <td style="background-color:#f7f7f7; padding:18px 30px; text-align:center; color:#777777; font-size:12px; line-height:1.5;">
+                                This is an automated email regarding your proposal.
+                                Please do not reply directly to this email.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

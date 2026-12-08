@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Financial year start used for grant Quarters. Separate from Financial_Year_Rule__mdt, which WOHI uses (March start).</description>
+    <label>Grant Financial Year Rule</label>
+    <pluralLabel>Grant Financial Year Rules</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

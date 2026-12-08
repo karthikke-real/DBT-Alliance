@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Outcome Review Reviewer Invitation</name>
+    <style>none</style>
+    <subject>Outcome Review Assigned – {{ProposalId}}</subject>
+    <textOnly>Dear {{Reviewer_FirstName}} {{Reviewer_LastName}},
+
+The outcomes of proposal {{ProposalId}} are ready for your review.
+
+The outcome review for the following proposal has been initiated and assigned to you. Please review the reported outcomes and submit your comments and recommendation using the secure portal.
+
+Proposal ID: {{ProposalId}}
+Project Title: {{ProjectTitle}}
+Scheme: {{SchemeName}}
+Outcome Review Date: {{OutcomeReviewDate}}
+
+Access the reviewer portal: {{PortalURL}}
+
+If you have any questions regarding this review, please contact the DBT India Alliance team.
+
+Regards,
+DBT India Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

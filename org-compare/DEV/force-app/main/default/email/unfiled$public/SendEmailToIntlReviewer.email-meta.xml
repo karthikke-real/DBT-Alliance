@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>SendEmailToIntlReviewer</name>
+    <style>none</style>
+    <subject>Proposal Review Invitation</subject>
+    <textOnly>Subject: Proposal Review Invitation – {!Reviewer_Mapping__c.Proposal_ID_Text__c}
+
+Hello {!Reviewer__c.First_Name__c} {!Reviewer__c.Last_Name__c},
+
+A proposal has been assigned to you for review under the scheme:
+
+{!Reviewer_Mapping__c.Scheme_Name__c}
+
+Proposal Details
+------------------------------------------------
+
+Proposal ID
+{!Reviewer_Mapping__c.Proposal_ID_Text__c}
+
+Scheme
+{!Reviewer_Mapping__c.Scheme_Name__c}
+
+Project Title
+{!Reviewer_Mapping__r.Proposal__r.Project_Title__c}
+
+Project Abstract
+{!Reviewer_Mapping__r.Proposal__r.Abstract_of_proposed_work__c}
+
+------------------------------------------------
+
+Please indicate your availability by selecting one of the following options.
+
+Accept:
+https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Accepted
+
+Reject:
+https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Rejected
+
+Tentative:
+https://dbt-react-d198b.web.app/reviewer-action?proposalId={!Reviewer_Mapping__c.Proposal__c}&amp;reviewerId={!Reviewer__c.Id}&amp;reviewerMappingId={!Reviewer_Mapping__c.Id}&amp;actionType=Tentative
+
+If you choose Accept, your acceptance will be recorded in the system.
+
+If you choose Reject or Tentative, you will be asked to provide a reason or comments before submitting your response.
+
+Alternatively, you may access the reviewer portal using the link below:
+
+https://dbt-react-d198b.web.app/reviewer_register
+
+Thank you for your valuable contribution to the DBT India Alliance peer review process.
+
+Regards,
+
+DBT India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

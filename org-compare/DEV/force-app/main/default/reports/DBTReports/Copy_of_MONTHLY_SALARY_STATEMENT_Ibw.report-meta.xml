@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Expense__c$Name</field>
+    </columns>
+    <columns>
+        <field>Expense__c$Expense_Date__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Expense__c$Employer_Contribution_NPS_PF__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Expense__c$Leave_Encashment__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Expense__c$LTC__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Expense__c$Other_Irregular_Benefits__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>CDF2</field>
+    </columns>
+    <currency>INR</currency>
+    <customDetailFormulas>
+        <calculatedFormula>Expense__c.Amount_INR__c+Expense__c.Leave_Encashment__c+Expense__c.Employer_Contribution_NPS_PF__c+Expense__c.Other_Irregular_Benefits__c</calculatedFormula>
+        <dataType>Double</dataType>
+        <developerName>CDF2</developerName>
+        <label>Total Deduction</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <customDetailFormulas>
+        <calculatedFormula>CASE(
+  MONTH(Expense__c.Expense_Date__c),
+  1, &quot;January&quot;,
+  2, &quot;February&quot;,
+  3, &quot;March&quot;,
+  4, &quot;April&quot;,
+  5, &quot;May&quot;,
+  6, &quot;June&quot;,
+  7, &quot;July&quot;,
+  8, &quot;August&quot;,
+  9, &quot;September&quot;,
+  10, &quot;October&quot;,
+  11, &quot;November&quot;,
+  12, &quot;December&quot;,
+  &quot;&quot;
+)</calculatedFormula>
+        <dataType>Text</dataType>
+        <developerName>CDF1</developerName>
+        <label>Expense Month</label>
+        <scale>2</scale>
+    </customDetailFormulas>
+    <description>MONTHLY SALARY STATEMENT item 8</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Expense__c$Proposal__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>CDF1</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Copy of MONTHLY SALARY STATEMENT</name>
+    <params>
+        <name>co</name>
+        <value>0</value>
+    </params>
+    <reportType>ExpenseRT__c</reportType>
+    <scope>organization</scope>
+    <showDetails>false</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Expense__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

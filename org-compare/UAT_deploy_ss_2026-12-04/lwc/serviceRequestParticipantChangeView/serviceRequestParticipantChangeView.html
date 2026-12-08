@@ -1,0 +1,94 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-pc-title"
+        class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+        <div class="slds-modal__container vp-modal">
+            <header class="vp-header">
+                <div class="vp-header__icon">
+                    <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
+                </div>
+                <h2 id="sra-pc-title" class="vp-header__title slds-truncate">{title}</h2>
+                <div class="vp-header__art" aria-hidden="true"></div>
+            </header>
+
+            <div class="slds-modal__content vp-body">
+                <template lwc:if={isLoading}>
+                    <div class="slds-is-relative vp-loading">
+                        <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:if={error}>
+                    <div class="vp-error">{error}</div>
+                </template>
+
+                <div class="vp-grid">
+                    <div class="vp-field">
+                        <span class="vp-label">Active Grant<span class="vp-req">*</span></span>
+                        <div class="vp-input">{proposalDisplay}</div>
+                    </div>
+                    <div class="vp-field">
+                        <span class="vp-label">Request Type<span class="vp-req">*</span></span>
+                        <div class="vp-input">{typeDisplay}</div>
+                    </div>
+                </div>
+                <hr class="vp-divider" />
+
+                <template lwc:if={showNoParticipant}>
+                    <div class="vp-empty">No participant is linked to this request.</div>
+                </template>
+
+                <template lwc:if={hasAnyParticipant}>
+                    <div class="vp-banner">
+                        <lightning-icon icon-name="utility:forward" size="x-small"></lightning-icon>
+                        <div>
+                            <div class="vp-banner__title">{bannerTitle}</div>
+                            <div class="vp-banner__text"><strong>{replacedDisplayName}</strong> was replaced by <strong>{newDisplayName}</strong>.</div>
+                        </div>
+                    </div>
+
+                    <div class="vp-cards">
+                        <div class="vp-card vp-card_old">
+                            <span class="vp-chip vp-chip_old">
+                                <lightning-icon icon-name="utility:user" size="xx-small"></lightning-icon>
+                                {replacedChip}
+                            </span>
+                            <div class="vp-card__name">{replacedDisplayName}</div>
+                            <div class="vp-facts">
+                                <template for:each={oldFacts} for:item="fact">
+                                    <div key={fact.key} class="vp-fact">
+                                        <span class="vp-fact__label">{fact.label}</span>
+                                        <span class="vp-fact__value">{fact.value}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="vp-arrow" aria-hidden="true">
+                            <lightning-icon icon-name="utility:right" size="x-small"></lightning-icon>
+                        </div>
+
+                        <div class="vp-card vp-card_new">
+                            <span class="vp-chip vp-chip_new">
+                                <lightning-icon icon-name="utility:adduser" size="xx-small"></lightning-icon>
+                                {newChip}
+                            </span>
+                            <div class="vp-card__name">{newDisplayName}</div>
+                            <div class="vp-facts">
+                                <template for:each={newFacts} for:item="fact">
+                                    <div key={fact.key} class="vp-fact">
+                                        <span class="vp-fact__label">{fact.label}</span>
+                                        <span class="vp-fact__value">{fact.value}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <footer class="vp-footer">
+                <button type="button" class="vp-btn" onclick={handleClose}>Close</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open vp-backdrop"></div>
+</template>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Supervisor Final Submit Request Email Template</name>
+    <style>none</style>
+    <subject>Action Required: Final Submit for Proposal {{ProposalId}}</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Recipient_Name}},
+
+{{Applicant_Name}} has submitted the proposal ({{ApplicationStage}}) for your review as {{Role_Name}}. Please log in to the portal and complete the Final Submit so that the application can proceed.
+
+Application Details:
+- Application ID: {{ProposalId}}
+- Application Stage: {{ApplicationStage}}
+- Applicant: {{Applicant_Name}}
+- Your Role: {{Role_Name}}
+
+If you have any questions, please contact us at grants@indiaalliance.org, quoting your Application ID.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

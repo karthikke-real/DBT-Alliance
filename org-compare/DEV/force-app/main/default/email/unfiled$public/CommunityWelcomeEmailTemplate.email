@@ -1,0 +1,10 @@
+Hi {!Receiving_User.FirstName},
+
+            Welcome to {!Community_Name}! To get started, go to {!Community_Url}
+
+            Username: {!Receiving_User.Username}
+
+If any questions/issues related to application, Please use "Post a Query" option once logged in with applicant community portal.
+
+            Thanks,
+            {!Organization.Name}

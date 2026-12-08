@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>15FellowshipSupervisor</name>
+    <style>none</style>
+    <subject>YOU&apos;VE BEEN ADDED AS A FELLOWSHIP SUPERVISOR</subject>
+    <textOnly>Dear {Fellowship Supervisor_Name}, 
+
+You have been added as a Fellowship Supervisor on the following India Alliance Fellowship application: 
+
+Applicant: {Applicant_Name} 
+Pre-submission Reference: {pre-submission number} 
+Scheme: {Scheme_Name} 
+Grant Title: {Grant Title} 
+
+Please complete the following steps if you agree to participate in the application: 
+{Action_Link} 
+
+The deadline for submission of the duly completed application to India Alliance, following signatory approval, is {date..} {Month..} {Year..} at 02:00 PM IST. 
+
+Please note that failure to complete the above-mentioned steps before the deadline may render the application ineligible for submission. You are therefore requested to coordinate closely with the lead applicant to ensure timely submission of the application. 
+
+If you believe you&apos;ve received this by mistake, or have any questions, contact us/reply at grants@indiaalliance.org. A Grants Adviser will respond within three business days. 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

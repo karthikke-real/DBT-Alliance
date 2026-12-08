@@ -1,0 +1,395 @@
+<template>
+    <div class="papf-container">
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading proposal..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="slds-text-color_error slds-p-around_medium">{error}</div>
+        </template>
+        <template lwc:elseif={details}>
+            <div class="papf-layout">
+
+                <!-- PATH -->
+                <div class="papf-path">
+                    <template for:each={navItems} for:item="item">
+                        <div key={item.key} class={item.className} data-key={item.key} onclick={handleSelectSection}>
+                            <div class="papf-nav-icon-wrap">
+                                <span class="papf-nav-number">{item.number}</span>
+                            </div>
+                            <span class="papf-nav-label">{item.label}</span>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- MAIN CONTENT -->
+                <div class="papf-main">
+                    <h2 class="papf-section-title">{activeSectionLabel}</h2>
+
+                    <!-- 1. ELIGIBILITY -->
+                    <template lwc:if={isEligibility}>
+                        <template for:each={eligibilityQuestions} for:item="q">
+                            <div key={q.key} class="papf-field-block">
+                                <div class="rmg-eq-label">{q.number}. {q.label}
+                                    <template lwc:if={q.isMandatory}><span class="rmg-required">*</span></template>
+                                </div>
+                                <div class="rmg-radio-row">
+                                    <span class={q.yesClass}>
+                                        <span class="rmg-radio-dot"></span><span>Yes</span>
+                                    </span>
+                                    <span class={q.noClass}>
+                                        <span class="rmg-radio-dot"></span><span>No</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- 2. PROJECT DETAILS -->
+                    <template lwc:if={isProject}>
+                        <template for:each={projectQuestions} for:item="q">
+                            <div key={q.key} class="papf-field-block">
+                                <div class="papf-field-header">Q{q.number}: {q.label}
+                                    <template lwc:if={q.isMandatory}><span class="rmg-required">*</span></template>
+                                </div>
+                                <template lwc:if={q.detail}><div class="papf-field-hint">{q.detail}</div></template>
+                                <div class="rmg-richbox">
+                                    <lightning-formatted-rich-text value={q.answer}></lightning-formatted-rich-text>
+                                </div>
+                            </div>
+                        </template>
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">Describe the major milestones</div>
+                            <template lwc:if={hasMilestones}>
+                                <div class="papf-grants-table-wrap">
+                                    <table class="papf-grants-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Milestones</th>
+                                                <th>Deliverables mapped to the objective</th>
+                                                <th>Start Date</th>
+                                                <th>End Date</th>
+                                                <th>Location expected to deliver the milestone/outcome</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={milestoneRows} for:item="m">
+                                                <tr key={m.key}>
+                                                    <td>{m.milestone}</td>
+                                                    <td>
+                                                        <lightning-formatted-rich-text value={m.deliverables}>
+                                                        </lightning-formatted-rich-text>
+                                                    </td>
+                                                    <td>{m.start}</td>
+                                                    <td>{m.end}</td>
+                                                    <td>{m.location}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No milestones added.</div></template>
+                        </div>
+                        <template lwc:if={hasGantt}>
+                            <div class="papf-field-block">
+                                <div class="papf-field-header">Gantt Chart</div>
+                                <div class="papf-grants-table-wrap">
+                                    <table class="rmg-gantt">
+                                        <thead>
+                                            <tr>
+                                                <th class="rmg-gantt-label"></th>
+                                                <template for:each={ganttYears} for:item="y">
+                                                    <th key={y.key} colspan="12" class="rmg-gantt-year">{y.label}</th>
+                                                </template>
+                                            </tr>
+                                            <tr>
+                                                <th class="rmg-gantt-label"></th>
+                                                <template for:each={ganttMonths} for:item="m">
+                                                    <th key={m.key} class="rmg-gantt-month">{m.label}</th>
+                                                </template>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={ganttRows} for:item="row">
+                                                <tr key={row.key}>
+                                                    <td class="rmg-gantt-label">
+                                                        <span class="rmg-gantt-dot" style={row.dotStyle}></span>{row.label}
+                                                    </td>
+                                                    <template for:each={row.cells} for:item="cell">
+                                                        <td key={cell.key} class={cell.className} style={cell.style}></td>
+                                                    </template>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- 3. HOST INSTITUTE -->
+                    <template lwc:if={isHost}>
+                        <template lwc:if={hasHost}>
+                            <div class="papf-field-block">
+                                <div class="papf-field-header">Host Institution Name</div>
+                                <div class="papf-readonly-box">{host.name}</div>
+                            </div>
+                            <div class="papf-publication-grid papf-field-block">
+                                <div><div class="papf-field-label">City/Town</div><div class="papf-field-value">{host.city}</div></div>
+                                <div><div class="papf-field-label">District</div><div class="papf-field-value">{host.district}</div></div>
+                                <div><div class="papf-field-label">State</div><div class="papf-field-value">{host.state}</div></div>
+                                <div><div class="papf-field-label">Country</div><div class="papf-field-value">{host.country}</div></div>
+                                <div><div class="papf-field-label">Postcode</div><div class="papf-field-value">{host.postalCode}</div></div>
+                                <div><div class="papf-field-label">Telephone No.</div><div class="papf-field-value">{host.phone}</div></div>
+                                <div><div class="papf-field-label">Email Address</div><div class="papf-field-value">{host.email}</div></div>
+                                <div class="papf-checkbox-row papf-checkbox-row_inline">
+                                    <span class={nonProfitBoxClass}>
+                                        <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                    </span>
+                                    <span class="papf-checkbox-label">Is the Host Institution not-for-profit?</span>
+                                </div>
+                            </div>
+                            <div class="papf-checkbox-row">
+                                <span class={biomedicalBoxClass}>
+                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                </span>
+                                <span class="papf-checkbox-label">Confirm that your proposal is in the area of basic biomedical research</span>
+                            </div>
+                        </template>
+                        <template lwc:else><div class="papf-empty-note">No host institution selected.</div></template>
+                        <template for:each={hostQuestions} for:item="q">
+                            <div key={q.key} class={q.blockClass}>
+                                <div class="papf-field-header">Q{q.number}: {q.label}
+                                    <template lwc:if={q.isMandatory}><span class="rmg-required">*</span></template>
+                                </div>
+                                <template lwc:if={q.detail}><div class="papf-field-hint">{q.detail}</div></template>
+                                <template lwc:if={q.isPicklist}>
+                                    <div class="rmg-radio-row">
+                                        <span class={q.yesClass}><span class="rmg-radio-dot"></span><span>Yes</span></span>
+                                        <span class={q.noClass}><span class="rmg-radio-dot"></span><span>No</span></span>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <div class="rmg-richbox">
+                                        <lightning-formatted-rich-text value={q.answer}></lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </template>
+
+                    <!-- 4. APPLICANT CV -->
+                    <template lwc:if={isCv}>
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">1. Posts held starting with current post first</div>
+                            <template lwc:if={hasEmployment}>
+                                <div class="papf-grants-table-wrap">
+                                    <table class="papf-grants-table">
+                                        <thead>
+                                            <tr><th>From</th><th>To</th><th>Position</th><th>Organisation</th><th>Reporting To</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={employmentRows} for:item="e">
+                                                <tr key={e.key}>
+                                                    <td>{e.from}</td><td>{e.to}</td><td>{e.position}</td>
+                                                    <td>{e.organisation}</td><td>{e.reportingTo}</td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No posts added.</div></template>
+                        </div>
+
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">2. Education / training Undergraduate onwards</div>
+                            <template lwc:if={hasEducation}>
+                                <template for:each={educationRows} for:item="e">
+                                    <div key={e.key} class="papf-participant-card">
+                                        <div class="papf-participant-title">{e.number}</div>
+                                        <div class="papf-publication-grid">
+                                            <div><div class="papf-field-label">From</div><div class="papf-field-value">{e.from}</div></div>
+                                            <div><div class="papf-field-label">To</div><div class="papf-field-value">{e.to}</div></div>
+                                            <div><div class="papf-field-label">Qualification</div><div class="papf-field-value">{e.qualification}</div></div>
+                                            <div><div class="papf-field-label">Subject</div><div class="papf-field-value">{e.subject}</div></div>
+                                            <div><div class="papf-field-label">Country</div><div class="papf-field-value">{e.country}</div></div>
+                                            <div><div class="papf-field-label">Institution</div><div class="papf-field-value">{e.institution}</div></div>
+                                            <div><div class="papf-field-label">Grade / CGPA / Percentage</div><div class="papf-field-value">{e.grade}</div></div>
+                                            <div class="papf-checkbox-row papf-checkbox-row_inline">
+                                                <span class={e.higherDegreeBoxClass}>
+                                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
+                                                </span>
+                                                <span class="papf-checkbox-label">Currently pursuing a higher degree</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No education added.</div></template>
+                        </div>
+
+                        <template for:each={cvQuestions} for:item="q">
+                            <div key={q.key} class="papf-field-block">
+                                <div class="papf-field-header">{q.label}</div>
+                                <template lwc:if={q.detail}><div class="papf-field-hint">{q.detail}</div></template>
+                                <div class="rmg-richbox">
+                                    <lightning-formatted-rich-text value={q.answer}></lightning-formatted-rich-text>
+                                </div>
+                                <template lwc:if={q.showSupervisedTable}>
+                                    <div class="papf-grants-table-wrap rmg-spaced">
+                                        <table class="papf-grants-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Start Date</th><th>End Date</th><th>Qualification</th>
+                                                    <th>Subject</th><th>Institution/University</th><th>Supervisor</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={supervisedRows} for:item="s">
+                                                    <tr key={s.key}>
+                                                        <td>{s.from}</td><td>{s.to}</td><td>{s.qualification}</td>
+                                                        <td>{s.subject}</td><td>{s.institution}</td><td>{s.supervisor}</td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">Applicant&apos;s Key Publications</div>
+                            <template lwc:if={hasPublications}>
+                                <template for:each={publicationRows} for:item="p">
+                                    <div key={p.key} class="papf-publication-card">
+                                        <div class="papf-publication-number">{p.number}</div>
+                                        <div class="papf-publication-grid">
+                                            <div><div class="papf-field-label">Title</div><div class="papf-field-value">{p.title}</div></div>
+                                            <div><div class="papf-field-label">Applicant Role</div><div class="papf-field-value">{p.applicantRole}</div></div>
+                                            <div><div class="papf-field-label">Number of citations at present</div><div class="papf-field-value">{p.citations}</div></div>
+                                            <div><div class="papf-field-label">Author Names</div><div class="papf-field-value">{p.authorNames}</div></div>
+                                            <div><div class="papf-field-label">Journal Name</div><div class="papf-field-value">{p.journalName}</div></div>
+                                            <div><div class="papf-field-label">PMID / DOI / URL</div><div class="papf-field-value">{p.pmidDoiUrl}</div></div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No publications added.</div></template>
+                        </div>
+                    </template>
+
+                    <!-- 5. BUDGET -->
+                    <template lwc:if={isBudget}>
+                        <div class="papf-field-block">
+                            <template lwc:if={hasBudget}>
+                                <div class="papf-grants-table-wrap">
+                                    <table class="papf-grants-table">
+                                        <thead><tr><th>Name of the head</th><th class="rmg-num">Cost request (₹)</th></tr></thead>
+                                        <tbody>
+                                            <template for:each={budgetRows} for:item="b">
+                                                <tr key={b.key}><td>{b.head}</td><td class="rmg-num">{b.cost}</td></tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No budget heads added.</div></template>
+                        </div>
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">Justification</div>
+                            <div class="rmg-richbox">
+                                <lightning-formatted-rich-text value={details.budgetJustification}></lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                        <div class="rmg-total">
+                            <span>Total budget request</span><strong>{budgetTotalLabel}</strong>
+                        </div>
+                    </template>
+
+                    <!-- 6. SPONSOR DETAILS -->
+                    <template lwc:if={isSponsor}>
+                        <template lwc:if={hasSponsors}>
+                            <template for:each={sponsorRows} for:item="p">
+                                <div key={p.key} class="papf-participant-card">
+                                    <div class="papf-participant-title papf-participant-title_accent">{p.heading}</div>
+                                    <div class="papf-publication-grid">
+                                        <div><div class="papf-field-label">Name</div><div class="papf-field-value">{p.fullName}</div></div>
+                                        <div><div class="papf-field-label">Nationality</div><div class="papf-field-value">{p.nationality}</div></div>
+                                        <div><div class="papf-field-label">Gender</div><div class="papf-field-value">{p.gender}</div></div>
+                                        <div><div class="papf-field-label">Organisation</div><div class="papf-field-value">{p.organisation}</div></div>
+                                        <div><div class="papf-field-label">Current Position</div><div class="papf-field-value">{p.position}</div></div>
+                                        <div><div class="papf-field-label">Department</div><div class="papf-field-value">{p.department}</div></div>
+                                        <div><div class="papf-field-label">City/Town</div><div class="papf-field-value">{p.city}</div></div>
+                                        <div><div class="papf-field-label">State</div><div class="papf-field-value">{p.state}</div></div>
+                                        <div><div class="papf-field-label">Pincode</div><div class="papf-field-value">{p.postalCode}</div></div>
+                                        <div><div class="papf-field-label">Telephone No.</div><div class="papf-field-value">{p.telephone}</div></div>
+                                        <div><div class="papf-field-label">Email Address</div><div class="papf-field-value">{p.email}</div></div>
+                                    </div>
+                                    <div class="papf-field-hint">Document Upload Status: <span class={p.uploadClass}>{p.uploadLabel}</span></div>
+                                </div>
+                            </template>
+                        </template>
+                        <template lwc:else><div class="papf-empty-note">No sponsor added.</div></template>
+                    </template>
+
+                    <!-- 7. ADDITIONAL INFORMATION -->
+                    <template lwc:if={isAdditional}>
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">Additional participants</div>
+                            <template lwc:if={hasAdditional}>
+                                <template for:each={additionalRows} for:item="p">
+                                    <div key={p.key} class="papf-participant-card">
+                                        <div class="papf-participant-title papf-participant-title_accent">{p.heading}</div>
+                                        <div class="papf-publication-grid">
+                                            <div><div class="papf-field-label">Role</div><div class="papf-field-value">{p.role}</div></div>
+                                            <div><div class="papf-field-label">Name</div><div class="papf-field-value">{p.fullName}</div></div>
+                                            <div><div class="papf-field-label">Nationality</div><div class="papf-field-value">{p.nationality}</div></div>
+                                            <div><div class="papf-field-label">Gender</div><div class="papf-field-value">{p.gender}</div></div>
+                                            <div><div class="papf-field-label">Organisation</div><div class="papf-field-value">{p.organisation}</div></div>
+                                            <div><div class="papf-field-label">Current Position</div><div class="papf-field-value">{p.position}</div></div>
+                                            <div><div class="papf-field-label">Department</div><div class="papf-field-value">{p.department}</div></div>
+                                            <div><div class="papf-field-label">Telephone No.</div><div class="papf-field-value">{p.telephone}</div></div>
+                                            <div><div class="papf-field-label">Email Address</div><div class="papf-field-value">{p.email}</div></div>
+                                        </div>
+                                        <div class="papf-field-hint">Document Upload Status: <span class={p.uploadClass}>{p.uploadLabel}</span></div>
+                                    </div>
+                                </template>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No additional participants.</div></template>
+                        </div>
+
+                        <div class="papf-field-block">
+                            <div class="papf-field-header">Any other attachments to support this application</div>
+                            <template lwc:if={hasAttachments}>
+                                <div class="papf-grants-table-wrap">
+                                    <table class="papf-grants-table">
+                                        <thead><tr><th>Title</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+                                        <tbody>
+                                            <template for:each={attachmentRows} for:item="a">
+                                                <tr key={a.key}>
+                                                    <td>{a.title}</td>
+                                                    <td>{a.description}</td>
+                                                    <td>{a.uploadStatus}</td>
+                                                    <td>
+                                                        <template lwc:if={a.hasLink}>
+                                                            <a href={a.link} target="_blank" rel="noopener noreferrer">View</a>
+                                                        </template>
+                                                    </td>
+                                                </tr>
+                                            </template>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </template>
+                            <template lwc:else><div class="papf-empty-note">No attachments.</div></template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

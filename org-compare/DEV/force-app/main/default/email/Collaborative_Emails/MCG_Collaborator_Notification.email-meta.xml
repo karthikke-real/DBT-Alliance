@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>MCG Collaborator Notification</name>
+    <style>none</style>
+    <subject>India Alliance - Collaborator notification: {{ProposalId}}</subject>
+    <textOnly>Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been invited as a Collaborator for the {{SchemeName}} proposal {{ProposalId}}, with organisation {{Organisation}}.
+
+Please open your personal invitation link, review and complete your collaborator details, and upload your signed support document:
+{{InvitationLink}}
+
+The form and support document are mandatory before the applicant can complete the Collaboration section. The applicant cannot upload this document on your behalf through the Collaboration section.
+
+This personal link is valid for 30 days. Please do not forward it. If it expires, ask the Team Lead PI to resend the invitation.
+
+Regards,
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

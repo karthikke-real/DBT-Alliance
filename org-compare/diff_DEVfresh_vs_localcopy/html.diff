@@ -1,0 +1,46 @@
+﻿diff --git "a/org-compare\\DEV_fresh_2026-12-04\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html" "b/force-app\\main\\default\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+index ed43fc4..e7d9d1c 100644
+--- "a/org-compare\\DEV_fresh_2026-12-04\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
++++ "b/force-app\\main\\default\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+@@ -197,6 +197,14 @@
+                                                                 class="sra-btn-icon"></lightning-icon>
+                                                         </button>
+                                                     </template>
++                                                    <template lwc:else>
++                                                        <button type="button" class="sra-btn sra-btn_view"
++                                                            data-id={row.id} onclick={handleViewDateChange}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
+                                                     <template lwc:if={row.isPending}>
+                                                         <template lwc:if={row.movedLabel}>
+                                                             <span class="slds-badge slds-badge_lightblue">{row.movedLabel}</span>
+@@ -733,6 +741,26 @@
+         <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+     </template>
+ 
++    <template lwc:if={showDateChange}>
++        <c-service-request-date-change-view
++            request-name={dateChangeRow.name}
++            visit-name={dateChangeRow.visitName}
++            proposal-id={dateChangeRow.proposalId}
++            request-type={dateChangeRow.requestType}
++            start-date={dateChangeStart}
++            end-date={dateChangeEnd}
++            new-start-date={dateChangeNewStart}
++            new-end-date={dateChangeNewEnd}
++            visit-status={dateChangeRow.visitStatus}
++            from-date={dateChangeFrom}
++            to-date={dateChangeTo}
++            rejoin-date={dateChangeRejoin}
++            justification={dateChangeJustification}
++            documents={dateChangeDocs}
++            onclose={closeDateChange}>
++        </c-service-request-date-change-view>
++    </template>
++
+     <template lwc:if={showDialog}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-dialog-title"
+             class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">

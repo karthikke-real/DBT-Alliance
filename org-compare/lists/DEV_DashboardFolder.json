@@ -1,0 +1,71 @@
+﻿{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005C300000B25TuIAJ",
+      "createdByName": "Karthik K E",
+      "createdDate": "2026-10-05T08:48:14.000Z",
+      "fileName": "dashboards/PrelimPeerReviewerComments",
+      "fullName": "PrelimPeerReviewerComments",
+      "id": "00lC3000002Xhg9IAC",
+      "lastModifiedById": "005C300000B25TuIAJ",
+      "lastModifiedByName": "Karthik K E",
+      "lastModifiedDate": "2026-10-05T08:48:14.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT Ravi Chandra",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "dashboards/Sales_and_Marketing_Dashboards",
+      "fullName": "Sales_and_Marketing_Dashboards",
+      "id": "00l2v000003EJu6AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT Ravi Chandra",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-05T08:43:56.000Z",
+      "fileName": "dashboards/IA",
+      "fullName": "IA",
+      "id": "00l2u000000gmy6AAA",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-05T08:43:56.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-06T03:08:21.000Z",
+      "fileName": "dashboards/Salesforce_Adoption_Dashboards",
+      "fullName": "Salesforce_Adoption_Dashboards",
+      "id": "00l2u000000gmyCAAQ",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-06T03:08:21.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT Ravi Chandra",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "dashboards/Service_Dashboards",
+      "fullName": "Service_Dashboards",
+      "id": "00l2v000003EJu1AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT Ravi Chandra",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    }
+  ],
+  "warnings": []
+}

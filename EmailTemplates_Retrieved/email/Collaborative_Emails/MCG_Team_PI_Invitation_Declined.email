@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Team PI Invitation Declined</title></head>
+<body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f4f4f4;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e0e0e0;border-collapse:separate;">
+<tr><td bgcolor="#8b1e3f" style="background-color:#8b1e3f;background-image:linear-gradient(135deg,#8b1e3f 0%,#5c1029 100%);padding:20px 32px;">
+<img alt="India Alliance DBT Wellcome" src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo" width="200" style="display:block;width:200px;max-width:100%;height:auto;border:0;background-color:#ffffff;">
+</td></tr>
+<tr><td style="padding:32px;color:#252525;font-size:15px;line-height:1.65;font-family:Arial,Helvetica,sans-serif;">
+
+          <p style="margin:0 0 18px;">Dear {{LeadPIName}},</p>
+          <p style="margin:0 0 18px;">This is to inform you that <strong>{{InviteeName}}</strong>, who was invited to participate as a Team Principal Investigator (Team PI) in your {{SchemeName}} proposal, has declined the invitation.</p>
+          <p style="margin:22px 0;padding:16px 18px;background-color:#fce8ec;border-left:4px solid #b82348;color:#421428;"><strong>Proposal reference:</strong> {{ProposalId}}<br>
+          <strong>Scheme:</strong> {{SchemeName}}<br>
+          <strong>Team PI:</strong> {{InviteeName}}<br>
+          <strong>Invited email:</strong> {{Email}}</p>
+          <p style="margin:0 0 18px;">The invitation status has been updated accordingly in the application portal.</p>
+          <p style="margin:0 0 18px;">Best regards,<br><strong>India Alliance</strong></p>
+
+</td></tr>
+<tr><td style="background-color:#f7f7f7;border-top:1px solid #e8e8e8;padding:18px 32px;color:#707070;font-size:12px;line-height:1.5;font-family:Arial,Helvetica,sans-serif;">This is an automated message. Please do not reply directly to this email.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

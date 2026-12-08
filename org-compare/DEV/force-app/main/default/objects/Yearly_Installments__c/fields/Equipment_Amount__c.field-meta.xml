@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Equipment_Amount__c</fullName>
+    <description>The coordinator APA&apos;s Equipment amount for this grant year (Equipment Year N, N = Year Number), added on top of the year&apos;s base share. Copied when the yearly installments are created at Award.</description>
+    <inlineHelpText>Equipment amount requested for this year (APA Equipment Year N). Set automatically at Award.</inlineHelpText>
+    <label>Equipment Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

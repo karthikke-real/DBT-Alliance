@@ -1,0 +1,71 @@
+<template>
+    <div class="ccr-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative ccr-loading">
+                <lightning-spinner alternative-text="Loading Research Proposal..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="ccr-error" role="alert">{error}</p>
+            <button type="button" class="ccr-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="ccr-title">{heading}</h2>
+            <div class="ccr-divider"></div>
+
+            <template for:each={fields} for:item="field">
+                <div key={field.key} class="ccr-field">
+                    <template lwc:if={field.hasGroupHeading}>
+                        <h3 class="ccr-group">{field.groupHeading}</h3>
+                    </template>
+                    <label class="ccr-label">{field.label} <span class="ccr-limit">{field.limitLabel}</span></label>
+                    <template lwc:if={field.hasHelp}>
+                        <p class="ccr-help">{field.help}</p>
+                    </template>
+                    <template lwc:if={field.hasBullets}>
+                        <ul class="ccr-bullets">
+                            <template for:each={field.bullets} for:item="bullet">
+                                <li key={bullet.key}>{bullet.text}</li>
+                            </template>
+                        </ul>
+                    </template>
+                    <div class={field.boxClass}>
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+
+            <div class="ccr-attachments">
+                <h3 class="ccr-subtitle">Upload attachment</h3>
+                <p class="ccr-help">Upload one document per field. Only the schematic overview is required.</p>
+                <template for:each={attachments} for:item="attachment">
+                    <div key={attachment.key} class="ccr-attachment">
+                        <label class="ccr-label">{attachment.label}
+                            <template lwc:if={attachment.required}><span class="ccr-required">*</span></template>
+                            <template lwc:else><span class="ccr-limit"> (Optional)</span></template>
+                        </label>
+                        <template lwc:if={attachment.hasDocs}>
+                            <template for:each={attachment.docs} for:item="doc">
+                                <div key={doc.key} class="ccr-doc">
+                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    <span class="ccr-doc-name" title={doc.name}>{doc.name}</span>
+                                    <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                        class="ccr-doc-view">View</a>
+                                </div>
+                            </template>
+                            <template lwc:if={attachment.multiple}>
+                                <p class="ccr-warn">Multiple documents were uploaded for this field.</p>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="ccr-empty">{attachment.emptyNote}</p>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

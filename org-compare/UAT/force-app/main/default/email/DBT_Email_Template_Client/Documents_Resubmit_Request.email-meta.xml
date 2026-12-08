@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Documents Resubmit Request</name>
+    <style>none</style>
+    <subject>Action required: documents to be re-submitted – {{ProposalId}}</subject>
+    <textOnly>Dear {{ApplicantName}},
+
+During the review of your proposal {{ProposalId}} ({{ProjectTitle}}), the Grants Team has asked for some documents to be re-submitted. Please log in to the portal to see which documents and why:
+
+{{LoginLink}}
+
+Regards,
+DBT Alliance Team</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

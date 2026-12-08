@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>MCG Team PI Invitation Declined</name>
+    <style>none</style>
+    <subject>Team PI Invitation Declined – {{ProposalId}}</subject>
+    <textOnly>Dear {{LeadPIName}},
+
+This is to inform you that {{InviteeName}}, who was invited to participate as a Team Principal Investigator (Team PI) in your {{SchemeName}} proposal, has declined the invitation.
+
+Proposal reference: {{ProposalId}}
+Scheme: {{SchemeName}}
+Team PI: {{InviteeName}}
+Invited email: {{Email}}
+
+The invitation status has been updated accordingly in the application portal.
+
+Best regards,
+India Alliance
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

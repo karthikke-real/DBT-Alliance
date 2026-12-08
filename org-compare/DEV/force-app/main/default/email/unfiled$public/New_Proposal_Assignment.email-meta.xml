@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>New Proposal Assignment For reviewer</name>
+    <style>none</style>
+    <subject>New Proposal Assigned</subject>
+    <textOnly>India Alliance DBT
+
+Hello {!Reviewer__c.First_Name__c} {!Reviewer__c.Last_Name__c},
+
+A proposal has been assigned to you. Please find the details below:
+
+Proposal ID: {!Reviewer_Mapping__c.Proposal_ID_Text__c}
+
+Scheme: {!Reviewer_Mapping__c.Scheme_Name__c}
+
+Proceed to Portal: {!templateUrl}
+
+Thank you.
+
+Regards,
+DBT India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

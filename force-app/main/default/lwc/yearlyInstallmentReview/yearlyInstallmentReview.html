@@ -1,0 +1,154 @@
+<template>
+    <div class="yir-page">
+        <div class="yir-banner">
+            <div class="yir-banner-icon">
+                <lightning-icon icon-name="utility:edit_form" alternative-text="Review" size="small"></lightning-icon>
+            </div>
+            <div class="yir-banner-text">
+                <div class="yir-banner-title">
+                    Yearly Installments - Review
+                    <template lwc:if={proposalNumber}>
+                        <span class="yir-banner-id">{proposalNumber}</span>
+                    </template>
+                </div>
+                <div class="yir-banner-subtitle">All yearly installments of this proposal. Revise the amount of the draft ones and mark each as reviewed; the others are locked.</div>
+            </div>
+            <button type="button" class="yir-banner-close" title="Close" aria-label="Close" onclick={handleClose}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="yir-loading">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <template lwc:if={error}>
+                <div class="yir-error" role="alert">{error}</div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="yir-empty">
+                    <div class="yir-empty-title">No yearly installments</div>
+                    <div class="yir-empty-text">This proposal has no yearly installments yet.</div>
+                </div>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <template lwc:if={showApproveAll}>
+                    <div class="yir-toolbar">
+                        <button type="button" class="yir-btn yir-btn_secondary" disabled={approveAllDisabled}
+                            title="Approve every yearly installment in the table" onclick={handleApproveAll}>
+                            <span>Approve All</span>
+                        </button>
+                    </div>
+                </template>
+                <div class="yir-table-wrap">
+                <table class="yir-table">
+                    <thead>
+                        <tr>
+                            <th class="yir-th">Name</th>
+                            <th class="yir-th">Name (Period)</th>
+                            <th class="yir-th">Year Number</th>
+                            <th class="yir-th">Start Date</th>
+                            <th class="yir-th">End Date</th>
+                            <th class="yir-th yir-th_amount">Amount Approved</th>
+                            <th class="yir-th yir-th_input">Revised Amount</th>
+                            <th class="yir-th yir-th_input">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={tableRows} for:item="row">
+                            <tr key={row.id} class={row.rowClass}>
+                                <td class="yir-td">
+                                    {row.name}
+                                    <!-- Old note under the Name (the reason now shows in the Action cell):
+                                    <template lwc:if={row.reevaluateReason}>
+                                        <div class="yir-reevaluate" title={row.reevaluateReason}>
+                                            Sent back: {row.reevaluateReason}
+                                        </div>
+                                    </template>
+                                    -->
+                                </td>
+                                <td class="yir-td">{row.nameFormula}</td>
+                                <td class="yir-td">{row.yearNumber}</td>
+                                <td class="yir-td">{row.startLabel}</td>
+                                <td class="yir-td">{row.endLabel}</td>
+                                <td class="yir-td yir-td_amount">{row.approvedLabel}</td>
+                                <td class="yir-td">
+                                    <lightning-input class="yir-amount" type="number" variant="label-hidden"
+                                        label="Revised Amount" min="0" step="0.01" data-id={row.id}
+                                        value={row.revisedInput} onchange={handleAmountChange}
+                                        message-when-range-underflow="Amount cannot be negative"
+                                        disabled={row.locked}></lightning-input>
+                                </td>
+                                <td class="yir-td">
+                                    <template lwc:if={row.locked}>
+                                        <span class={row.lockedClass}>{row.lockedLabel}</span>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-combobox class="yir-status" variant="label-hidden" label="Status" data-id={row.id}
+                                            options={statusOptions} value={row.status} onchange={handleStatusChange}
+                                            disabled={row.statusDisabled}></lightning-combobox>
+                                    </template>
+                                    <template lwc:if={row.hasReason}>
+                                        <div class="yir-reason">
+                                            <span class="yir-badge yir-badge_amber">Re-Evaluate</span>
+                                            <div class="yir-reason-text">{row.reevaluateReason}</div>
+                                        </div>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                    <tfoot>
+                        <tr class="yir-tr-total">
+                            <td class="yir-td yir-td_total" colspan="5">Total</td>
+                            <td class="yir-td yir-td_total yir-td_amount" title="Proposal Total Approved Amount">{totalApprovedLabel}</td>
+                            <td class="yir-td yir-td_total yir-td_amount" title="Sum of the Revised Amounts">{totalRevisedLabel}</td>
+                            <td class="yir-td yir-td_total"></td>
+                        </tr>
+                        <!-- Revised total minus Total Approved: must be 0.00 before Submit is allowed -->
+                        <tr class="yir-tr-total">
+                            <td class="yir-td yir-td_total" colspan="5">Difference (Revised - Approved)</td>
+                            <td class="yir-td yir-td_total"></td>
+                            <td class={differenceClass} title="Total Revised minus Total Approved; it must be 0.00 to submit">{differenceLabel}</td>
+                            <td class="yir-td yir-td_total"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                </div>
+
+                <template lwc:if={hasTotalMismatch}>
+                    <div class="yir-warning" role="alert">
+                        <lightning-icon icon-name="utility:error" size="x-small" class="yir-warning-icon"></lightning-icon>
+                        <span>{totalMismatchMessage}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={showValidation}>
+                    <div class="yir-warning">
+                        <lightning-icon icon-name="utility:warning" size="x-small" class="yir-warning-icon"></lightning-icon>
+                        <span>{validationMessage}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={hasLocked}>
+                    <div class="yir-note">Rows that are submitted or reviewed are locked and cannot be changed.</div>
+                </template>
+
+                <template lwc:if={showSubmit}>
+                    <div class="yir-footer">
+                        <button type="button" class="yir-btn yir-btn_primary" disabled={saveDisabled} onclick={handleSave}>
+                            <span>Submit</span>
+                        </button>
+                    </div>
+                </template>
+            </template>
+        </template>
+    </div>
+</template>

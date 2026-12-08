@@ -1,0 +1,102 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-date-title"
+        class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
+        <div class="slds-modal__container vd-modal">
+            <header class="vd-header">
+                <div class="vd-header__icon">
+                    <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
+                </div>
+                <h2 id="sra-date-title" class="vd-header__title slds-truncate">{title}</h2>
+                <div class="vd-header__art" aria-hidden="true"></div>
+            </header>
+            <div class="slds-modal__content vd-body">
+                <div class="vd-grid">
+                    <div class="vd-field">
+                        <span class="vd-label">Active Grant<span class="vd-req">*</span></span>
+                        <div class="vd-input">{proposalDisplay}</div>
+                    </div>
+                    <div class="vd-field">
+                        <span class="vd-label">Request Type<span class="vd-req">*</span></span>
+                        <div class="vd-input">{typeDisplay}</div>
+                    </div>
+                </div>
+
+                <template lwc:if={isDateChange}>
+                    <div class="vd-grid">
+                        <div class="vd-field">
+                            <span class="vd-label">Old Start Date</span>
+                            <div class="vd-input vd-input_date">{startDate}</div>
+                        </div>
+                        <div class="vd-field">
+                            <span class="vd-label">Old End Date</span>
+                            <div class="vd-input vd-input_date">{endDate}</div>
+                        </div>
+                        <div class="vd-field">
+                            <span class="vd-label">New Start Date</span>
+                            <div class="vd-input vd-input_date">{newStartDate}</div>
+                        </div>
+                        <div class="vd-field">
+                            <span class="vd-label">New End Date</span>
+                            <div class="vd-input vd-input_date">{newEndDate}</div>
+                        </div>
+                    </div>
+                    <div class="vd-field">
+                        <span class="vd-label">Service Request Status</span>
+                        <div class="vd-input">{statusDisplay}</div>
+                    </div>
+                </template>
+
+                <template lwc:if={showLeaveFields}>
+                    <div class="vd-grid">
+                        <div class="vd-field">
+                            <span class="vd-label">From<span class="vd-req">*</span></span>
+                            <div class="vd-input vd-input_date">{fromDate}</div>
+                        </div>
+                        <div class="vd-field">
+                            <span class="vd-label">To<span class="vd-req">*</span></span>
+                            <div class="vd-input vd-input_date">{toDate}</div>
+                        </div>
+                    </div>
+                </template>
+
+                <template lwc:if={hasDocuments}>
+                    <div class="vd-field">
+                        <span class="vd-label">Upload approval from Host Institution<span class="vd-req">*</span></span>
+                        <template for:each={documents} for:item="doc">
+                            <div key={doc.id} class="vd-doc">
+                                <div class="vd-doc__icon">
+                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                </div>
+                                <div class="vd-doc__text">
+                                    <div class="vd-doc__name slds-truncate" title={doc.name}>{doc.name}</div>
+                                    <div class="vd-doc__meta">{doc.meta}</div>
+                                </div>
+                                <template lwc:if={doc.hasUrl}>
+                                    <a class="vd-doc__open" href={doc.url} target="_blank" rel="noopener noreferrer">
+                                        <span>Open</span>
+                                        <lightning-icon icon-name="utility:new_window" size="xx-small"></lightning-icon>
+                                    </a>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+                <template lwc:if={showLeaveFields}>
+                    <div class="vd-field">
+                        <span class="vd-label">Rejoin Date<span class="vd-req">*</span></span>
+                        <div class="vd-input vd-input_date">{rejoinDate}</div>
+                    </div>
+                    <div class="vd-field">
+                        <span class="vd-label">Justification for Extension</span>
+                        <div class="vd-input vd-input_area">{justification}</div>
+                    </div>
+                </template>
+            </div>
+            <footer class="vd-footer">
+                <button type="button" class="sra-btn sra-btn_cancel" onclick={handleClose}>Close</button>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim" onclick={handleClose}></div>
+</template>

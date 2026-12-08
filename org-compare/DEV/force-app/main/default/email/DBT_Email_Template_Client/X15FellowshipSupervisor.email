@@ -1,0 +1,55 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #e0e0e0;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px; max-width: 600px;">
+						<p>Dear {Fellowship Supervisor_Name},</p>
+
+						<p>You have been added as a Fellowship Supervisor on the following India Alliance Fellowship application:</p>
+
+						<div style="background-color: #fce8e8; border-left: 4px solid #d32f2f; padding: 16px 20px; margin: 20px 0;">
+						<p style="margin: 0 0 8px 0;"><strong>Applicant:</strong> {Applicant_Name}</p>
+
+						<p style="margin: 0 0 8px 0;"><strong>Pre-submission Reference:</strong> {pre-submission number}</p>
+
+						<p style="margin: 0 0 8px 0;"><strong>Scheme:</strong> {Scheme_Name}</p>
+
+						<p style="margin: 0;"><strong>Grant Title:</strong> {Grant Title}</p>
+						</div>
+
+						<p>Please complete the following steps if you agree to participate in the application.</p>
+
+						<div style="text-align: center; margin: 30px 0;"><a href="{Action_Link}" style="background-color: #8b1e3f; color: #ffffff; padding: 12px 28px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 15px;">Complete Your Section</a></div>
+
+						<p>The deadline for submission of the duly completed application to India Alliance, following signatory approval, is <strong>{date..} {Month..} {Year..}</strong> at <strong>02:00 PM IST</strong>.</p>
+
+						<p>Please note that failure to complete the above-mentioned steps before the deadline may render the application ineligible for submission. You are therefore requested to coordinate closely with the lead applicant to ensure timely submission of the application.</p>
+
+						<p>If you believe you&#39;ve received this by mistake, or have any questions, contact us/reply at <a href="mailto:grants@indiaalliance.org" style="color: #8b1e3f; font-weight: bold;">grants@indiaalliance.org</a>. A Grants Adviser will respond within three business days.</p>
+
+						<p style="margin-top: 30px;">Regards,<br />
+						<strong>Grants Team</strong><br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

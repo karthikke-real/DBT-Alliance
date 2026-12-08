@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expense_Category__c</fullName>
+    <label>Expense Category</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Salary &amp; Wages</fullName>
+                <default>false</default>
+                <label>Salary &amp; Wages</label>
+            </value>
+            <value>
+                <fullName>Stipend</fullName>
+                <default>false</default>
+                <label>Stipend</label>
+            </value>
+            <value>
+                <fullName>Instrument &amp; Equipments</fullName>
+                <default>false</default>
+                <label>Instrument &amp; Equipments</label>
+            </value>
+            <value>
+                <fullName>Domestic Travel</fullName>
+                <default>false</default>
+                <label>Domestic Travel</label>
+            </value>
+            <value>
+                <fullName>International Travel</fullName>
+                <default>false</default>
+                <label>International Travel</label>
+            </value>
+            <value>
+                <fullName>Lab Supplies</fullName>
+                <default>false</default>
+                <label>Lab Supplies</label>
+            </value>
+            <value>
+                <fullName>Chemicals &amp; Reagents</fullName>
+                <default>false</default>
+                <label>Chemicals &amp; Reagents</label>
+            </value>
+            <value>
+                <fullName>Conference Regsitration</fullName>
+                <default>false</default>
+                <label>Conference Regsitration</label>
+            </value>
+            <value>
+                <fullName>Workshop</fullName>
+                <default>false</default>
+                <label>Workshop</label>
+            </value>
+            <value>
+                <fullName>Books and publications</fullName>
+                <default>false</default>
+                <label>Books and publications</label>
+            </value>
+            <value>
+                <fullName>Software Licenses</fullName>
+                <default>false</default>
+                <label>Software Licenses</label>
+            </value>
+            <value>
+                <fullName>Office Supplies</fullName>
+                <default>false</default>
+                <label>Office Supplies</label>
+            </value>
+            <value>
+                <fullName>Others</fullName>
+                <default>false</default>
+                <label>Others</label>
+            </value>
+            <value>
+                <fullName>Consumables</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Consumables</label>
+            </value>
+            <value>
+                <fullName>Lab Machinery</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Lab Machinery</label>
+            </value>
+            <value>
+                <fullName>Travel</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>Travel</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

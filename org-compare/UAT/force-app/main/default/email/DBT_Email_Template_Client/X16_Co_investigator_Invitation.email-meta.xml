@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>16_Co-investigator Invitation</name>
+    <style>none</style>
+    <subject>YOU&apos;VE BEEN ADDED AS A CO-INVESTIGATOR</subject>
+    <textOnly>Dear {Co-Investigator_Name}, 
+
+You have been added as a Co-Investigator on the following India Alliance Fellowship application: 
+
+Applicant: {Lead Applicant_Name} 
+Pre-submission Reference: {pre-submission number} 
+Scheme: {Scheme_Name} 
+Grant Title: {Grant Title} 
+
+Please join as a co-applicant to review the proposed research and complete the sections required as a Co-Investigator: 
+{Action_Link} 
+
+If you&apos;re not able to access the section using the link above, please log in to the portal directly using this email address ({CoInvestigator_Email}). 
+
+If you believe you&apos;ve received this by mistake, or have any questions, contact us at grants@indiaalliance.org. 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

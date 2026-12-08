@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>36AwardActivated</name>
+    <style>none</style>
+    <subject>New Award Activation – Finance Setup Required – {Award_ID}</subject>
+    <textOnly>Dear Finance Team,
+
+A new award has been activated on the Grants Portal and requires finance setup, including disbursement scheduling and account configuration.
+
+Award ID: {Award_ID}
+Awardee: {Applicant_Name}
+Scheme: {Scheme_Name}
+Host institution: {Host_Institution}
+Award amount: {Award_Amount}
+Award duration: {Award_Duration}
+Activation date: {Activation_Date}
+
+Begin Finance Setup: {Portal_URL}
+
+All required documents from the awardee have been uploaded and are available on the portal. Please proceed with review and setting up the disbursement schedule and any related finance records.
+
+Regards,
+Grants Management System
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

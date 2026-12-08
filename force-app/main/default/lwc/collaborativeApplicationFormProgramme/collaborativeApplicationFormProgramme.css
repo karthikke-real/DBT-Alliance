@@ -1,0 +1,174 @@
+.cap-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cap-loading {
+    min-height: 120px;
+}
+
+.cap-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cap-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.cap-divider {
+    height: 1px;
+    margin: 12px 0 20px;
+    background: #cbd5e1;
+}
+
+.cap-field {
+    margin-bottom: 28px;
+}
+
+.cap-label {
+    display: block;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+}
+
+.cap-limit {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.cap-required {
+    color: #dc2626;
+}
+
+.cap-help {
+    margin: 12px 0;
+    font-size: 12px;
+    line-height: 18px;
+    color: #475569;
+}
+
+.cap-note {
+    margin: 12px 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cap-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 70px;
+    padding: 8px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+
+    font-size: 14px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.cap-input_rich {
+    min-height: 96px;
+}
+
+.cap-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+}
+
+.cap-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+.cap-table thead {
+    background: #b82348;
+    color: #ffffff;
+}
+
+.cap-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.cap-th-limit {
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.cap-col-type {
+    width: 11%;
+}
+
+.cap-col-name {
+    width: 14%;
+}
+
+.cap-col-role {
+    width: 33%;
+}
+
+.cap-col-link {
+    width: 31%;
+}
+
+.cap-col-hours {
+    width: 11%;
+}
+
+.cap-table td {
+    padding: 12px;
+    vertical-align: top;
+    border-top: 1px solid #e2e8f0;
+    font-size: 12px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.cap-type {
+    display: block;
+    padding: 4px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    background: #f8fafc;
+    text-align: center;
+    font-size: 12px;
+    color: #475569;
+}
+
+.cap-center {
+    text-align: center;
+}
+
+.cap-empty {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.cap-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

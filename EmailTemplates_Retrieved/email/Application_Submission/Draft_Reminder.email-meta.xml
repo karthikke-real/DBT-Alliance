@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Draft Reminder</name>
+    <style>none</style>
+    <subject>Reminder: Complete Your Application Before {Deadline_Date}</subject>
+    <textOnly>Dear Applicant,
+
+This is a friendly reminder that your application is currently saved as a draft on the India Alliance Grants Portal.
+
+Application Details:
+- Scheme Name: {!Yearly_Schemes__c.Scheme_Items__r.Name}
+- Application ID: {!Proposal__c.Name}
+- Submission Deadline: {!Proposal__c.Deadline_Date__c}
+
+To ensure your proposal is considered for review, please complete all required sections and submit your application prior to the deadline date. Unsubmitted draft applications will not be processed once the deadline passes.
+
+Please log in to the portal to review your application and submit it.
+
+Best regards,
+Grants Team
+DBT Wellcome Trust India Alliance
+
+--------------------------------------------------
+This is an automated notification sent from Salesforce. Please do not reply directly to this message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

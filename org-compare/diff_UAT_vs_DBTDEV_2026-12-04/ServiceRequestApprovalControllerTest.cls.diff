@@ -1,0 +1,54 @@
+﻿diff --git "a/C:\\Users\\KarthikKE\\New folder\\DBT Alliance\\org-compare\\UAT_2026-12-04\\classes\\ServiceRequestApprovalControllerTest.cls" "b/force-app\\main\\default\\classes\\ServiceRequestApprovalControllerTest.cls"
+index 4d049f6..4d6ebbb 100644
+--- "a/C:\\Users\\KarthikKE\\New folder\\DBT Alliance\\org-compare\\UAT_2026-12-04\\classes\\ServiceRequestApprovalControllerTest.cls"	
++++ "b/force-app\\main\\default\\classes\\ServiceRequestApprovalControllerTest.cls"
+@@ -739,7 +739,8 @@ private class ServiceRequestApprovalControllerTest {
+ 
+     private static Id sponsorRequest(String changeRequest) {
+         WOHI_Collaboration__c collaboration = new WOHI_Collaboration__c(
+-            FirstName__c = 'A', Service_Request_Status__c = 'Change Request', WOHI_Status__c = 'Active', Change_Request__c = changeRequest
++            FirstName__c = 'A', Service_Request_Status__c = 'Change Request', WOHI_Status__c = 'Active', Change_Request__c = changeRequest,
++            Wohi_User_Document_Status__c = true
+         );
+         insert collaboration;
+         Service_Request__c sr = fetch();
+@@ -749,6 +750,39 @@ private class ServiceRequestApprovalControllerTest {
+         return sr.Id;
+     }
+ 
++    @isTest
++    static void decide_acceptSponsorWithoutWohiDocumentFails() {
++        Id srId = sponsorRequest('Replaced');
++        Id collaborationId = [SELECT WOHI_Collaboration__c FROM Service_Request__c WHERE Id = :srId].WOHI_Collaboration__c;
++        System.assertEquals(false, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++        update new WOHI_Collaboration__c(Id = collaborationId, Wohi_User_Document_Status__c = false);
++        System.assertEquals(true, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++
++        Boolean blocked = false;
++        try {
++            ServiceRequestApprovalController.decide(srId, 'Accept', null);
++        } catch (AuraHandledException e) {
++            blocked = true;
++        }
++        System.assert(blocked, 'Accept must be blocked until the WOHI submits the document');
++        System.assertNotEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++
++        // Reject does not need the document
++        ServiceRequestApprovalController.decide(srId, 'Reject', 'No');
++        System.assertEquals('Reject', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++    }
++
++    @isTest
++    static void decide_acceptDroppedSponsorDoesNotNeedWohiDocument() {
++        Id srId = sponsorRequest('Dropped');
++        Id collaborationId = [SELECT WOHI_Collaboration__c FROM Service_Request__c WHERE Id = :srId].WOHI_Collaboration__c;
++        update new WOHI_Collaboration__c(Id = collaborationId, Wohi_User_Document_Status__c = false);
++        System.assertEquals(false, ServiceRequestApprovalController.isWohiDocumentPending(srId));
++
++        ServiceRequestApprovalController.decide(srId, 'Accept', null);
++        System.assertEquals('Accept', [SELECT Status__c FROM Service_Request__c WHERE Id = :srId].Status__c);
++    }
++
+     @isTest
+     static void decide_acceptSponsorModificationMarksCollaborationAccepted() {
+         Id srId = sponsorRequest();

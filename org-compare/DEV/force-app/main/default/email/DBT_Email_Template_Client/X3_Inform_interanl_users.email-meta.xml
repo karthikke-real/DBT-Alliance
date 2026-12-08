@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>3_Inform interanl users</name>
+    <style>none</style>
+    <subject>SCHEME DEACTIVATED</subject>
+    <textOnly>Dear Team, 
+
+This is to inform you that the {Scheme_Name} has been deactivated on the Grants Management System and is no longer visible or open for new applications.
+
+Scheme Details:
+- Scheme: {Scheme_Name} 
+- Deactivated by: {Deactivated_By} 
+- Date deactivated: {Deactivation_Date} 
+- Reason: {Deactivation_Reason} 
+
+The team should stop referencing this scheme in ongoing communications. Applications already in progress will be handled as per standard operating procedure. 
+
+This is an automated, internal notification. No action is required unless you are directly responsible for applicant communication for this scheme. 
+
+Regards, 
+Grants Management System 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

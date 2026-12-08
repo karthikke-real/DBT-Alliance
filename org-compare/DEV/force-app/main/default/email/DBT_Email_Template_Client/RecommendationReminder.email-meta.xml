@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>18_Recommendation Reminder</name>
+    <style>none</style>
+    <subject>REMINDER: ACTION PENDING</subject>
+    <textOnly>Dear {Recipient_Name}, 
+
+This is a friendly reminder that your action as {Recipient_Role} is still pending on {Applicant_Name}&apos;s {Scheme_Name} application on the India Alliance Grants Portal. We would be grateful if you could complete this at your earliest convenience, so the application is not delayed. 
+
+Applicant: {Applicant_Name} 
+Pre-submission Reference: {pre-submission number} 
+Grant Title: {Grant Title} 
+Application submission Deadline: {Deadline date} 
+Days Remaining: {Days Remaining} 
+
+If you have already completed this action, please disregard this reminder. If you&apos;re unable to complete this or have any questions, please let us know at grants@indiaalliance.org as soon as possible so we can assist {Applicant_Name}. 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

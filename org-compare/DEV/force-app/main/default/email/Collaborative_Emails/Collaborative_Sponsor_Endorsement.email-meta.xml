@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Collaborative Sponsor Endorsement</name>
+    <style>none</style>
+    <subject>India Alliance - Sponsor endorsement: {{ProposalId}}</subject>
+    <textOnly>Dear {{FirstName}} {{LastName}},
+
+You have been invited as the institutional Sponsor at {{Organisation}} for proposal {{ProposalId}}, led by {{ApplicantName}}.
+
+Please review your sponsor details and upload the signed institutional endorsement document using your personal link. No portal registration or login is required.
+
+{{InvitationLink_HTML}}
+
+The endorsement is mandatory for completing Other Roles. The link is personal and valid for 30 days. Do not forward it. Ask your PI to resend it if it expires.
+
+Regards,
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

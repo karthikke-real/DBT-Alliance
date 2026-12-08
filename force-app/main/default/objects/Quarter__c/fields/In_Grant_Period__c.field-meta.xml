@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>In_Grant_Period__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>False for a quarter of the financial year that falls before the grant starts (it exists so every financial year has all four quarters, but it has no installment and cannot be reported against).</description>
+    <label>In Grant Period</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

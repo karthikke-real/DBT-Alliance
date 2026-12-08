@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Full_Payment_Paid__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Amount_Released__c)),
+    NOT(ISBLANK(Revised_Amount__c)),
+    Amount_Released__c = Revised_Amount__c
+)</formula>
+    <label>Full Payment Paid</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

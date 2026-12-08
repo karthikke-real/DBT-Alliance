@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Proposal Eligible For Post Interview</name>
+    <style>none</style>
+    <subject>You are Eligible for Post-Interview / Pre-Award – {{ProjectTitle}}</subject>
+    <textOnly>Dear {{ApplicantName}},
+
+We are pleased to inform you that your proposal has been marked Eligible for Post-Interview / Pre-Award.
+
+To proceed with the next steps, please log in using the link below.
+
+Login Link: {{LoginLink}}
+
+**Proposal Details**
+
+Proposal ID: {{ProposalId}}
+
+Project Title: {{ProjectTitle}}
+
+Scheme: {{SchemeName}}
+
+Thank you for your time and continued engagement with the DBT Alliance process.
+
+Regards,
+DBT Alliance Team
+
+---
+
+This is an automated email regarding your proposal. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>This email template is used for declined grants</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Grants Decline</name>
+    <style>none</style>
+    <subject>Grant Decline</subject>
+    <textOnly>Private and Confidential
+Dr. {!Grants__c.Lead_Principal_Investigator_Full_Name__c}
+{!Grants__c.designation__c}
+{!Grants__c.LP1_Institution__c}   E-mail: team.science@indiaalliance.org
+Tel: Hyd: +91 040 4018 9445
+New Del: +91 011 4100 8403
+Grant Ref: {!Grants__c.Reference_Number__c}
+{!TODAY()}
+
+
+
+Dear Dr {!Grants__c.Lead_Principal_Investigator_Full_Name__c}
+
+{!Grants__c.Title__c}
+
+Thank you and your team (DELETE \&apos;and your team\&apos; if not applicable) for interviewing with the DBT/ Wellcome Trust India Alliance’s Grants Funding Committee for a Team Science Grant OR Clinical/Public Health Research Centre Grant. As informed earlier, your application was not successful.
+
+The Committee assessed your application based on its own merit, assessments from reviewers, your interview with the Committee and in competition with other applications received in the cohort. Reviewers have identified both strengths and weaknesses of your proposal, which we hope you will find useful. These comments are being shared with you in the attached document.
+
+We are unable to discuss the shared reviewers’ comments or the Committee’s decision any further.
+
+Please be aware of our resubmission policy. As your proposal has been unsuccessful after the Funding Committee review, it cannot be re-submitted to the scheme. Please also note that you cannot re-apply to the scheme as the Lead Principal Investigator (LPI). However, you may apply as a Principal Investigator (PI) in any future round.
+
+
+We wish you success in your future endeavors.
+
+Yours sincerely,
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

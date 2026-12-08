@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>26CommitteeAssignment</name>
+    <style>none</style>
+    <subject>APPLICATIONS ASSIGNED FOR EVALUATION</subject>
+    <textOnly>Dear {Committee_Member_Name},
+
+As a member of the {Committee_Name}, you have been assigned {Number_Of_Applications} application(s) to evaluate ahead of the committee meeting. Please review each application and submit your evaluation on the portal before the deadline below.
+
+Committee: {Committee_Name}
+Applications assigned: {Number_Of_Applications}
+Evaluation deadline: {Evaluation_Deadline}
+
+View Assigned Applications: {Portal_URL}
+
+If you have a conflict of interest with any of the assigned applications, please flag it on the portal rather than evaluating that application. For any questions, contact us at grants@indiaalliance.org.
+
+Regards,
+{Sender’s name and designation}
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

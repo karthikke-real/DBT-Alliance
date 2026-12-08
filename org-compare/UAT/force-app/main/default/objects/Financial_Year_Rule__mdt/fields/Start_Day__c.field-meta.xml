@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Start_Day__c</fullName>
+    <description>The day of the month (1-31) a Financial Year starts on, within Start_Month__c. Example: 1 for a Financial Year that starts on the 1st.</description>
+    <externalId>false</externalId>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <inlineHelpText>Day of the month the Financial Year starts on (1-31).</inlineHelpText>
+    <label>Start Day</label>
+    <precision>2</precision>
+    <required>true</required>
+    <scale>0</scale>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

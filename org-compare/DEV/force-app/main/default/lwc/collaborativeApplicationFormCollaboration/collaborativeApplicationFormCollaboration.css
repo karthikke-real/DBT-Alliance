@@ -1,0 +1,209 @@
+.cac-card {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cac-loading {
+    min-height: 120px;
+}
+
+.cac-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cac-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #b91c1c;
+}
+
+.cac-rule {
+    margin: 16px 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+}
+
+.cac-required {
+    color: #dc2626;
+}
+
+.cac-q {
+    margin-bottom: 24px;
+}
+
+.cac-q-text {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.cac-seg-group {
+    display: inline-flex;
+    margin-top: 8px;
+    border: 1px solid #e2dcdd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cac-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3a3a3a;
+}
+
+.cac-seg_yes {
+    border-right: 1px solid #e2dcdd;
+}
+
+.cac-seg_on {
+    background: #9f1c3d;
+    color: #ffffff;
+}
+
+/* ---------------- collaborator cards ---------------- */
+
+.cac-contact {
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 1px solid #e2dcdd;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.cac-contact-title {
+    margin: 0 0 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.cac-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+}
+
+@media (max-width: 639px) {
+    .cac-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.cac-field-label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.cac-input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #ffffff;
+
+    font-size: 14px;
+    color: #1f2937;
+    word-break: break-word;
+}
+
+.cac-input_tall {
+    min-height: 110px;
+}
+
+.cac-input:empty::before {
+    content: '\2014';
+    color: #94a3b8;
+}
+
+.cac-narratives {
+    margin-top: 24px;
+}
+
+.cac-narrative {
+    margin-bottom: 24px;
+}
+
+.cac-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.cac-status {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cac-status_sent {
+    padding: 4px 12px;
+    border: 1px solid #86efac;
+    border-radius: 999px;
+    background: #f0fdf4;
+    font-size: 14px;
+    font-weight: 600;
+    color: #166534;
+}
+
+.cac-footer-note {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.cac-empty {
+    margin: 0;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.cac-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+/* View button - opens the collaborator's uploaded document */
+.cac-view-btn {
+    display: inline-block;
+    padding: 4px 16px;
+    border: 1px solid #86efac;
+    border-radius: 999px;
+    background: #f0fdf4;
+    font-size: 14px;
+    font-weight: 600;
+    color: #166534;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cac-view-btn:hover {
+    background: #dcfce7;
+}

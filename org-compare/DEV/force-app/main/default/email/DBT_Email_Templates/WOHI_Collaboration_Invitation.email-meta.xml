@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>WOHI Collaboration Invitation</name>
+    <style>none</style>
+    <subject>DBT Alliance – WOHI Collaboration: Complete Your Details</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been identified as a {{Type}} . To proceed, please confirm and complete your details using the secure link below.
+
+Applicant Name:   {{ConTitle}} {{ConFirstName}} {{ConLastName}}
+Reference Number:  {{ProposalId}}
+Grant Title:  {{SchemeName}}
+
+Complete Your Details
+
+If the button above does not work, copy and paste the following link into your browser:
+
+{{InvitationLink}}
+
+If you were not expecting this invitation, please contact our support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

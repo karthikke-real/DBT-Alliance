@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Nominee Invitation</name>
+    <style>none</style>
+    <subject>DBT Alliance – Nominee invitation: Complete Your Details.</subject>
+    <textOnly>DBT Alliance – Nominee Invitation: Complete Your Details
+
+Dear {{Title}} {{FirstName}} {{LastName}},
+
+You will be added as a Nominee for the proposal below. To proceed, please confirm and complete your details using the secure link below.
+
+Reference Number:  {{ProposalId}}
+Grant Title:  {{SchemeName}}
+Registered Email:  {{Email}}
+
+Complete Your Details
+
+If the button above does not work, copy and paste the following link into your browser:
+
+{{InvitationLink}}
+
+If you were not expecting this invitation, please contact our support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; margin: 0; padding: 20px; background-color: #f4f4f4;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 30px;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="border-bottom: 2px solid #0056b3; padding-bottom: 15px;">
+                            <h2 style="color: #0056b3; margin: 0; font-size: 20px;">DBT Wellcome Trust India Alliance</h2>
+                        </td>
+                    </tr>
+                    
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding-top: 20px; font-size: 14px;">
+                            <p>Dear User,</p>
+                            
+                            <p>Thank you for registering on the <strong>India Alliance Grants Portal</strong>. To complete your registration and secure your account, please verify your email address.</p>
+                            
+                            <!-- Action Button -->
+                            <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 25px 0;">
+                                <tr>
+                                    <td align="center" style="background-color: #0056b3; border-radius: 4px; padding: 12px 24px;">
+                                        <a href="{!Email_Verification_URL}" target="_blank" style="color: #ffffff; text-decoration: none; font-weight: bold; font-size: 14px; display: inline-block;">Verify Email Address</a>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                            <p>If the button above does not work, please copy and paste the following link into your web browser:</p>
+                            <p style="word-break: break-all; color: #0056b3;">{!Email_Verification_URL}</p>
+                            
+                            <p>If you did not initiate this request, please ignore this message or contact support.</p>
+                            
+                            <p style="margin-top: 25px;">
+                                Best regards,<br>
+                                <strong>Grants Team</strong><br>
+                                DBT Wellcome Trust India Alliance
+                            </p>
+                        </td>
+                    </tr>
+                    
+                    <!-- Footer -->
+                    <tr>
+                        <td style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #eeeeee; font-size: 12px; color: #777777; text-align: center;">
+                            <p style="margin: 0;">This is an automated notification sent from Salesforce. Please do not reply directly to this message.</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

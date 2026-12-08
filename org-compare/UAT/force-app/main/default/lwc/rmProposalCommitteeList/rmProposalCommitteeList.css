@@ -1,0 +1,289 @@
+:host {
+    display: block;
+}
+
+.pcl-container {
+    padding: 0;
+}
+
+/* Banner + table (either view: the committee list, or the Add Committee Members screen) live
+   in here, capped to the available height - the footer below is a plain sibling, outside this
+   box entirely, so it's always visible without scrolling to the end of a long list. */
+.pcl-scroll-area {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+}
+
+.pcl-scroll-area .pcl-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* ================================================================
+   BANNER
+   ================================================================ */
+
+.pcl-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 88px;
+    padding: 0 24px;
+    margin-bottom: 16px;
+
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.pcl-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.pcl-banner-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    border-radius: 0.5rem;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    position: relative;
+    z-index: 1;
+}
+
+.pcl-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.pcl-banner-text {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pcl-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 20px;
+}
+
+.pcl-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 16px;
+}
+
+.pcl-banner-art {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.pcl-banner-art lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ================================================================
+   ACTIONS
+   ================================================================ */
+
+.pcl-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding-top: 12px;
+    margin-top: 8px;
+
+    /* A plain sibling of .pcl-scroll-area, not part of it - a genuine "always visible" footer,
+       not a sticky overlay, so no row can ever scroll behind/underneath it. */
+    background: #ffffff;
+    box-shadow: 0 -4px 8px -4px rgba(0, 0, 0, 0.08);
+    border-top: 1px solid #e5e7eb;
+}
+
+.pcl-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+    --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.pcl-ghost-btn {
+    padding: 0.5rem 1.25rem;
+
+    border: 1px solid #d8dde3;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    cursor: pointer;
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.pcl-ghost-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Add view: only the table scrolls (header stays put), so Cancel / Save stay on screen. */
+.pcl-th_checkbox,
+.pcl-td_checkbox {
+    width: 60px;
+    text-align: center;
+}
+
+/* Committee members whose Status__c is Submitted */
+.pcl-row_submitted td {
+    background: #ecf8f0;
+}
+
+.pcl-row_submitted td:first-child {
+    box-shadow: inset 3px 0 0 #24a45d;
+}
+
+/* Reviewer_Response__c colour coding - Decline also disables the Committee Reviewer checkbox
+   (see reviewerCheckboxDisabled in the JS), so the row is both visually and functionally
+   "blocked" from being made a Reviewer. */
+.pcl-row_declined td {
+    background: #fdecea;
+}
+
+.pcl-row_declined td:first-child {
+    box-shadow: inset 3px 0 0 #c23934;
+}
+
+.pcl-row_accepted td {
+    background: #ecf8f0;
+}
+
+.pcl-row_accepted td:first-child {
+    box-shadow: inset 3px 0 0 #24a45d;
+}
+
+.pcl-row_conditional td {
+    background: #f4f6f9;
+}
+
+.pcl-row_conditional td:first-child {
+    box-shadow: inset 3px 0 0 #8a94a6;
+}
+
+.pcl-reviewer-cell {
+    white-space: normal;
+}
+
+.pcl-row_added td {
+    opacity: 0.6;
+}
+
+.pcl-added-badge {
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: #64748b;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+.pcl-add-btn,
+.pcl-save-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 0.5rem 1.25rem;
+
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #ffffff;
+
+    background: linear-gradient(120deg, #7a1a37 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.25);
+}
+
+.pcl-save-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.pcl-table-wrap {
+    overflow-x: auto;
+
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+}
+
+.pcl-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.pcl-table th {
+    background: #8b1e3f;
+    color: #ffffff;
+
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.pcl-table td {
+    padding: 0.55rem 0.9rem;
+    vertical-align: middle;
+
+    font-size: 0.8125rem;
+    color: #334155;
+    white-space: nowrap;
+
+    border-bottom: 1px solid #eef1f6;
+}
+
+.pcl-table tr:last-child td {
+    border-bottom: none;
+}
+
+.pcl-type-cell {
+    min-width: 160px;
+    white-space: normal;
+}

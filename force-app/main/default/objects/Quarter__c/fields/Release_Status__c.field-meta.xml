@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Release_Status__c</fullName>
+    <description>Paid / Partially Paid / In Progress / Overdue / Not Paid / No release due, from the scheduled and released amounts.</description>
+    <externalId>false</externalId>
+    <formula>IF(AND(BLANKVALUE(Scheduled_Release_Amount__c, 0) &gt; 0, Amount_Released__c &gt;= Scheduled_Release_Amount__c), &apos;Paid&apos;, IF(Amount_Released__c &gt; 0, &apos;Partially Paid&apos;, IF(Amount_In_Process__c &gt; 0, &apos;In Progress&apos;, IF(AND(BLANKVALUE(Scheduled_Release_Amount__c, 0) &gt; 0, Release_Due_Date__c &lt; TODAY()), &apos;Overdue&apos;, IF(BLANKVALUE(Scheduled_Release_Amount__c, 0) &gt; 0, &apos;Not Paid&apos;, &apos;No release due&apos;)))))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Release Status</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

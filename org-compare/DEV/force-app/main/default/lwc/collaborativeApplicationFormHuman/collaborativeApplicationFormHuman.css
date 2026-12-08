@@ -1,0 +1,330 @@
+.cah-card {
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    color: #0f172a;
+}
+
+.cah-loading {
+    min-height: 120px;
+}
+
+.cah-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cah-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #9f1c3d;
+}
+
+.cah-divider {
+    height: 1px;
+    margin: 16px 0;
+    background: #eee0e2;
+}
+
+.cah-required {
+    color: #9f1c3d;
+}
+
+.cah-note {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.cah-q {
+    margin-bottom: 24px;
+}
+
+.cah-q-text {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+/* ---------------- question 1 pills ---------------- */
+
+.cah-seg-group {
+    display: inline-flex;
+    border: 1px solid #e2dcdd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cah-seg {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3a3a3a;
+}
+
+.cah-seg_yes {
+    border-right: 1px solid #e2dcdd;
+}
+
+.cah-seg_on {
+    background: #9f1c3d;
+    color: #ffffff;
+}
+
+.cah-tick {
+    font-size: 13px;
+}
+
+/* ---------------- my project involves ---------------- */
+
+.cah-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 767px) {
+    .cah-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.cah-check,
+.cah-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 12px 16px;
+    border: 1px solid #e2dcdd;
+    border-radius: 8px;
+    background: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #2a2a2a;
+}
+
+.cah-check_on,
+.cah-radio_on {
+    border-color: #9f1c3d;
+}
+
+.cah-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    box-sizing: border-box;
+
+    border: 2px solid #c7c1c2;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #ffffff;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.cah-checkbox_on {
+    border-color: #9f1c3d;
+    background: #9f1c3d;
+}
+
+.cah-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+    box-sizing: border-box;
+
+    border: 2px solid #c7c1c2;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.cah-dot_on {
+    border-color: #9f1c3d;
+    box-shadow: inset 0 0 0 3px #ffffff;
+    background: #9f1c3d;
+}
+
+/* ---------------- blocks ---------------- */
+
+.cah-block {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #e8d9dc;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.cah-block-title {
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #9f1c3d;
+}
+
+.cah-field {
+    margin-bottom: 20px;
+}
+
+.cah-field:last-child {
+    margin-bottom: 0;
+}
+
+.cah-field_top {
+    margin-top: 20px;
+}
+
+.cah-field-label {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+.cah-bullet {
+    margin-right: 4px;
+}
+
+.cah-words {
+    color: #6b7280;
+}
+
+.cah-box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    border: 1px solid #e2dcdd;
+    border-radius: 8px;
+    background: #ffffff;
+
+    font-size: 14px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.cah-box:empty::before {
+    content: '\2014';
+    color: #94a3b8;
+}
+
+.cah-box_short {
+    width: 140px;
+    min-width: 140px;
+}
+
+.cah-age {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.cah-age-part {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cah-age-caption {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.cah-age-dash {
+    width: 18px;
+    height: 2px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    background: #9ca3af;
+}
+
+.cah-age-max {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cah-age-unit {
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.cah-pair {
+    display: flex;
+    gap: 16px;
+}
+
+.cah-radio_half {
+    flex: 1;
+    align-items: center;
+}
+
+/* ---------------- documents ---------------- */
+
+.cah-doc {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 12px;
+
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.cah-doc-name {
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #9f1c3d;
+}
+
+.cah-doc-view {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9f1c3d;
+    text-decoration: underline;
+}
+
+.cah-empty-note {
+    margin: 0;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.cah-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

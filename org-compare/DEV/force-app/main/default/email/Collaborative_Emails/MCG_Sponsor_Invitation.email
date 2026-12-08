@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MCG Sponsor Invitation</title></head>
+<body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#f4f4f4;">
+<tr><td align="center" style="padding:24px 12px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%;max-width:600px;background-color:#ffffff;border:1px solid #e0e0e0;border-collapse:separate;">
+<tr><td bgcolor="#8b1e3f" style="background-color:#8b1e3f;background-image:linear-gradient(135deg,#8b1e3f 0%,#5c1029 100%);padding:20px 32px;">
+<img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&amp;versionId=068C3000008gCOL&amp;operationContext=DELIVERY&amp;contentId=05TC300000ClaPJ&amp;page=0&amp;d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&amp;oid=00DC3000003J9sH&amp;dpt=null&amp;viewId=" width="200" style="display:block;width:200px;max-width:100%;height:auto;border:0;background-color:#ffffff;">
+</td></tr>
+<tr><td style="padding:32px;color:#252525;font-size:15px;line-height:1.65;font-family:Arial,Helvetica,sans-serif;">
+
+<p style="margin:0 0 18px;">Dear {{FirstName}} {{LastName}},</p>
+<p style="margin:0 0 18px;">You have been invited to act as a Sponsor for a grant proposal.</p>
+<p style="margin:22px 0;padding:16px 18px;background-color:#fce8ec;border-left:4px solid #b82348;color:#421428;"><strong>Proposal reference:</strong> {{ProposalId}}<br><strong>Invited email:</strong> {{Email}}</p>
+<p style="margin:0 0 18px;">Please open the Sponsor portal, register or sign in using the invited email address, and complete the Sponsor details and submission requested for this proposal.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0;"><tbody><tr><td style="background:#8b1e3f;border-radius:4px;"><a href="{{InvitationLink}}" style="display:inline-block;padding:13px 24px;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;line-height:20px;">Open Sponsor Portal</a></td></tr></tbody></table>
+<p style="margin:0 0 18px;">If the button does not work, copy this address into your browser:</p><p style="margin:0 0 18px;"><a href="{{InvitationLink}}" style="color:#8b1e3f;text-decoration:underline;word-break:break-all;overflow-wrap:anywhere;">{{InvitationLink}}</a></p>
+<p style="margin:0 0 18px;">If you were not expecting this invitation, please contact the Team Lead PI before proceeding.</p>
+<p style="margin:0 0 18px;">Best regards,<br><strong>India Alliance</strong></p>
+
+</td></tr>
+<tr><td style="background-color:#f7f7f7;border-top:1px solid #e8e8e8;padding:18px 32px;color:#707070;font-size:12px;line-height:1.5;font-family:Arial,Helvetica,sans-serif;">This is an automated message. Please do not reply directly to this email.</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

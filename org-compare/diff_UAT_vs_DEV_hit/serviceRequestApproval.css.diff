@@ -1,0 +1,190 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.css" "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.css"
+index c1d9f4d..b8b1832 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.css"
++++ "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.css"
+@@ -898,4 +898,184 @@ a.sra-doc-open {
+ 
+ .sra-btn_return-solid:hover:not(:disabled) {
+     background: #582684;
++}
++
++/* ---------- View Details popup: the portal's request form, read-only ---------- */
++.sra-small-modal.sra-details-modal {
++    max-width: 880px;
++}
++
++/* Header in the same maroon theme as the page banner */
++.sra-modal-header.sra-details-header {
++    position: relative;
++    display: flex;
++    align-items: center;
++    gap: 0.75rem;
++    padding: 1.125rem 1.5rem;
++    overflow: hidden;
++    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
++}
++
++.sra-details-header::after {
++    content: '';
++    position: absolute;
++    top: -2.5rem;
++    right: 1.5rem;
++    width: 7rem;
++    height: 7rem;
++    border-radius: 50%;
++    background: rgba(255, 255, 255, 0.12);
++    pointer-events: none;
++}
++
++.sra-details-header .sra-modal-title {
++    color: #ffffff;
++}
++
++.sra-details-modal .sra-modal-body {
++    padding-top: 1.25rem;
++}
++
++.sra-details-modal.sra-small-modal .slds-modal__content {
++    max-height: 70vh;
++}
++
++.sra-info-note {
++    display: flex;
++    align-items: center;
++    gap: 0.75rem;
++    padding: 0.875rem 1rem;
++    border: 1px solid #bfdbfe;
++    border-radius: 0.625rem;
++    background: #eff6ff;
++    font-size: 0.8125rem;
++    font-weight: 600;
++    color: #0f172a;
++}
++
++.sra-info-note lightning-icon {
++    flex-shrink: 0;
++    --slds-c-icon-color-foreground-default: #2563eb;
++}
++
++.sra-form-heading {
++    margin: 1.25rem 0 1rem;
++    padding-bottom: 0.75rem;
++    border-bottom: 1px solid #e2e8f0;
++    font-size: 0.9375rem;
++    font-weight: 700;
++    color: #0f172a;
++}
++
++/* Ethics declaration (read only) */
++.sra-declaration {
++    display: flex;
++    align-items: flex-start;
++    gap: 0.75rem;
++    padding: 1rem 0.875rem;
++    border: 1px solid #fecdd3;
++    border-radius: 0.625rem;
++    background: #fff1f2;
++    font-size: 0.8125rem;
++    line-height: 1.5;
++    color: #0f172a;
++}
++
++.sra-declaration p {
++    margin: 0;
++}
++
++.sra-declaration__check {
++    display: flex;
++    flex-shrink: 0;
++    align-items: center;
++    justify-content: center;
++    width: 1rem;
++    height: 1rem;
++    margin-top: 0.125rem;
++    border: 1px solid #8b1e3f;
++    border-radius: 0.1875rem;
++    background: #ffffff;
++}
++
++.sra-declaration__check[aria-checked='true'] {
++    background: #8b1e3f;
++}
++
++.sra-declaration__check lightning-icon {
++    --slds-c-icon-color-foreground-default: #ffffff;
++    line-height: 1;
++}
++
++.sra-form-grid {
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    gap: 1rem 1.125rem;
++}
++
++.sra-form-block {
++    margin-top: 1.25rem;
++}
++
++.sra-form-label {
++    margin-bottom: 0.375rem;
++    font-size: 0.8125rem;
++    color: #0f172a;
++}
++
++.sra-required {
++    color: #c8102e;
++}
++
++.sra-form-box {
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 8px;
++    min-height: 2.25rem;
++    padding: 0.4rem 0.75rem;
++    border: 1px solid #cbd5e1;
++    border-radius: 0.5rem;
++    background: #ffffff;
++    font-size: 0.8125rem;
++    color: #334155;
++}
++
++.sra-form-divider {
++    margin: 1.125rem 0;
++    border-top: 1px solid #e2e8f0;
++}
++
++.sra-upload-box {
++    padding: 0.75rem 1rem;
++    border: 1px dashed #cbd5e1;
++    border-radius: 0.75rem;
++    background: #f8fafc;
++}
++
++.sra-upload-empty {
++    padding: 1rem 0;
++    text-align: center;
++    font-size: 0.8125rem;
++    color: #64748b;
++}
++
++.sra-form-textarea {
++    min-height: 6rem;
++    padding: 0.75rem;
++    border: 1px solid #cbd5e1;
++    border-radius: 0.5rem;
++    font-size: 0.8125rem;
++    color: #334155;
++    overflow-wrap: anywhere;
++}
++
++@media (max-width: 768px) {
++    .sra-small-modal.sra-details-modal {
++        max-width: 100%;
++    }
++
++    .sra-form-grid {
++        grid-template-columns: 1fr;
++    }
+ }
+\ No newline at end of file

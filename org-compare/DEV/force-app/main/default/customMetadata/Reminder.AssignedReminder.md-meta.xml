@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>AssignedReminder</label>
+    <protected>false</protected>
+    <values>
+        <field>Active__c</field>
+        <value xsi:type="xsd:boolean">true</value>
+    </values>
+    <values>
+        <field>EmailTemplate__c</field>
+        <value xsi:type="xsd:string">Tentative_Email_Reminder</value>
+    </values>
+    <values>
+        <field>FieldValue__c</field>
+        <value xsi:type="xsd:string">Assigned</value>
+    </values>
+    <values>
+        <field>FirstReminderGap__c</field>
+        <value xsi:type="xsd:double">3.0</value>
+    </values>
+    <values>
+        <field>ObjectName__c</field>
+        <value xsi:type="xsd:string">Reviewer_Mapping__c</value>
+    </values>
+    <values>
+        <field>RegularReminderDaysGap__c</field>
+        <value xsi:type="xsd:double">5.0</value>
+    </values>
+    <values>
+        <field>ReminderCount__c</field>
+        <value xsi:type="xsd:double">4.0</value>
+    </values>
+</CustomMetadata>

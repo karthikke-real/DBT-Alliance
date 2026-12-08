@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Unspent_Amount__c</fullName>
+    <description>Amount Released minus Spent Amount for this quarter.</description>
+    <formula>BLANKVALUE(Amount_Released__c, 0) - BLANKVALUE(Spent_Amount__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>BLANKVALUE(Amount_Released__c, 0) - BLANKVALUE(Spent_Amount__c, 0)</inlineHelpText>
+    <label>Unspent Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

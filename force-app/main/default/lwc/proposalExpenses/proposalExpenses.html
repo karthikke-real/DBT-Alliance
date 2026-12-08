@@ -1,0 +1,118 @@
+<template>
+    <div class="pe-page">
+
+        <!-- BANNER (same pattern as the Installments popup); the close button sits inside it -->
+        <div class="pe-banner">
+            <div class="pe-banner-icon">
+                <lightning-icon icon-name="utility:moneybag" alternative-text="Expenses" size="small"></lightning-icon>
+            </div>
+            <div class="pe-banner-text">
+                <div class="pe-banner-title">Expenses</div>
+                <div class="pe-banner-subtitle">{subtitle}</div>
+            </div>
+            <button type="button" class="pe-banner-close" title="Close" aria-label="Close" onclick={handleClose}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="pe-loading">
+                <lightning-spinner alternative-text="Loading expenses" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="pe-error">{error}</div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="pe-empty">
+                <div class="pe-empty-title">No quarter to show yet</div>
+                <div class="pe-empty-text">This proposal has no quarter that is inside the grant period and has already started.</div>
+            </div>
+        </template>
+
+        <template lwc:if={showContent}>
+            <!-- QUARTER PICKER + REPORT STAGE -->
+            <div class="pe-toolbar">
+                <label class="pe-select-label" for="quarter">Quarter</label>
+                <select id="quarter" class="pe-select" onchange={handleQuarterChange}>
+                    <template for:each={quarterOptions} for:item="option">
+                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                    </template>
+                </select>
+                <span class="pe-stage-label">Report</span>
+                <span class={stageClass}><span class="pe-dot"></span>{stageLabel}</span>
+                <button type="button" class="pe-refresh" title="Refresh" onclick={handleRefresh}>
+                    <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                </button>
+            </div>
+
+            <!-- SUMMARY OF THE QUARTER -->
+            <div class="pe-summary">
+                <template for:each={summaryCards} for:item="card">
+                    <div key={card.key} class="pe-card">
+                        <div class="pe-card-label">{card.label}</div>
+                        <div class="pe-card-value">{card.value}</div>
+                    </div>
+                </template>
+            </div>
+
+            <!-- EXPENSES -->
+            <div class="pe-table-wrap">
+                <template lwc:if={isLoadingRows}>
+                    <div class="pe-loading pe-loading_inline">
+                        <lightning-spinner alternative-text="Loading expenses" size="small"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:if={hasRows}>
+                    <table class="pe-table">
+                        <thead>
+                            <tr>
+                                <th class="pe-th">Expense</th>
+                                <th class="pe-th">Budget head</th>
+                                <th class="pe-th">Category</th>
+                                <th class="pe-th">Expense date</th>
+                                <th class="pe-th pe-th_right">Amount (INR)</th>
+                                <th class="pe-th">Vendor</th>
+                                <th class="pe-th">Invoice</th>
+                                <th class="pe-th">Payment mode</th>
+                                <th class="pe-th">Paid by</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={displayRows} for:item="row">
+                                <tr key={row.id} class="pe-tr">
+                                    <td class="pe-td pe-td_strong">{row.name}</td>
+                                    <td class="pe-td">{row.headLabel}</td>
+                                    <td class="pe-td">{row.categoryLabel}</td>
+                                    <td class="pe-td">{row.dateLabel}</td>
+                                    <td class="pe-td pe-td_right">{row.amountLabel}</td>
+                                    <td class="pe-td">{row.vendorLabel}</td>
+                                    <td class="pe-td">{row.invoiceLabel}</td>
+                                    <td class="pe-td">{row.modeLabel}</td>
+                                    <td class="pe-td">{row.paidByLabel}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <tfoot>
+                            <tr class="pe-total">
+                                <td class="pe-td pe-td_strong" colspan="4">Total · {countLabel}</td>
+                                <td class="pe-td pe-td_right pe-td_strong">{totalLabel}</td>
+                                <td class="pe-td" colspan="4"></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </template>
+                <template lwc:else>
+                    <div class="pe-empty pe-empty_inline">
+                        <div class="pe-empty-title">No expenses reported for this quarter</div>
+                        <div class="pe-empty-text">The applicant has not added any expense to this quarter yet.</div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </div>
+</template>

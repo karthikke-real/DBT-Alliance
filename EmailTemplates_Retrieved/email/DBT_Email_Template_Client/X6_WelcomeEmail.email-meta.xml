@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>6_WelcomeEmail</name>
+    <style>none</style>
+    <subject>Welcome</subject>
+    <textOnly>Dear {{Applicant_Name}},
+
+Welcome to the India Alliance Grants Portal!
+
+Your account is verified and ready to use. Here&apos;s how to get started:
+
+Log in with your registered email address ({{Applicant_Email}}) and the password you created.
+Complete your applicant profile.
+
+Yours sincerely,
+
+Grants Administrator
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

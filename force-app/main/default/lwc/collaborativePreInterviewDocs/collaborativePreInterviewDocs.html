@@ -1,0 +1,170 @@
+<template>
+    <div class="cpi-container">
+        <div class="cpi-banner">
+            <div class="cpi-banner-icon">
+                <lightning-icon icon-name="utility:knowledge_base" size="small"></lightning-icon>
+            </div>
+            <div class="cpi-banner-body">
+                <div class="cpi-banner-title">Pre-Interview Details</div>
+                <div class="cpi-banner-subtitle">Host institution documents, plus the publications, patents and grants of each applicant.</div>
+            </div>
+        </div>
+
+        <!-- Host Institution documents: Proposal > Applicant Host Association > Host > Account Documents.
+             Custom collapsible section (not lightning-accordion) so the host name + Verified badge can
+             share the same header line as the title. -->
+        <template lwc:if={hasAccountDocs}>
+            <div class="cpi-accordion cpi-host-accordion">
+                <div class="cpi-accordion-section cpi-host-section">
+                    <button type="button" class="cpi-host-header" onclick={toggleHostSection} aria-expanded={hostSectionExpanded}>
+                        <lightning-icon icon-name={hostToggleIconName} size="xx-small" class="cpi-host-header-icon"></lightning-icon>
+                        <span class="cpi-host-header-title">{hostSectionLabel}</span>
+                        <span class="cpi-host-header-spacer"></span>
+                        <template lwc:if={showHostAccountName}>
+                            <span class="cpi-host-name">{hostAccountName}</span>
+                            <template lwc:if={hostNotForProfit}>
+                                <span class="cpi-pill cpi-pill_verified">Verified</span>
+                            </template>
+                        </template>
+                    </button>
+                    <template lwc:if={hostSectionExpanded}>
+                    <div class="cpi-scroll">
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer cpi-table">
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col" class="cpi-th">Document</th>
+                                    <th scope="col" class="cpi-th">File Name</th>
+                                    <th scope="col" class="cpi-th">Status</th>
+                                    <th scope="col" class="cpi-th cpi-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={accountDocs} for:item="doc">
+                                    <tr key={doc.id}>
+                                        <td class="cpi-td">{doc.name}</td>
+                                        <td class="cpi-td">{doc.fileNameLabel}</td>
+                                        <td class="cpi-td">
+                                            <span class={doc.statusClass}>{doc.statusLabel}</span>
+                                            <template lwc:if={doc.reasonText}>
+                                                <div class="cpi-reason-inline">{doc.reasonText}</div>
+                                            </template>
+                                        </td>
+                                        <td class="cpi-td cpi-actions">
+                                            <div class="cpi-action-row">
+                                                <template lwc:if={doc.viewEnabled}>
+                                                    <a href={doc.url} target="_blank" rel="noopener noreferrer" class="cpi-action-btn cpi-action-btn_view">View</a>
+                                                </template>
+                                                <template lwc:else>
+                                                    <button type="button" class="cpi-action-btn cpi-action-btn_view" disabled title={doc.viewTitle}>View</button>
+                                                </template>
+                                                <button type="button" class="cpi-action-btn cpi-action-btn_approve" data-id={doc.id}
+                                                    disabled={doc.approveDisabled} onclick={handleApproveDoc}>Approve</button>
+                                                <button type="button" class="cpi-action-btn cpi-action-btn_resubmit" data-id={doc.id}
+                                                    disabled={doc.resubmitDisabled} onclick={handleResubmitDoc}>{doc.resubmitLabel}</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <template lwc:if={doc.isEditing}>
+                                        <tr key={doc.editKey}>
+                                            <td colspan="4" class="cpi-td cpi-editor">
+                                                <lightning-textarea label="Reason for re-submission" placeholder="Tell the applicant what needs to be corrected"
+                                                    required maxlength="2000" value={draftReason} onchange={handleDraftChange}></lightning-textarea>
+                                                <template lwc:if={draftError}>
+                                                    <div class="cpi-error">{draftError}</div>
+                                                </template>
+                                                <div class="cpi-footer">
+                                                    <button type="button" class="cpi-action-btn cpi-action-btn_secondary" onclick={handleCancelDraft}>Cancel</button>
+                                                    <button type="button" class="cpi-action-btn cpi-action-btn_resubmit" data-id={doc.id} onclick={handleSaveDraft}>Add Re-Submit</button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    </template>
+                </div>
+            </div>
+            <div class="cpi-host-nfp-row">
+                <button type="button" class="cpi-action-btn cpi-action-btn_notify" disabled={notifyDisabled} onclick={handleNotifyApplicant}>{notifyLabel}</button>
+                <button type="button" class="cpi-action-btn cpi-action-btn_brand" disabled={isMakeHostNfpDisabled} onclick={handleMakeHostNfp}>Make Host as NFP</button>
+            </div>
+        </template>
+        <template lwc:if={isLoading}>
+            <div class="cpi-loading">
+                <lightning-spinner alternative-text="Loading details" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="cpi-error">{error}</div>
+        </template>
+        <template lwc:elseif={hasApplicants}>
+            <!-- one tab per applicant; only the opened applicant's tables are shown -->
+            <lightning-tabset>
+                <template for:each={applicants} for:item="applicant">
+                    <lightning-tab key={applicant.key} label={applicant.tabLabel} value={applicant.key}>
+                        <template lwc:if={applicant.hasTables}>
+                            <lightning-accordion allow-multiple-sections-open active-section-name={applicant.activeSectionNames} class="cpi-accordion">
+                                <template for:each={applicant.tables} for:item="table">
+                                    <lightning-accordion-section key={table.key} name={table.key} label={table.title} class="cpi-accordion-section">
+                                        <div class="cpi-scroll">
+                                            <table class="slds-table slds-table_bordered slds-table_cell-buffer cpi-table">
+                                                <thead>
+                                                    <tr class="slds-line-height_reset">
+                                                        <template for:each={table.columns} for:item="column">
+                                                            <th key={column.key} scope="col" class="cpi-th">{column.label}</th>
+                                                        </template>
+                                                        <th scope="col" class="cpi-th cpi-added">Added at Pre-Interview</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={table.rows} for:item="row">
+                                                        <tr key={row.key}>
+                                                            <template for:each={row.cells} for:item="cell">
+                                                                <td key={cell.key} class="cpi-td">
+                                                                    <template lwc:if={cell.isLink}>
+                                                                        <a href={row.url} target="_blank" rel="noopener noreferrer" class="cpi-link">{cell.value}</a>
+                                                                    </template>
+                                                                    <template lwc:elseif={cell.isRichText}>
+                                                                        <lightning-formatted-rich-text value={cell.value}></lightning-formatted-rich-text>
+                                                                    </template>
+                                                                    <template lwc:else>{cell.value}</template>
+                                                                </td>
+                                                            </template>
+                                                            <td class="cpi-td cpi-added">
+                                                                <lightning-input type="checkbox" variant="label-hidden" label="Added at Pre-Interview"
+                                                                    checked={row.added} disabled></lightning-input>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </lightning-accordion-section>
+                                </template>
+                            </lightning-accordion>
+                        </template>
+                        <template lwc:else>
+                            <p class="cpi-empty">No publications, patents or grants added.</p>
+                        </template>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+        <template lwc:else>
+            <p class="cpi-empty">No applicants found for this proposal.</p>
+        </template>
+
+        <div class="cpi-footer">
+            <template lwc:if={showVerificationButtons}>
+                <button type="button" class="cpi-action-btn cpi-action-btn_return" disabled={isVerifying} onclick={handleReturn}>Return</button>
+                <button type="button" class="cpi-action-btn cpi-action-btn_verified" disabled={isVerifying} onclick={handleVerified}>Verified</button>
+            </template>
+            <template lwc:else>
+                <button type="button" class="cpi-action-btn cpi-action-btn_brand" disabled={isMoveToPreAwardDisabled} onclick={handleMoveToPreAward}>Eligible for Pre-Award</button>
+            </template>
+            <button type="button" class="cpi-action-btn cpi-action-btn_close" onclick={handleClose}>Close</button>
+        </div>
+    </div>
+</template>

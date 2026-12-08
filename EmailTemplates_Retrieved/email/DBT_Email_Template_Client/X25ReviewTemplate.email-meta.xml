@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>25ReviewTemplate</name>
+    <style>none</style>
+    <subject>PLEASE CONFIRM YOUR REVIEW STATUS</subject>
+    <textOnly>Dear {Reviewer_Name},
+
+We noted your response as tentative to review the application below. As we have only little time in hand to confirm the reviews, we would appreciate it if you could confirm your decision on reviewing this application. We are really hoping that you would agree. We are waiting for your decision so we can plan accordingly.
+
+Application ID: {Application_ID}
+Scheme: {Scheme_Name}
+Review deadline: {Review_Deadline}
+Current status: Tentative
+
+Confirm I&apos;ll Review: {Confirm_Review_URL}
+I Can&apos;t Complete This: {Decline_Review_URL}
+
+If you are pre-occupied and cannot review this, we will appreciate suggestions about other reviewers.
+
+Kindly respond to this request by {Response_Deadline}. For any questions/queries contact us at grants@indiaalliance.org.
+
+Regards,
+{Senders name and designation}
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

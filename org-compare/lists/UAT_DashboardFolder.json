@@ -1,0 +1,71 @@
+﻿{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "dashboards/Service_Dashboards",
+      "fullName": "Service_Dashboards",
+      "id": "00l2v000003EJu1AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "dashboards/Sales_and_Marketing_Dashboards",
+      "fullName": "Sales_and_Marketing_Dashboards",
+      "id": "00l2v000003EJu6AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-05T08:43:56.000Z",
+      "fileName": "dashboards/IA",
+      "fullName": "IA",
+      "id": "00l2u000000gmy6AAA",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-05T08:43:56.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-06T03:08:21.000Z",
+      "fileName": "dashboards/Salesforce_Adoption_Dashboards",
+      "fullName": "Salesforce_Adoption_Dashboards",
+      "id": "00l2u000000gmyCAAQ",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-06T03:08:21.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    },
+    {
+      "createdById": "005HF000005x1dQYAQ",
+      "createdByName": "saurabh girhe",
+      "createdDate": "2026-10-05T13:28:01.000Z",
+      "fileName": "dashboards/DBTReportsDashboard",
+      "fullName": "DBTReportsDashboard",
+      "id": "00lHF000001bZuHYAU",
+      "lastModifiedById": "005HF000005x1dQYAQ",
+      "lastModifiedByName": "saurabh girhe",
+      "lastModifiedDate": "2026-10-05T13:28:01.000Z",
+      "manageableState": "unmanaged",
+      "type": "DashboardFolder"
+    }
+  ],
+  "warnings": []
+}

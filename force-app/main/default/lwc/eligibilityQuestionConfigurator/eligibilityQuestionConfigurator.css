@@ -1,0 +1,41 @@
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.editor {
+    border-top: 1px solid #d8dde6;
+    padding-top: 1rem;
+}
+
+.error {
+    color: #ba0517;
+}
+
+.loading {
+    position: relative;
+    min-height: 4rem;
+}
+
+.table-container {
+    max-height: 30rem;
+    overflow: auto;
+}
+
+.table-disabled {
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+    .field-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,7 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"CorsWhitelistOrigin","http_localhost_5175","Only in DEV","0","0",""
+"CorsWhitelistOrigin","https_dbt","Different","1","1","[corsWhitelistOrigins/https_dbt.corsWhitelistOrigin-meta.xml] DEV+1/UAT+1 UAT: <urlPattern>https://ia-scheme-management-testing.web.app</urlPattern>DEV: <urlPattern>https://dbt-react-d198b.web.app</urlPattern>"
+"CorsWhitelistOrigin","https_ia_scheme_management_dev_firebaseapp_com","Only in DEV","0","0",""
+"CorsWhitelistOrigin","https_ia_scheme_management_dev_web_app","Only in DEV","0","0",""
+"CorsWhitelistOrigin","https_ia_scheme_management_stagging_firebaseapp_com","Only in DEV","0","0",""
+"CorsWhitelistOrigin","https_ia_scheme_management_stagging_web_app","Different","1","1","[corsWhitelistOrigins/https_ia_scheme_management_stagging_web_app.corsWhitelistOrigin-meta.xml] DEV+1/UAT+1 UAT: <urlPattern>https://ia-scheme-management-testing.firebaseapp.com</urlPattern>DEV: <urlPattern>https://ia-scheme-management-stagging.web.app</urlPattern>"

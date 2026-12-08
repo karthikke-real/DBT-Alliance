@@ -1,0 +1,88 @@
+.ccn-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.ccn-loading {
+    min-height: 120px;
+}
+
+.ccn-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.ccn-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.ccn-divider {
+    height: 1px;
+    margin: 12px 0 20px;
+    background: #cbd5e1;
+}
+
+.ccn-field {
+    margin-bottom: 28px;
+}
+
+.ccn-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ccn-limit {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.ccn-help {
+    margin: 12px 0;
+    font-size: 12px;
+    line-height: 17px;
+    color: #475569;
+}
+
+.ccn-box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100px;
+    margin-top: 12px;
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+
+    font-size: 14px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.ccn-help + .ccn-box {
+    margin-top: 0;
+}
+
+.ccn-box_tall {
+    min-height: 160px;
+}
+
+.ccn-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

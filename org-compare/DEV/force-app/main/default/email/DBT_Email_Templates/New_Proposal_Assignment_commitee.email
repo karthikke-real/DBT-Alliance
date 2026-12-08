@@ -1,0 +1,133 @@
+<html>
+<body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Arial, Helvetica, sans-serif;">
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+       style="background-color:#f4f4f4;padding:24px 0;">
+<tr>
+<td align="center">
+
+<table role="presentation" width="600" cellpadding="0" cellspacing="0"
+       style="background-color:#ffffff;border:1px solid #e0e0e0;">
+
+<!-- HEADER -->
+<tr>
+<td style="background:linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%);
+           background-color:#8b1e3f;padding:20px 32px;">
+
+<img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" />
+
+</td>
+</tr>
+
+<!-- BODY -->
+<tr>
+<td style="padding:32px;color:#333333;font-size:14px;line-height:1.6;">
+
+<p style="margin-top:0;">
+Dear {!Committee_Member__c.First_Name__c}
+{!Committee_Member__c.Last_Name__c},
+</p>
+
+{!Reviewer_Assignment_Notice__c}
+
+<p>
+A proposal has been assigned to you for review under the following scheme.
+Please review the proposal details below and proceed with the review using the secure portal.
+</p>
+
+<!-- PROPOSAL DETAILS -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+       style="border-collapse:collapse;margin:20px 0;
+              background-color:#fafafa;border:1px solid #e5e5e5;">
+
+<tr>
+<td style="padding:12px 16px;color:#666666;font-weight:bold;
+           width:38%;border-bottom:1px solid #e5e5e5;">
+Proposal ID
+</td>
+
+<td style="padding:12px 16px;color:#333333;
+           border-bottom:1px solid #e5e5e5;">
+{!Proposal_Committee__c.Proposal_ID_Text__c}
+</td>
+</tr>
+
+<tr>
+<td style="padding:12px 16px;color:#666666;font-weight:bold;">
+Scheme
+</td>
+
+<td style="padding:12px 16px;color:#333333;">
+{!Proposal_Committee__c.Scheme_Name__c}
+</td>
+</tr>
+
+</table>
+
+<p>
+Please click the button below to access the committee portal and proceed with the assigned proposal.
+</p>
+
+<!-- CTA BUTTON -->
+<table role="presentation" cellpadding="0" cellspacing="0"
+       style="margin:24px 0;">
+
+<tr>
+<td align="center"
+    style="border-radius:4px;
+           background:linear-gradient(135deg, #8b1e3f 0%, #741832 100%);
+           background-color:#8b1e3f;">
+
+<a href="{!Reviewer_Portal_URL__c}"
+   target="_blank"
+   style="display:inline-block;padding:12px 28px;
+          color:#ffffff;font-size:14px;font-weight:bold;
+          text-decoration:none;">
+
+Access Committee Portal
+
+</a>
+
+</td>
+</tr>
+
+</table>
+
+<p>
+If the button above does not work, copy and paste the following link into your browser:
+</p>
+
+<p style="word-break:break-all;color:#8b1e3f;">
+{!Reviewer_Portal_URL__c}
+</p>
+
+<p>
+If you have any questions regarding this assignment, please contact the DBT India Alliance team.
+</p>
+
+<p style="margin-bottom:0;">
+Regards,<br/>
+<strong>DBT India Alliance Team</strong>
+</p>
+
+</td>
+</tr>
+
+<!-- FOOTER -->
+<tr>
+<td style="background-color:#f0f0f0;padding:16px 32px;
+           color:#999999;font-size:11px;">
+
+This is an automated message. Please do not reply directly to this email.
+
+</td>
+</tr>
+
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>

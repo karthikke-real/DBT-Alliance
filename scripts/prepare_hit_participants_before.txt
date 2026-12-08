@@ -1,0 +1,8 @@
+Before-state of PPA Status__c changed in DBTDEV on 2026-12-04 16:14 by scripts/prepare_hit_participants.apex
+(PPA Id | status before | status after). To undo: set Status__c back to the "before" value.
+a1NC3000000HL1dMAG | Inactive | Active   | 00521 Supervisor Raman [Global Care Network]
+a1NC3000000Iw5ZMAS | Inactive | Active   | 00521 Sponsor Dhiraj Test [Global Care Network]
+a1NC3000000J4UXMA0 | Active   | Inactive | 00521 Sponsor Anita Rao [IBM] (added at SR)
+a1NC3000000JQV3MAO | Active   | Inactive | 00855 Supervisor Rahul test3 [IBM] (added at SR)
+a1NC3000000JSwfMAG | Active   | Inactive | 00855 Sponsor Ankit Sponsor 2 [IBM] (added at SR)
+a1NC3000000JSwgMAG | Active   | Inactive | 00855 Supervisor Devgan suresh [IBM] (added at SR)

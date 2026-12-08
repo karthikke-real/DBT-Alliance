@@ -1,0 +1,417 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js" "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+index 5b9fe3a..2836478 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
++++ "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.js"
+@@ -5,11 +5,13 @@ import getServiceRequests from '@salesforce/apex/ServiceRequestApprovalControlle
+ import getEquipmentBudgets from '@salesforce/apex/ServiceRequestApprovalController.getEquipmentBudgets';
+ import getStaffBudgets from '@salesforce/apex/ServiceRequestApprovalController.getStaffBudgets';
+ import getDocuments from '@salesforce/apex/ServiceRequestApprovalController.getDocuments';
++import getVisitModificationDetails from '@salesforce/apex/ServiceRequestApprovalController.getVisitModificationDetails';
+ import getRequestTypeValues from '@salesforce/apex/ServiceRequestApprovalController.getRequestTypeValues';
+ import returnRequest from '@salesforce/apex/ServiceRequestApprovalController.returnRequest';
+ import assignRequest from '@salesforce/apex/ServiceRequestApprovalController.assignRequest';
+ import getServiceRequestsAssignedTo from '@salesforce/apex/ServiceRequestApprovalController.getServiceRequestsAssignedTo';
+ import decide from '@salesforce/apex/ServiceRequestApprovalController.decide';
++import isWohiDocumentPending from '@salesforce/apex/ServiceRequestApprovalController.isWohiDocumentPending';
+ 
+ const PENDING = 'Pending';
+ const UNDER_APPROVAL = 'Under Approval';
+@@ -18,6 +20,7 @@ const RETURN = 'Return';
+ const RESUBMITTED = 'Resubmitted';
+ const ACTIONABLE_STATUSES = [PENDING, UNDER_APPROVAL, RESUBMITTED];
+ const ACCEPT = 'Accept';
++const SPONSOR_TYPE = 'External Sponsor Modification (WOHI)';
+ const REJECT = 'Reject';
+ const ASSIGN = 'Assign';
+ // Host Institution Transfer routing (Service_Request__c.Assigned_To__c)
+@@ -49,20 +52,45 @@ function formatDate(iso) {
+     return `${parseInt(d, 10)} ${MONTHS[parseInt(m, 10) - 1]} ${y}`;
+ }
+ 
++const ENTITIES = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
++
++// rich text -> plain text for a table cell: block breaks become spaces, tags are dropped, entities are decoded.
++// The result is only ever rendered as text, never as markup.
++function htmlToText(html) {
++    return String(html || '')
++        .replace(/<br\s*\/?>|<\/(p|div|li|tr|td|th|h[1-6])>/gi, ' ')
++        .replace(/<\/?[a-z!][^>]*>/gi, '')
++        .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (match, code) => {
++            if (code[0] !== '#') {
++                return ENTITIES[code.toLowerCase()] ?? match;
++            }
++            const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2), 16) : parseInt(code.slice(1), 10);
++            return n <= 0x10ffff ? String.fromCodePoint(n) : match;
++        })
++        .replace(/\s+/g, ' ')
++        .trim();
++}
++
+ // ---- one tab per Request Type (key = the Request_Type__c picklist value) ----
+ // Request Type is not a column on a tab of its own (it is the tab); "documents" adds the User Documents (View) column.
++// "viewDetails" instead puts a View button first in the Action column, opening the request (with its documents) in a popup.
+ // Any type without a tab falls under "Other" so no request is hidden.
++const DATE_CHANGE_TYPE = 'Work Outside Host Institution (WOHI) - Date Change';
++const VISIT_MOD_TYPE = 'WOHI Visit Modification';
+ const OTHER_TAB = 'other';
++const TRANSFER_TYPE = 'Transfer Funds';
++const ETHICS_TYPE = 'Ethics Approval Management';
++const GENERAL_TYPE = 'General Request (\u201cAny Other\u201d)';
+ const LEAVE_COLUMNS = [
+     PROPOSAL,
++    REQUEST_NAME,
+     APPLICANT,
+     STATUS,
+     { key: 'fromDate', label: 'Start Date', type: 'date' },
+     { key: 'toDate', label: 'End Date', type: 'date' },
+     { key: 'rejoinDate', label: 'Rejoin Date', type: 'date' },
+     // Old: { key: 'justification', label: 'Justification', type: 'long' }  (Justification_for_Extension__c)
+-    { key: 'justificationReason', label: 'Justification Reason', type: 'long' },
+-    REQUEST_NAME
++    { key: 'justificationReason', label: 'Justification Reason', type: 'long', plainText: true }
+ ];
+ const TABS = [
+     {
+@@ -108,8 +136,8 @@ const TABS = [
+             REQUEST_NAME
+         ]
+     },
+-    { key: 'Maternity', label: 'Maternity', documents: true, columns: LEAVE_COLUMNS },
+-    { key: 'Sickness', label: 'Sickness', documents: true, columns: LEAVE_COLUMNS },
++    { key: 'Maternity', label: 'Maternity', viewDetails: true, columns: LEAVE_COLUMNS },
++    { key: 'Sickness', label: 'Sickness', viewDetails: true, columns: LEAVE_COLUMNS },
+     {
+         key: 'Joining Report',
+         label: 'Joining Report',
+@@ -131,22 +159,23 @@ const TABS = [
+         key: 'General Request (\u201cAny Other\u201d)',
+         label: 'General Request',
+         title: 'General Request (\u201cAny Other\u201d)',
+-        documents: true,
++        viewDetails: true,
+         columns: [
+             PROPOSAL,
++            REQUEST_NAME,
+             APPLICANT,
+             STATUS,
+-            { key: 'generalRequestType', label: 'Request Type', type: 'long' },
+-            { key: 'details', label: 'Details', type: 'long' },
+-            REQUEST_NAME
++            { key: 'generalRequestType', label: 'Request Type', type: 'long', plainText: true },
++            { key: 'details', label: 'Details', type: 'long', plainText: true }
+         ]
+     },
+     {
+         key: 'Ethics Approval Management',
+         label: 'Ethics Approval Management',
+-        documents: true,
++        viewDetails: true,
+         columns: [
+             PROPOSAL,
++            REQUEST_NAME,
+             APPLICANT,
+             STATUS,
+             { key: 'iecReferenceNumber', label: 'IEC Reference / Communication No.', type: 'text' },
+@@ -154,8 +183,7 @@ const TABS = [
+             { key: 'natureOfWork', label: 'Nature of Work / Type of Study', type: 'text' },
+             { key: 'fromDate', label: 'Approval Valid From', type: 'date' },
+             { key: 'toDate', label: 'Approval Valid To', type: 'date' },
+-            { key: 'acknowledgementDeclaration', label: 'Declaration Acknowledged', type: 'boolean' },
+-            REQUEST_NAME
++            { key: 'acknowledgementDeclaration', label: 'Declaration Acknowledged', type: 'boolean' }
+         ]
+     },
+     {
+@@ -204,6 +232,8 @@ const TABS = [
+         label: 'Host Institution Transfer',
+         title: 'Host Institution Transfer (HIT)',
+         documents: true,
++        // a View button in the Action column opens the whole request (new host, participants, documents) in a popup
++        hostTransferView: true,
+         columns: [
+             PROPOSAL,
+             APPLICANT,
+@@ -225,15 +255,16 @@ const TABS = [
+     {
+         key: 'Transfer Funds',
+         label: 'Transfer Funds',
++        viewDetails: true,
+         columns: [
+             PROPOSAL,
++            REQUEST_NAME,
+             APPLICANT,
+             STATUS,
+             { key: 'fromBudgetHead', label: 'From Budget Head', type: 'text' },
+             { key: 'toBudgetHead', label: 'To Budget Head', type: 'text' },
+             { key: 'amountInr', label: 'Amount (INR)', type: 'money' },
+-            { key: 'justificationReason', label: 'Justification Reason', type: 'long' },
+-            REQUEST_NAME
++            { key: 'justificationReason', label: 'Justification Reason', type: 'long', plainText: true }
+         ]
+     },
+     {
+@@ -355,6 +386,19 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     pageSize = 10;
+     pageNumber = 1;
+ 
++    // View Details dialog (tabs with viewDetails); its documents use the docs / docsLoading / docsError below
++    detailsRow;
++
++    // Host Institution Transfer View popup
++    hostTransferRow;
++
++    // WOHI - Date Change popup
++    dateChangeRow;
++    dateChangeDocs = [];
++
++    // WOHI Visit Modification popup
++    visitModDetails;
++
+     // documents dialog
+     docsRow;
+     docs = [];
+@@ -372,6 +416,8 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+     // confirmation dialog
+     dialogRow;
+     dialogDecision;
++    documentPendingName;
++    isCheckingDocument = false;
+     dialogTarget;
+     reasonText = '';
+     reasonError;
+@@ -572,6 +618,8 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+             display = typeof raw === 'number' ? money.format(raw) : '';
+         } else if (c.type === 'boolean') {
+             display = raw ? 'Yes' : 'No';
++        } else if (c.plainText) {
++            display = htmlToText(raw);
+         }
+         return {
+             key: `${r.id}-${c.key}`,
+@@ -625,6 +673,10 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         return !!this.currentTab.detail;
+     }
+ 
++    get tableWrapClass() {
++        return 'sra-table-wrap';
++    }
++
+     get detailHeader() {
+         return this.currentTab.detail === 'equipment' ? 'Equipment' : 'Staff';
+     }
+@@ -753,10 +805,94 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         this.pageNumber = parseInt(event.target.name, 10);
+     }
+ 
++    // ---- Host Institution Transfer View popup ----
++    get hasHostTransferView() {
++        return !!this.currentTab.hostTransferView;
++    }
++
++    handleViewHostTransfer(event) {
++        const id = event.currentTarget.dataset.id;
++        this.hostTransferRow = this.allRows.find((r) => r.id === id);
++    }
++
++    closeHostTransfer() {
++        this.hostTransferRow = undefined;
++    }
++
++    get showHostTransfer() {
++        return !!this.hostTransferRow;
++    }
++
++    get hostTransferStartDate() {
++        return formatDate(this.hostTransferRow?.proposedStartDate);
++    }
++
++    // ---- View Details dialog ----
++    get hasViewDetails() {
++        return !!this.currentTab.viewDetails;
++    }
++
++    get hasDateChangeView() {
++        return this.currentTab.key === DATE_CHANGE_TYPE;
++    }
++
++    get hasVisitModificationView() {
++        return this.currentTab.key === VISIT_MOD_TYPE;
++    }
++
++    async handleViewDetails(event) {
++        const id = event.currentTarget.dataset.id;
++        this.detailsRow = this.allRows.find((r) => r.id === id);
++        // the Transfer Funds popup has no documents section
++        if (this.detailsRow?.requestType !== TRANSFER_TYPE) {
++            await this.loadDocuments(id);
++        }
++    }
++
++    closeDetails() {
++        this.detailsRow = undefined;
++        this.docs = [];
++        this.docsError = undefined;
++    }
++
++    get showDetails() {
++        return !!this.detailsRow;
++    }
++
++    get details() {
++        const row = this.detailsRow || {};
++        return {
++            title: `View Details - ${row.name || ''}`,
++            activeGrant: row.proposalId || '',
++            requestType: row.requestType || '',
++            isTransfer: row.requestType === TRANSFER_TYPE,
++            isEthics: row.requestType === ETHICS_TYPE,
++            acknowledged: !!row.acknowledgementDeclaration,
++            iecReferenceNumber: row.iecReferenceNumber || '',
++            institutionName: row.institutionName || '',
++            natureOfWork: row.natureOfWork || '',
++            isGeneral: row.requestType === GENERAL_TYPE,
++            generalRequestType: row.generalRequestType || '',
++            requestDetails: row.details || '',
++            fromBudgetHead: row.fromBudgetHead || '',
++            toBudgetHead: row.toBudgetHead || '',
++            amountInr: row.amountInr ?? '',
++            from: formatDate(row.fromDate),
++            to: formatDate(row.toDate),
++            rejoinDate: formatDate(row.rejoinDate),
++            // rich text from the portal: shown with lightning-formatted-rich-text, which sanitises it
++            justification: row.justificationReason || ''
++        };
++    }
++
+     // ---- documents dialog ----
+     async handleViewDocuments(event) {
+         const id = event.currentTarget.dataset.id;
+         this.docsRow = this.allRows.find((r) => r.id === id);
++        await this.loadDocuments(id);
++    }
++
++    async loadDocuments(id) {
+         this.docs = [];
+         this.docsError = undefined;
+         this.docsLoading = true;
+@@ -922,9 +1058,118 @@ export default class ServiceRequestApproval extends NavigationMixin(LightningEle
+         this.load();
+     }
+ 
++    async handleViewDateChange(event) {
++        const id = event.currentTarget.dataset.id;
++        this.dateChangeRow = this.allRows.find((r) => r.id === id);
++        this.dateChangeDocs = [];
++        try {
++            const result = await getDocuments({ serviceRequestId: id });
++            this.dateChangeDocs = result.map((d) => ({
++                ...d,
++                documentLink: d.documentLink || d.url,
++                url: d.documentLink || d.url
++            }));
++        } catch (e) {
++            this.dateChangeDocs = [];
++        }
++    }
++
++    closeDateChange() {
++        this.dateChangeRow = undefined;
++        this.dateChangeDocs = [];
++    }
++
++    get showDateChange() {
++        return !!this.dateChangeRow;
++    }
++
++    get dateChangeStart() {
++        return formatDate(this.dateChangeRow?.startDate);
++    }
++
++    get dateChangeEnd() {
++        return formatDate(this.dateChangeRow?.endDate);
++    }
++
++    get dateChangeNewStart() {
++        return formatDate(this.dateChangeRow?.newStartDate);
++    }
++
++    get dateChangeNewEnd() {
++        return formatDate(this.dateChangeRow?.newEndDate);
++    }
++
++    async handleViewVisitModification(event) {
++        const id = event.currentTarget.dataset.id;
++        this.visitModDetails = undefined;
++        try {
++            const result = await getVisitModificationDetails({ serviceRequestId: id });
++            this.visitModDetails = {
++                ...result,
++                visits: (result.visits || []).map((v) => ({
++                    ...v,
++                    fromDate: formatDate(v.startDate),
++                    toDate: formatDate(v.endDate),
++                    duration: v.duration ?? '—',
++                    position: v.position || '—',
++                    organisation: v.organisation || '—',
++                    aim: v.aim || '—',
++                    changeRequest: v.changeRequest || '—',
++                    serviceRequestStatus: v.serviceRequestStatus || '—'
++                }))
++            };
++        } catch (e) {
++            this.visitModDetails = {
++                requestName: this.allRows.find((r) => r.id === id)?.name,
++                visits: []
++            };
++        }
++    }
++
++    closeVisitModification() {
++        this.visitModDetails = undefined;
++    }
++
++    get showVisitModification() {
++        return !!this.visitModDetails;
++    }
++
+     // ---- confirmation dialog ----
+-    handleAccept(event) {
+-        this.openDialog(event.currentTarget.dataset.id, ACCEPT);
++    async handleAccept(event) {
++        const id = event.currentTarget.dataset.id;
++        const row = this.allRows.find((r) => r.id === id);
++        if (row?.requestType === SPONSOR_TYPE) {
++            if (this.isCheckingDocument) return;
++            this.isCheckingDocument = true;
++            try {
++                // External Sponsor Modification (Replace only): no Accept until the new WOHI has submitted the required document
++                if (await isWohiDocumentPending({ serviceRequestId: id })) {
++                    this.documentPendingName = row.name;
++                    return;
++                }
++            } catch (e) {
++                this.dispatchEvent(
++                    new ShowToastEvent({
++                        title: 'Unable to check the WOHI document',
++                        message: this.errorMessage(e, 'Something went wrong.'),
++                        variant: 'error'
++                    })
++                );
++                return;
++            } finally {
++                this.isCheckingDocument = false;
++            }
++        }
++        this.openDialog(id, ACCEPT);
++    }
++
++    // ---- "WOHI document not submitted" pop up ----
++    get showDocumentPending() {
++        return !!this.documentPendingName;
++    }
++
++    closeDocumentPending() {
++        this.documentPendingName = undefined;
+     }
+ 
+     handleReject(event) {

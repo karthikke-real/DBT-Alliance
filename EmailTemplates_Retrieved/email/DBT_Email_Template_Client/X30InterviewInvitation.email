@@ -1,0 +1,118 @@
+<html>
+<head>
+<title>Interview Invitation</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: Arial, Helvetica, sans-serif;">
+
+<table cellpadding="0" cellspacing="0" width="100%" style="background-color: #f4f4f4; padding: 24px 0;">
+    <tbody>
+        <tr>
+            <td align="center">
+
+                <table cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border: 1px solid #dddddd;">
+
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); padding: 20px 32px;">
+<img
+    src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo"
+    alt="India Alliance"
+    style="display:block;width:200px;height:auto;border:0;" />
+                        </td>
+                    </tr>
+
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding: 32px; color: #000000; font-size: 14px; line-height: 1.6;">
+
+                            <p style="margin: 0 0 16px 0;">
+                                Dear {!Contact.LastName},
+                            </p>
+
+                            <p style="margin: 0 0 20px 0;">
+                                Thank you for submitting an application for the India Alliance Early Career Fellowship.
+                                The details of your application are provided below:
+                            </p>
+
+                            <!-- Application Details -->
+                            <table width="100%" cellpadding="0" cellspacing="0"
+                                style="background-color: #f9f9f9; border-left: 4px solid #8b1e3f; margin: 20px 0;">
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 16px 20px; color: #000000;">
+
+                                            <p style="margin: 0 0 8px 0;">
+                                                <strong style="color:#000000;">Application ID:</strong>
+                                                {!Application__c.Name}
+                                            </p>
+
+                                            <p style="margin: 0 0 8px 0;">
+                                                <strong style="color:#000000;">Scheme:</strong>
+                                               {!Scheme__c.Name}
+                                            </p>
+
+                                            <p style="margin: 0 0 8px 0;">
+                                                <strong style="color:#000000;">Grant Title:</strong>
+                                              {!Project_Milestone__c.Name}
+                                            </p>
+
+                                            <p style="margin: 0;">
+                                                <strong style="color:#000000;">Interview Date/s:</strong>
+                                               {!Interview__c.Start_Date_Time__c}
+                                            </p>
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <p style="margin: 20px 0 16px 0;">
+                                We are pleased to inform you that your application has been shortlisted by the India
+                                Alliance <strong>{!Committee_Member__c.First_Name__c}</strong>
+                                for the interview stage of the competition.
+                            </p>
+
+                            <p style="margin: 0 0 16px 0;">
+                                The interviews will be held in person in {!Interview__c.City__c} between
+                                <strong>{!Interview__c.Start_Date_Time__c}</strong>.
+                                The exact date and time of your interview will be communicated separately.
+                            </p>
+
+                            <p style="margin: 0 0 16px 0;">
+                                As the interview schedule is currently being finalised, we require your confirmation of
+                                participation urgently. Please acknowledge receipt of this email and confirm your
+                                availability to attend the interview in person in {!Interview__c.City__c} by
+                                <strong>{!Interview__c.Interview_Acknowledgement_Valid_Till__c}</strong>.
+                            </p>
+
+                            <p style="margin: 0 0 16px 0;">
+                                Please also inform your Sponsor of this invitation.
+                            </p>
+
+                            <p style="margin: 0 0 16px 0;">
+                                Should you have any questions, please do not hesitate to contact us.
+                            </p>
+
+                            <p style="margin: 0 0 20px 0;">
+                                We look forward to your confirmation.
+                            </p>
+
+                            <p style="margin: 30px 0 0 0;">
+                                Regards,<br>
+                                <strong>{!Interview__c.CreatedBy}</strong><br>
+                      
+                                India Alliance
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

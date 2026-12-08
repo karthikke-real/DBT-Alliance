@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Yearly_Schemes__c</fullName>
+    <label>Yearly Schemes</label>
+    <referenceTo>Yearly_Schemes__c</referenceTo>
+    <relationshipLabel>RM Questionnaire</relationshipLabel>
+    <relationshipName>RM_Questionnaire</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

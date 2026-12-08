@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>CCG CDG Co-Investigator Invitation</name>
+    <style>none</style>
+    <subject>DBT Alliance - Co-Investigator invitation: Complete your CV and declaration</subject>
+    <textOnly>Co-Investigator Invitation
+
+Dear {{Salutation}} {{FirstName}} {{LastName}},
+
+You have been invited by {{LeadPIName}} ({{LeadPIEmail}}), the Team PI, to participate as a Co-Investigator in a {{SchemeName}} proposal.
+
+Proposal reference: {{ProposalId}}
+Invited by (Team PI): {{LeadPIName}} ({{LeadPIEmail}})
+Scheme: {{SchemeName}}
+Invited email: {{Email}}
+
+Please sign in to the application portal using the invited email address. If you do not yet have an account, register and verify that email address first.
+
+Confirm your interest and complete the eligibility checklist. If eligible, open the proposal and complete your own Investigator Profile / CV and Declarations. Every investigator&apos;s CV and declaration must be complete before the proposal can be submitted.
+
+Review Invitation
+
+Not interested? Decline this invitation. You will be asked to confirm before your response is recorded.
+
+If the button does not work, copy this address into your browser:
+
+{{InvitationLink_HTML}}
+
+If you were not expecting this invitation, please contact the Team PI before proceeding.
+
+Best regards,
+India Alliance
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

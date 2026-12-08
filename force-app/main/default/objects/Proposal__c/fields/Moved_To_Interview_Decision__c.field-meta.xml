@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Moved_To_Interview_Decision__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set when the Grants Team moves the proposal from Committee Pack to Interview Decision (Collaborative Applications &gt; Interview).</description>
+    <label>Moved To Interview Decision</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

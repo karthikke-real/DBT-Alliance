@@ -1,0 +1,7 @@
+{
+  "_note": "Base URL of the public Experience Cloud site that serves Static Resource IndiaAllianceLogo. Logo URL = <baseUrl>/resource/IndiaAllianceLogo. Keys are sf org aliases.",
+  "DBTDEV":     "https://indiaalliance--dbtdev.sandbox.my.site.com/Applicant",
+  "DBT QA ORG": "https://indiaalliance--dbtqa.sandbox.my.site.com/Applicant",
+  "DBT-UAT":    "https://indiaalliance--iauat.sandbox.my.site.com/Applicant",
+  "PROD":       "TBD - set production site URL (custom domain) before deploying"
+}

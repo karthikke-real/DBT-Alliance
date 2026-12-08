@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>21 Reviewer Declined</name>
+    <style>none</style>
+    <subject>Reviewer Declined</subject>
+    <textOnly>Dear Team, 
+
+This is to notify you that {Reviewer_Name} has declined the review request for the application below. A replacement reviewer may need to be assigned. 
+
+Reviewer: {Reviewer_Name} ({Reviewer_Email}) 
+Application ID: {Application_ID} 
+Scheme: {Scheme_Name} 
+Date declined: {Decline_Date} 
+Reason given: {Decline_Reason} 
+
+Assign a New Reviewer: {Assign_Link} 
+
+Please arrange for an alternate reviewer promptly to avoid delaying the review timeline for this application. 
+
+Regards, 
+Grants Management System 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

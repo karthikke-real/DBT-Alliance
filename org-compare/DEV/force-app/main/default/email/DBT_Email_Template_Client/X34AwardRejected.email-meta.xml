@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>34AwardRejected</name>
+    <style>none</style>
+    <subject>Decision on Your Application – {Application_ID}</subject>
+    <textOnly>Dear {Applicant_First_Name} {Applicant_Last_Name},
+
+Thank you for submitting your application ({Application_ID}) for {Scheme_Name}, and for the time and effort you put into it, including participating in the interview stage. After careful consideration by the selection committee, we regret to inform you that we are unable to offer you an award.
+
+Application ID: {Application_ID}
+Scheme: {Scheme_Name}
+
+This was a highly competitive process, and this decision does not necessarily reflect on the quality or merit of your application.
+
+Feedback on your application will be available in your application portal shortly.
+
+We would like to thank you again for your interest in India Alliance.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

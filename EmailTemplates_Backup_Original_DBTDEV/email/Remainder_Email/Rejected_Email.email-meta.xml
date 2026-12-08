@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Rejected Email</name>
+    <style>none</style>
+    <subject>Proposal Review Outcome – Rejected – {{ProposalId}}</subject>
+    <textOnly>Dear {{Reviewer_Name}},
+Thank you for taking the time to review the proposal assigned to you.
+
+We would like to inform you that your response has been recorded as Rejected.
+
+Proposal Details:
+------------------
+Proposal ID: {{ProposalId}}
+Response: {{CurrentResponse}}
+
+Your response has been successfully recorded in the DBT Alliance review system, and no further action is required from you at this time.
+
+We sincerely appreciate your time and contribution to the DBT Alliance review process.
+
+Regards,
+DBT Alliance Team
+
+This is an automated notification. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

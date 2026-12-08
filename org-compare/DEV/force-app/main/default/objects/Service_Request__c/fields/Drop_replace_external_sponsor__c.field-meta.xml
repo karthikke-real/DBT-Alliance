@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Drop_replace_external_sponsor__c</fullName>
+    <label>Drop/replace external sponsor</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Replace Existing Sponsor</fullName>
+                <default>false</default>
+                <label>Replace Existing Sponsor</label>
+            </value>
+            <value>
+                <fullName>Drop Existing Sponsor</fullName>
+                <default>false</default>
+                <label>Drop Existing Sponsor</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

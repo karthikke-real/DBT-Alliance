@@ -46,3 +46,6 @@ $RECYCLE.BIN/
 **/__pycache__/
 **/.venv/
 **/venv/
+
+# Contains AWS credentials - never commit
+org-compare/*/force-app/main/default/customMetadata/AWS_Configuration.Default.md-meta.xml

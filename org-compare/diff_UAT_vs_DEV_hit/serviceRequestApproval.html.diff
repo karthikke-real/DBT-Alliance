@@ -1,0 +1,424 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html" "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+index 3b68210..3a65617 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
++++ "b/org-compare\\DEV_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\lwc\\serviceRequestApproval\\serviceRequestApproval.html"
+@@ -91,7 +91,7 @@
+                         </div>
+                     </template>
+                     <template lwc:else>
+-                        <div class="sra-table-wrap">
++                        <div class={tableWrapClass}>
+                             <table class="sra-table">
+                                 <thead>
+                                     <tr>
+@@ -188,8 +188,42 @@
+                                                 </td>
+                                             </template>
+                                             <td class="sra-td sra-td_action">
+-                                                <template lwc:if={row.isPending}>
+-                                                    <div class="sra-action-cell">
++                                                <div class="sra-action-cell">
++                                                    <template lwc:if={hasViewDetails}>
++                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
++                                                            title="View Details" onclick={handleViewDetails}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
++                                                    <template lwc:if={hasHostTransferView}>
++                                                        <button type="button" class="sra-btn sra-btn_view" data-id={row.id}
++                                                            title="View Details" onclick={handleViewHostTransfer}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
++                                                    <template lwc:if={hasDateChangeView}>
++                                                        <button type="button" class="sra-btn sra-btn_view"
++                                                            data-id={row.id} title="View Details"
++                                                            onclick={handleViewDateChange}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
++                                                    <template lwc:if={hasVisitModificationView}>
++                                                        <button type="button" class="sra-btn sra-btn_view"
++                                                            data-id={row.id} title="View Details"
++                                                            onclick={handleViewVisitModification}>
++                                                            <span>View</span>
++                                                            <lightning-icon icon-name="utility:preview" size="xx-small"
++                                                                class="sra-btn-icon"></lightning-icon>
++                                                        </button>
++                                                    </template>
++                                                    <template lwc:if={row.isPending}>
+                                                         <template lwc:if={row.movedLabel}>
+                                                             <span class="slds-badge slds-badge_lightblue">{row.movedLabel}</span>
+                                                         </template>
+@@ -249,8 +283,8 @@
+                                                                     class="sra-btn-icon"></lightning-icon>
+                                                             </button>
+                                                         </template>
+-                                                    </div>
+-                                                </template>
++                                                    </template>
++                                                </div>
+                                             </td>
+                                         </tr>
+                                     </template>
+@@ -425,6 +459,354 @@
+         <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
+     </template>
+ 
++    <template lwc:if={showHostTransfer}>
++        <c-service-request-host-transfer-view
++            request-id={hostTransferRow.id}
++            request-name={hostTransferRow.name}
++            proposal-id={hostTransferRow.proposalId}
++            request-type={hostTransferRow.requestType}
++            new-host-institution={hostTransferRow.newHostInstitution}
++            city={hostTransferRow.city}
++            state={hostTransferRow.state}
++            country={hostTransferRow.country}
++            proposed-start-date={hostTransferStartDate}
++            considerations={hostTransferRow.considerations}
++            infrastructure={hostTransferRow.infrastructure}
++            transition-plan={hostTransferRow.transitionPlan}
++            sponsor-name={hostTransferRow.sponsorName}
++            supervisor-name={hostTransferRow.supervisorName}
++            onclose={closeHostTransfer}>
++        </c-service-request-host-transfer-view>
++    </template>
++
++    <template lwc:if={showDetails}>
++        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-details-title"
++            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
++            <div class="slds-modal__container sra-small-modal sra-details-modal">
++                <header class="slds-modal__header sra-modal-header sra-details-header">
++                    <div class="sra-banner__icon">
++                        <lightning-icon icon-name="utility:case" size="small"></lightning-icon>
++                    </div>
++                    <h2 id="sra-details-title" class="sra-modal-title slds-hyphenate">{details.title}</h2>
++                </header>
++                <div class="slds-modal__content sra-modal-body">
++                    <div class="sra-form-grid">
++                        <div>
++                            <div class="sra-form-label">Active Grant<span class="sra-required">*</span></div>
++                            <div class="sra-form-box">
++                                <span>{details.activeGrant}</span>
++                                <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon>
++                            </div>
++                        </div>
++                        <div>
++                            <div class="sra-form-label">Request Type<span class="sra-required">*</span></div>
++                            <div class="sra-form-box">
++                                <span>{details.requestType}</span>
++                                <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon>
++                            </div>
++                        </div>
++                    </div>
++                    <hr class="sra-form-divider" />
++                    <template lwc:if={details.isTransfer}>
++                        <div class="sra-info-note">
++                            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
++                            <span>Re-allocations are restricted to Transferable heads only up to allowable limits.</span>
++                        </div>
++
++                        <h3 class="sra-form-heading">General Details</h3>
++                        <div class="sra-form-grid">
++                            <div>
++                                <div class="sra-form-label">From Budget Head<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.fromBudgetHead}</span>
++                                    <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                            <div>
++                                <div class="sra-form-label">To Budget Head<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.toBudgetHead}</span>
++                                    <lightning-icon icon-name="utility:chevrondown" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                        </div>
++
++                        <h3 class="sra-form-heading">Financial Details</h3>
++                        <div class="sra-form-grid">
++                            <div>
++                                <div class="sra-form-label">Amount (INR)<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.amountInr}</span>
++                                </div>
++                            </div>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Justification Reason<span class="sra-required">*</span></div>
++                        <div class="sra-form-textarea">
++                            <lightning-formatted-rich-text value={details.justification}></lightning-formatted-rich-text>
++                        </div>
++                    </template>
++                    <template lwc:elseif={details.isGeneral}>
++                        <div class="sra-form-label">Request type (50 words)<span class="sra-required">*</span></div>
++                        <div class="sra-form-textarea">
++                            <lightning-formatted-rich-text value={details.generalRequestType}></lightning-formatted-rich-text>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Details (300 words)<span class="sra-required">*</span></div>
++                        <div class="sra-form-textarea">
++                            <lightning-formatted-rich-text value={details.requestDetails}></lightning-formatted-rich-text>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Upload supporting document<span class="sra-required">*</span></div>
++                        <div class="sra-upload-box">
++                            <template lwc:if={docsLoading}>
++                                <div class="slds-is-relative slds-p-around_large">
++                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
++                                </div>
++                            </template>
++                            <template lwc:if={docsError}>
++                                <div class="slds-text-color_error">{docsError}</div>
++                            </template>
++                            <template lwc:if={noDocuments}>
++                                <div class="sra-upload-empty">
++                                    <lightning-icon icon-name="utility:upload" size="x-small"></lightning-icon>
++                                    <p>No document has been uploaded.</p>
++                                </div>
++                            </template>
++                            <template for:each={docs} for:item="doc">
++                                <div key={doc.id} class="sra-doc-row">
++                                    <div class="composite-cell__icon">
++                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
++                                    </div>
++                                    <div class="sra-doc-text">
++                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
++                                        <div class="composite-cell__sub">{doc.meta}</div>
++                                    </div>
++                                    <template lwc:if={doc.hasUrl}>
++                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
++                                            rel="noopener noreferrer">
++                                            <span>Open</span>
++                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
++                                                class="sra-btn-icon"></lightning-icon>
++                                        </a>
++                                    </template>
++                                </div>
++                            </template>
++                        </div>
++                    </template>
++                    <template lwc:elseif={details.isEthics}>
++                        <div class="sra-declaration">
++                            <span class="sra-declaration__check" role="checkbox" aria-readonly="true"
++                                aria-checked={details.acknowledged} aria-labelledby="sra-declaration-text">
++                                <template lwc:if={details.acknowledged}>
++                                    <lightning-icon icon-name="utility:check" size="xx-small"></lightning-icon>
++                                </template>
++                            </span>
++                            <p id="sra-declaration-text">I hereby declare that no experiments or research activities requiring ethics approval will be conducted without obtaining a valid ethics approval from the appropriate Institutional Ethics Committee (IEC) or relevant regulatory authority. I acknowledge my responsibility to maintain a valid ethics approval throughout the grant period and to submit updated approval certificates whenever required.<span class="sra-required">*</span></p>
++                        </div>
++
++                        <div class="sra-form-grid sra-form-block">
++                            <div>
++                                <div class="sra-form-label">Reference Number / Communication number of Final IEC Approval<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.iecReferenceNumber}</span>
++                                </div>
++                            </div>
++                            <div>
++                                <div class="sra-form-label">Name of the Institution where the work / study will be conducted<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.institutionName}</span>
++                                </div>
++                            </div>
++                            <div>
++                                <div class="sra-form-label">Nature of Work / Type of Study<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.natureOfWork}</span>
++                                </div>
++                            </div>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Ethics Approval Valid</div>
++                        <div class="sra-form-grid sra-form-block">
++                            <div>
++                                <div class="sra-form-label">From<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.from}</span>
++                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                            <div>
++                                <div class="sra-form-label">To<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.to}</span>
++                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Upload supporting document (Ethics Approval Certificate)<span class="sra-required">*</span></div>
++                        <div class="sra-upload-box">
++                            <template lwc:if={docsLoading}>
++                                <div class="slds-is-relative slds-p-around_large">
++                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
++                                </div>
++                            </template>
++                            <template lwc:if={docsError}>
++                                <div class="slds-text-color_error">{docsError}</div>
++                            </template>
++                            <template lwc:if={noDocuments}>
++                                <div class="sra-upload-empty">
++                                    <lightning-icon icon-name="utility:upload" size="x-small"></lightning-icon>
++                                    <p>No document has been uploaded.</p>
++                                </div>
++                            </template>
++                            <template for:each={docs} for:item="doc">
++                                <div key={doc.id} class="sra-doc-row">
++                                    <div class="composite-cell__icon">
++                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
++                                    </div>
++                                    <div class="sra-doc-text">
++                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
++                                        <div class="composite-cell__sub">{doc.meta}</div>
++                                    </div>
++                                    <template lwc:if={doc.hasUrl}>
++                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
++                                            rel="noopener noreferrer">
++                                            <span>Open</span>
++                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
++                                                class="sra-btn-icon"></lightning-icon>
++                                        </a>
++                                    </template>
++                                </div>
++                            </template>
++                        </div>
++                    </template>
++                    <template lwc:else>
++                        <div class="sra-form-grid">
++                            <div>
++                                <div class="sra-form-label">From<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.from}</span>
++                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                            <div>
++                                <div class="sra-form-label">To<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.to}</span>
++                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Upload approval from Host Institution<span class="sra-required">*</span></div>
++                        <div class="sra-upload-box">
++                            <template lwc:if={docsLoading}>
++                                <div class="slds-is-relative slds-p-around_large">
++                                    <lightning-spinner alternative-text="Loading..." size="small"></lightning-spinner>
++                                </div>
++                            </template>
++                            <template lwc:if={docsError}>
++                                <div class="slds-text-color_error">{docsError}</div>
++                            </template>
++                            <template lwc:if={noDocuments}>
++                                <div class="sra-upload-empty">
++                                    <lightning-icon icon-name="utility:upload" size="x-small"></lightning-icon>
++                                    <p>No document has been uploaded.</p>
++                                </div>
++                            </template>
++                            <template for:each={docs} for:item="doc">
++                                <div key={doc.id} class="sra-doc-row">
++                                    <div class="composite-cell__icon">
++                                        <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
++                                    </div>
++                                    <div class="sra-doc-text">
++                                        <div class="composite-cell__value slds-truncate" title={doc.name}>{doc.name}</div>
++                                        <div class="composite-cell__sub">{doc.meta}</div>
++                                    </div>
++                                    <template lwc:if={doc.hasUrl}>
++                                        <a class="sra-btn sra-btn_accept sra-doc-open" href={doc.url} target="_blank"
++                                            rel="noopener noreferrer">
++                                            <span>Open</span>
++                                            <lightning-icon icon-name="utility:new_window" size="xx-small"
++                                                class="sra-btn-icon"></lightning-icon>
++                                        </a>
++                                    </template>
++                                </div>
++                            </template>
++                        </div>
++
++                        <div class="sra-form-grid sra-form-block">
++                            <div>
++                                <div class="sra-form-label">Rejoin Date<span class="sra-required">*</span></div>
++                                <div class="sra-form-box">
++                                    <span>{details.rejoinDate}</span>
++                                    <lightning-icon icon-name="utility:event" size="xx-small"></lightning-icon>
++                                </div>
++                            </div>
++                        </div>
++
++                        <div class="sra-form-label sra-form-block">Justification for Extension</div>
++                        <div class="sra-form-textarea">
++                            <lightning-formatted-rich-text value={details.justification}></lightning-formatted-rich-text>
++                        </div>
++                    </template>
++                </div>
++                <footer class="slds-modal__footer sra-modal-footer">
++                    <button type="button" class="sra-btn sra-btn_cancel" onclick={closeDetails}>Close</button>
++                </footer>
++            </div>
++        </section>
++        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
++    </template>
++
++    <template lwc:if={showDocumentPending}>
++        <section role="alertdialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-pending-title"
++            class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">
++            <div class="slds-modal__container sra-small-modal">
++                <header class="slds-modal__header sra-modal-header">
++                    <h2 id="sra-pending-title" class="sra-modal-title slds-hyphenate">Document Not Submitted</h2>
++                </header>
++                <div class="slds-modal__content sra-modal-body">
++                    <p class="sra-modal-message">The WOHI has not submitted the required document.</p>
++                    <p class="sra-modal-message">{documentPendingName} cannot be accepted yet.</p>
++                </div>
++                <footer class="slds-modal__footer sra-modal-footer">
++                    <button type="button" class="sra-btn sra-btn_accept" onclick={closeDocumentPending}>OK</button>
++                </footer>
++            </div>
++        </section>
++        <div class="slds-backdrop slds-backdrop_open sra-backdrop-blur sra-backdrop-anim"></div>
++    </template>
++
++    <template lwc:if={showVisitModification}>
++        <c-service-request-visit-modification-view
++            request-name={visitModDetails.requestName}
++            proposal-id={visitModDetails.proposalId}
++            request-type={visitModDetails.requestType}
++            drop-replace={visitModDetails.dropReplace}
++            justification={visitModDetails.justification}
++            collaboration-name={visitModDetails.collaborationName}
++            visits={visitModDetails.visits}
++            onclose={closeVisitModification}>
++        </c-service-request-visit-modification-view>
++    </template>
++
++    <template lwc:if={showDateChange}>
++        <c-service-request-date-change-view
++            request-name={dateChangeRow.name}
++            proposal-id={dateChangeRow.proposalId}
++            request-type={dateChangeRow.requestType}
++            start-date={dateChangeStart}
++            end-date={dateChangeEnd}
++            new-start-date={dateChangeNewStart}
++            new-end-date={dateChangeNewEnd}
++            visit-status={dateChangeRow.visitStatus}
++            documents={dateChangeDocs}
++            onclose={closeDateChange}>
++        </c-service-request-date-change-view>
++    </template>
++
+     <template lwc:if={showDialog}>
+         <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="sra-dialog-title"
+             class="slds-modal slds-fade-in-open sra-modal-anim sra-modal-center">

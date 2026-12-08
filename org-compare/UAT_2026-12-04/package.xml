@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>FinanceTaskHelper</members>
+        <members>FinanceTeamUsers</members>
+        <members>GetServiceRequestByTypeAPI</members>
+        <members>ServiceRequestApprovalController</members>
+        <members>ServiceRequestApprovalControllerTest</members>
+        <members>ServiceRequestDecisionEmailAction</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>serviceRequestApproval</members>
+        <members>serviceRequestDateChangeView</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <version>67.0</version>
+</Package>

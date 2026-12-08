@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Nominee CV Completed Supervisor Email Template</name>
+    <style>none</style>
+    <subject>Nominee CV Completed for Proposal {{ProposalId}}</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Supervisor_Name}},
+
+The nominee {{Nominee_Name}} has completed the Applicant CV section for the proposal below, for which you are the Supervisor. Please log in to the portal to review it.
+
+Application Details:
+- Application ID: {{ProposalId}}
+- Application Stage: {{ApplicationStage}}
+- Nominee: {{Nominee_Name}}
+- Your Role: Supervisor
+
+If you have any questions, please contact us at grants@indiaalliance.org, quoting your Application ID.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>4_UserRegistration</name>
+    <style>none</style>
+    <subject>Verify Your Email Address – India Alliance Grants Portal</subject>
+    <textOnly>Dear {Title_Registrant_Last_Name}, 
+
+Thank you for registering on the India Alliance Grants Portal. To confirm your email address and complete the registration process, please verify your email address by opening the link below in your browser:
+
+{Email_Verification_Link} 
+
+If you did not create an account on the India Alliance Grants Portal, you can safely ignore this email. 
+
+Regards, 
+Grants Administrator 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

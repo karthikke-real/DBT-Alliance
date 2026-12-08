@@ -1,0 +1,284 @@
+﻿diff --git "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalController.cls" "b/org-compare\\UAT_deploy_hit_2026-12-04\\classes\\ServiceRequestApprovalController.cls"
+index 5018171..3512a8c 100644
+--- "a/org-compare\\UAT_hit_2026-12-04_16-24\\unpackaged\\unpackaged\\classes\\ServiceRequestApprovalController.cls"
++++ "b/org-compare\\UAT_deploy_hit_2026-12-04\\classes\\ServiceRequestApprovalController.cls"
+@@ -139,6 +139,36 @@ public with sharing class ServiceRequestApprovalController {
+         @AuraEnabled public String documentType;
+         @AuraEnabled public String uploadStatus;
+         @AuraEnabled public String url;
++        // Title__c of the User Document: the question of the form it was uploaded against (Host Institution Transfer popup)
++        @AuraEnabled public String title;
++    }
++
++    // Host Institution Transfer View popup: the proposed new host (the Host Account of the Applicant Host Association added at
++    // the Service Request), the participants added at the Service Request and the documents uploaded against it
++    public class HostTransferDetails {
++        @AuraEnabled public HostInfo host;
++        @AuraEnabled public List<ParticipantInfo> participants = new List<ParticipantInfo>();
++        @AuraEnabled public List<DocumentRow> documents = new List<DocumentRow>();
++    }
++
++    public class HostInfo {
++        @AuraEnabled public Id id;
++        @AuraEnabled public String name;
++        @AuraEnabled public String city;
++        @AuraEnabled public String district;
++        @AuraEnabled public String state;
++        @AuraEnabled public String country;
++        @AuraEnabled public String pincode;
++        @AuraEnabled public String phone;
++        @AuraEnabled public String email;
++        @AuraEnabled public String isNonProfit;
++    }
++
++    public class ParticipantInfo {
++        @AuraEnabled public Id id;
++        @AuraEnabled public String role;
++        @AuraEnabled public String name;
++        @AuraEnabled public String email;
+     }
+ 
+     // Copies of the old Collaboration's Visits, pointed at the new Collaboration (one query for both). EVERY writable field of
+@@ -495,6 +525,7 @@ public with sharing class ServiceRequestApprovalController {
+                 row.url = String.isNotBlank(d.URL__c) ? d.URL__c : d.Document_Link__c;
+                 row.documentType = d.Documen_type__c;
+                 row.uploadStatus = d.Upload_Status__c;
++                row.title = d.Title__c;
+                 row.name = String.isNotBlank(d.User_Document_Name__c) ? d.User_Document_Name__c
+                     : (String.isNotBlank(d.Title__c) ? d.Title__c : fileNameFromUrl(row.url, d.Name));
+                 docs.add(row);
+@@ -505,6 +536,83 @@ public with sharing class ServiceRequestApprovalController {
+         return docs;
+     }
+ 
++    // Host Institution Transfer View popup. The proposed new host is the Host Account of the Applicant Host Association
++    // added at the Service Request (Added_at_Service_Request__c) on the request's proposal: the one whose Account name is the
++    // request's Name of Proposed New Host Institution, else the latest. Participants are the PPAs added at the Service Request.
++    @AuraEnabled
++    public static HostTransferDetails getHostTransferDetails(Id serviceRequestId) {
++        if (serviceRequestId == null) {
++            throw new AuraHandledException('Service Request Id is required.');
++        }
++        HostTransferDetails result = new HostTransferDetails();
++        try {
++            List<Service_Request__c> requests = [
++                SELECT Id, Active_Grant__c, Name_of_Proposed_New_Host_institution__c
++                FROM Service_Request__c WHERE Id = :serviceRequestId LIMIT 1
++            ];
++            if (requests.isEmpty()) {
++                throw new AuraHandledException('Service Request not found.');
++            }
++            Id proposalId = requests[0].Active_Grant__c;
++            String newHostName = requests[0].Name_of_Proposed_New_Host_institution__c;
++
++            if (proposalId != null) {
++                Applicant_Host_Association__c chosen;
++                for (Applicant_Host_Association__c aha : [
++                    SELECT Id, Is_the_Host_Instituition_not_for_profit__c, Host__c, Host__r.Name, Host__r.Phone,
++                           Host__r.Email__c, Host__r.District__c, Host__r.BillingCity, Host__r.BillingState,
++                           Host__r.BillingPostalCode, Host__r.BillingCountry
++                    FROM Applicant_Host_Association__c
++                    WHERE Proposal__c = :proposalId AND Added_at_Service_Request__c = true AND Host__c != null
++                    ORDER BY CreatedDate DESC
++                ]) {
++                    if (chosen == null) {
++                        chosen = aha;   // latest, used when no name matches
++                    }
++                    if (String.isNotBlank(newHostName) && aha.Host__r.Name != null
++                        && aha.Host__r.Name.equalsIgnoreCase(newHostName.trim())) {
++                        chosen = aha;
++                        break;
++                    }
++                }
++                if (chosen != null) {
++                    HostInfo h = new HostInfo();
++                    h.id = chosen.Host__c;
++                    h.name = chosen.Host__r.Name;
++                    h.city = chosen.Host__r.BillingCity;
++                    h.district = chosen.Host__r.District__c;
++                    h.state = chosen.Host__r.BillingState;
++                    h.country = chosen.Host__r.BillingCountry;
++                    h.pincode = chosen.Host__r.BillingPostalCode;
++                    h.phone = chosen.Host__r.Phone;
++                    h.email = chosen.Host__r.Email__c;
++                    h.isNonProfit = chosen.Is_the_Host_Instituition_not_for_profit__c;
++                    result.host = h;
++                }
++
++                for (Proposal_Participant_Association__c ppa : [
++                    SELECT Id, Roles__c, Participant__r.Name, Participant__r.Email
++                    FROM Proposal_Participant_Association__c
++                    WHERE Proposal__c = :proposalId AND Added_at_Service_Request__c = true AND Participant__c != null
++                    ORDER BY CreatedDate ASC
++                ]) {
++                    ParticipantInfo p = new ParticipantInfo();
++                    p.id = ppa.Id;
++                    p.role = ppa.Roles__c;
++                    p.name = ppa.Participant__r.Name;
++                    p.email = ppa.Participant__r.Email;
++                    result.participants.add(p);
++                }
++            }
++            result.documents = getDocuments(serviceRequestId);
++        } catch (AuraHandledException e) {
++            throw e;
++        } catch (Exception e) {
++            throw new AuraHandledException(e.getMessage());
++        }
++        return result;
++    }
++
+     // 'https://bucket.s3.../documents/<uuid>_Salary-Statement.pdf?x=1' -> 'Salary-Statement.pdf'; the fallback when
+     // the link has no usable file name.
+     @TestVisible
+@@ -590,6 +698,39 @@ public with sharing class ServiceRequestApprovalController {
+         }
+     }
+ 
++    // Host Institution Transfer: the new AHA of the request's proposal = Inactive and added at a Service Request. With
++    // several, the one whose Host Account is the request's Proposed New Host Institution; if that does not settle it,
++    // the Accept is refused rather than guessing.
++    private static Applicant_Host_Association__c findNewHostForTransfer(Service_Request__c sr) {
++        List<Applicant_Host_Association__c> candidates = [
++            SELECT Id, Host__c, Host__r.Name, Old_AhaId__c
++            FROM Applicant_Host_Association__c
++            WHERE Proposal__c = :sr.Active_Grant__c AND Status__c = :VISIT_INACTIVE AND Added_at_Service_Request__c = true
++            ORDER BY CreatedDate DESC
++        ];
++        if (candidates.isEmpty()) {
++            throw new AuraHandledException(
++                'Cannot accept the Host Institution Transfer - the proposal has no Inactive Host (AHA) added at the Service Request.'
++            );
++        }
++        if (candidates.size() == 1) {
++            return candidates[0];
++        }
++        String wanted = String.isBlank(sr.Name_of_Proposed_New_Host_institution__c) ? null : sr.Name_of_Proposed_New_Host_institution__c.trim();
++        List<Applicant_Host_Association__c> matches = new List<Applicant_Host_Association__c>();
++        for (Applicant_Host_Association__c candidate : candidates) {
++            if (wanted != null && candidate.Host__r.Name != null && candidate.Host__r.Name.equalsIgnoreCase(wanted)) {
++                matches.add(candidate);
++            }
++        }
++        if (matches.size() == 1) {
++            return matches[0];
++        }
++        throw new AuraHandledException(
++            'Cannot accept the Host Institution Transfer - the proposal has more than one Inactive Host (AHA) added at a Service Request and the new Host could not be told apart.'
++        );
++    }
++
+     // decision: 'Accept' or 'Reject' (the Status__c picklist values). Reject needs a reason, stored on
+     // Rejection_Reason__c. Only Pending or Under Approval requests can be actioned. Accepting a WOHI - Date Change request also
+     // copies the Visit's New Start/End Date onto its Start/End Date and sets the Visit's Service Request Status
+@@ -609,7 +750,7 @@ public with sharing class ServiceRequestApprovalController {
+         }
+ 
+         List<Service_Request__c> current = [
+-            SELECT Id, Status__c, Request_Type__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
++            SELECT Id, Status__c, Request_Type__c, Name_of_Proposed_New_Host_institution__c, WOHI_Collaborator_Visit__c, WOHI_Collaboration__c, WOHI_Collaboration__r.Change_Request__c,
+                    WOHI_Collaboration__r.WOHI_Collaboration_Replace_With__c,
+                    WOHI_Collaboration__r.Notify_through_Email__c, WOHI_Collaboration__r.Re_Notify_Count__c, Active_Grant__c, Leave_Duration_in_Days__c, Equipment__c,
+                    Staff_Budget__c, Change_Proposed_for_Staff__c, Project_Milestone__c,
+@@ -789,62 +930,58 @@ public with sharing class ServiceRequestApprovalController {
+             }
+         }
+ 
+-        // Host Institution Transfer: accepting swaps the proposal's Host (AHA) and Participants (PPA).
+-        // The records in place today (Active, not added at a Service Request) become Inactive and the ones
+-        // added by the Service Request (Inactive, Added at Service Request) become Active. The proposal must
+-        // have both sets for the AHA and for the PPA, otherwise the Accept is refused and nothing changes.
++        // Host Institution Transfer: accepting swaps the old Host (AHA) and its Participants (PPA) with the new ones.
++        //  - Host: the new AHA is the proposal's Inactive AHA added at a Service Request (when there are several, the one whose
++        //    Host Account is the request's Proposed New Host Institution). Its Old_AhaId__c is the old AHA, which must belong to
++        //    the same proposal, be Active and not be added at a Service Request. Old becomes Inactive, new becomes Active.
++        //  - Participants (optional): the Participant's Account is the Host. Active PPAs not added at a Service Request whose
++        //    Contact belongs to the OLD host's Account become Inactive; Inactive PPAs added at a Service Request whose Contact
++        //    belongs to the NEW host's Account become Active. With none of either, only the Host is swapped.
++        // A missing / unlinked Host refuses the Accept and nothing changes.
+         List<Applicant_Host_Association__c> hostsToUpdate = new List<Applicant_Host_Association__c>();
+         List<Proposal_Participant_Association__c> participantsToUpdate = new List<Proposal_Participant_Association__c>();
+         if (decision == ACCEPT && sr.Request_Type__c == HOST_TRANSFER_TYPE) {
+             if (sr.Active_Grant__c == null) {
+                 throw new AuraHandledException('The request has no Proposal to apply the host transfer to.');
+             }
+-            Integer oldHosts = 0;
+-            Integer newHosts = 0;
+-            for (Applicant_Host_Association__c aha : [
+-                SELECT Id, Status__c, Added_at_Service_Request__c
+-                FROM Applicant_Host_Association__c WHERE Proposal__c = :sr.Active_Grant__c
+-            ]) {
+-                if (aha.Status__c == VISIT_ACTIVE && aha.Added_at_Service_Request__c != true) {
+-                    hostsToUpdate.add(new Applicant_Host_Association__c(Id = aha.Id, Status__c = VISIT_INACTIVE));
+-                    oldHosts++;
+-                } else if (aha.Status__c == VISIT_INACTIVE && aha.Added_at_Service_Request__c == true) {
+-                    hostsToUpdate.add(new Applicant_Host_Association__c(Id = aha.Id, Status__c = VISIT_ACTIVE));
+-                    newHosts++;
+-                }
++            Applicant_Host_Association__c newHost = findNewHostForTransfer(sr);
++            if (newHost.Old_AhaId__c == null) {
++                throw new AuraHandledException(
++                    'Cannot accept the Host Institution Transfer - the new Host (AHA) is not linked to an old Host (Old AHA).'
++                );
++            }
++            List<Applicant_Host_Association__c> oldHosts = [
++                SELECT Id, Host__c
++                FROM Applicant_Host_Association__c
++                WHERE Id = :newHost.Old_AhaId__c AND Proposal__c = :sr.Active_Grant__c
++                AND Status__c = :VISIT_ACTIVE AND Added_at_Service_Request__c = false
++            ];
++            if (oldHosts.isEmpty()) {
++                throw new AuraHandledException(
++                    'Cannot accept the Host Institution Transfer - the old Host (AHA) linked to the new Host is not an Active Host of this proposal that was added outside a Service Request.'
++                );
+             }
+-            Integer oldParticipants = 0;
+-            Integer newParticipants = 0;
++            Id oldHostAccountId = oldHosts[0].Host__c;
++            Id newHostAccountId = newHost.Host__c;
++            hostsToUpdate.add(new Applicant_Host_Association__c(Id = oldHosts[0].Id, Status__c = VISIT_INACTIVE));
++            hostsToUpdate.add(new Applicant_Host_Association__c(Id = newHost.Id, Status__c = VISIT_ACTIVE));
++
++            // Participants are optional: whichever old / new ones are found are swapped, and none is fine (host swap only)
+             for (Proposal_Participant_Association__c ppa : [
+-                SELECT Id, Status__c, Added_at_Service_Request__c
+-                FROM Proposal_Participant_Association__c WHERE Proposal__c = :sr.Active_Grant__c
++                SELECT Id, Status__c, Added_at_Service_Request__c, Participant__r.AccountId
++                FROM Proposal_Participant_Association__c
++                WHERE Proposal__c = :sr.Active_Grant__c AND Participant__c != null
+             ]) {
+-                if (ppa.Status__c == VISIT_ACTIVE && ppa.Added_at_Service_Request__c != true) {
++                Id participantAccountId = ppa.Participant__r.AccountId;
++                if (participantAccountId == null) {
++                    continue;
++                }
++                if (ppa.Status__c == VISIT_ACTIVE && ppa.Added_at_Service_Request__c != true && participantAccountId == oldHostAccountId) {
+                     participantsToUpdate.add(new Proposal_Participant_Association__c(Id = ppa.Id, Status__c = VISIT_INACTIVE));
+-                    oldParticipants++;
+-                } else if (ppa.Status__c == VISIT_INACTIVE && ppa.Added_at_Service_Request__c == true) {
++                } else if (ppa.Status__c == VISIT_INACTIVE && ppa.Added_at_Service_Request__c == true && participantAccountId == newHostAccountId) {
+                     participantsToUpdate.add(new Proposal_Participant_Association__c(Id = ppa.Id, Status__c = VISIT_ACTIVE));
+-                    newParticipants++;
+                 }
+             }
+-            List<String> missing = new List<String>();
+-            if (oldHosts == 0) {
+-                missing.add('an Active Host (AHA) that was not added at a Service Request');
+-            }
+-            if (newHosts == 0) {
+-                missing.add('an Inactive Host (AHA) added at the Service Request');
+-            }
+-            if (oldParticipants == 0) {
+-                missing.add('an Active Participant (PPA) that was not added at a Service Request');
+-            }
+-            if (newParticipants == 0) {
+-                missing.add('an Inactive Participant (PPA) added at the Service Request');
+-            }
+-            if (!missing.isEmpty()) {
+-                throw new AuraHandledException(
+-                    'Cannot accept the Host Institution Transfer - the proposal has no ' + String.join(missing, ', no ') + '.'
+-                );
+-            }
+         }
+ 
+         try {

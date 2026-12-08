@@ -1,0 +1,210 @@
+:host {
+    display: block;
+}
+
+.ros-container {
+    padding: 16px;
+}
+
+/* ================================================================
+   BANNER
+   ================================================================ */
+
+.ros-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    height: 88px;
+    padding: 0 24px;
+    margin-bottom: 16px;
+
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ros-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.ros-banner-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+
+    border-radius: 0.5rem;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    position: relative;
+    z-index: 1;
+}
+
+.ros-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.ros-banner-text {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ros-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 20px;
+}
+
+.ros-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 16px;
+}
+
+.ros-banner-art {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.ros-banner-art lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.ros-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ros-table th {
+    background: #8b1e3f;
+    color: #ffffff;
+
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.ros-table td {
+    padding: 0.55rem 0.9rem;
+    vertical-align: middle;
+
+    font-size: 0.8125rem;
+    color: #334155;
+
+    border-bottom: 1px solid #eef1f6;
+}
+
+.ros-table tr:last-child td {
+    border-bottom: none;
+}
+
+.ros-reason-input {
+    --slds-c-input-radius-border: 8px;
+    --sds-c-input-radius-border: 8px;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+
+.ros-footer {
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 16px;
+    margin-top: 16px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+.ros-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 9px 18px;
+    margin: 0 0 0 10px;
+    border: none;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ros-pill-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.ros-pill-btn:first-child {
+    margin-left: 0;
+}
+
+.ros-pill-btn_primary {
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.ros-pill-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.ros-pill-btn_primary .ros-pill-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.ros-pill-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.ros-pill-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}

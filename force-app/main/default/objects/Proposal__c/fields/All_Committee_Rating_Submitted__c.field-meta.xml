@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Committee_Rating_Submitted__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>Each  committee member submitted rating who is having no conflict</inlineHelpText>
+    <label>All Committee Rating Submitted</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

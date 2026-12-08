@@ -1,0 +1,116 @@
+<html>
+<head>
+    <title>Application Sections Reopened</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f4f4f4; font-family:Arial, Helvetica, sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#f4f4f4; padding:24px 0;">
+    <tbody>
+        <tr>
+            <td align="center">
+
+                <!-- Main Container -->
+                <table width="600" cellpadding="0" cellspacing="0" border="0"
+                       style="width:600px; max-width:600px; background-color:#ffffff; border:1px solid #e0e0e0;">
+
+                    <tbody>
+
+                        <!-- Header -->
+                        <tr>
+                            <td style="background-color:#8b1e3f; padding:20px 32px;">
+                                <img
+                                    src="{{IA_BASE_URL}}/resource/IndiaAllianceLogo"
+                                    alt="India Alliance DBT Wellcome"
+                                    width="200"
+                                    style="display:block; width:200px; max-width:100%; height:auto; border:0;"
+                                />
+                            </td>
+                        </tr>
+
+                        <!-- Body -->
+                        <tr>
+                            <td style="padding:32px; color:#333333; font-size:14px; line-height:1.6;">
+
+                                <p style="margin:0 0 16px 0;">
+                                    Dear {!Contact.FirstName} {!Contact.LastName},
+                                </p>
+
+                                <p style="margin:0 0 16px 0;">
+                                    The following section(s) of your submitted application
+                                    have been reopened for changes.
+                                </p>
+
+                                <!-- Proposal Details -->
+                                <table width="100%" cellpadding="6" cellspacing="0" border="0"
+                                       style="border-collapse:collapse; margin:12px 0 20px 0;">
+                                    <tbody>
+                                        <tr>
+                                            <td width="110"
+                                                style="color:#666666; width:110px; white-space:nowrap; vertical-align:top; font-weight:bold;">
+                                                Proposal ID:
+                                            </td>
+
+                                            <td style="color:#333333;">
+                                                {!Proposal__c.Proposal_Id__c}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <!-- Reopened Sections -->
+                                <p style="margin:0 0 8px 0;">
+                                    <strong>Reopened Section(s):</strong>
+                                </p>
+
+                                <div style="margin:0 0 20px 0;">
+                                    {{SECTION_DETAILS}}
+                                </div>
+
+                                <!-- Information Box -->
+                                <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                                       style="border-collapse:collapse; margin:0 0 20px 0; background-color:#fafafa; border:1px solid #e5e5e5;">
+                                    <tbody>
+                                        <tr>
+                                            <td style="padding:12px 14px; color:#555555; font-size:13px; line-height:1.5;">
+                                                Please review the reopened section(s) and make the
+                                                required changes in your application.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <p style="margin:0 0 16px 0;">
+                                    Please log in to the DBT Alliance portal to make the required changes.
+                                </p>
+
+                                <p style="margin:0 0 16px 0;">
+                                    If you have any questions, please contact our support team.
+                                </p>
+
+                                <p style="margin:0;">
+                                    Regards,<br />
+                                    <strong>DBT Alliance Team</strong>
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        <!-- Footer -->
+                        <tr>
+                            <td style="background-color:#f0f0f0; padding:16px 32px; color:#999999; font-size:11px; line-height:1.4;">
+                                This is an automated message. Please do not reply directly to this email.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

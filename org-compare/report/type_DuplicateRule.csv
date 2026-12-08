@@ -1,0 +1,5 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"DuplicateRule","Contact.Standard_Rule_for_Contacts_with_Duplicate_Leads","Different","1","1","[duplicateRules/Contact.Standard_Rule_for_Contacts_with_Duplicate_Leads.duplicateRule-meta.xml] DEV+1/UAT+1 UAT: <isActive>false</isActive>DEV: <isActive>true</isActive>"
+"DuplicateRule","Lead.Standard_Lead_Duplicate_Rule","Different","1","1","[duplicateRules/Lead.Standard_Lead_Duplicate_Rule.duplicateRule-meta.xml] DEV+1/UAT+1 UAT: <isActive>false</isActive>DEV: <isActive>true</isActive>"
+"DuplicateRule","Lead.Standard_Rule_for_Leads_with_Duplicate_Contacts","Different","1","1","[duplicateRules/Lead.Standard_Rule_for_Leads_with_Duplicate_Contacts.duplicateRule-meta.xml] DEV+1/UAT+1 UAT: <isActive>false</isActive>DEV: <isActive>true</isActive>"
+"DuplicateRule","Year__c.One_record_per_Year","Only in DEV","0","0",""

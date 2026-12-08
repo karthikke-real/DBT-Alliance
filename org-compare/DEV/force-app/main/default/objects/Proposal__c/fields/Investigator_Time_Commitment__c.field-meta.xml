@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Investigator_Time_Commitment__c</fullName>
+    <inlineHelpText>What proportion of time will each investigator commit to the programme, and how does this level of engagement align with the proposed scope, milestones, and deliverables over the grant period?</inlineHelpText>
+    <label>Investigator Time Commitment</label>
+    <length>2000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

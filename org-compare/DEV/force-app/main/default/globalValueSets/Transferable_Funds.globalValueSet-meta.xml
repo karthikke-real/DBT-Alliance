@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>Staff</fullName>
+        <default>false</default>
+        <label>Staff</label>
+    </customValue>
+    <customValue>
+        <fullName>Materials and Consumables</fullName>
+        <default>false</default>
+        <label>Materials and Consumables</label>
+    </customValue>
+    <customValue>
+        <fullName>Equipment</fullName>
+        <default>false</default>
+        <label>Equipment</label>
+    </customValue>
+    <customValue>
+        <fullName>Access Charges</fullName>
+        <default>false</default>
+        <label>Access Charges</label>
+    </customValue>
+    <customValue>
+        <fullName>Animal - Purchase Cost</fullName>
+        <default>false</default>
+        <label>Animal - Purchase Cost</label>
+    </customValue>
+    <customValue>
+        <fullName>Animal - Experimental Procedure Cost</fullName>
+        <default>false</default>
+        <label>Animal - Experimental Procedure Cost</label>
+    </customValue>
+    <customValue>
+        <fullName>Animal - Maintenance Cost</fullName>
+        <default>false</default>
+        <label>Animal - Maintenance Cost</label>
+    </customValue>
+    <customValue>
+        <fullName>Animal - Associated Cost</fullName>
+        <default>false</default>
+        <label>Animal - Associated Cost</label>
+    </customValue>
+    <customValue>
+        <fullName>Travel to Meeting</fullName>
+        <default>false</default>
+        <label>Travel to Meeting</label>
+    </customValue>
+    <customValue>
+        <fullName>Miscellaneous</fullName>
+        <default>false</default>
+        <label>Miscellaneous</label>
+    </customValue>
+    <customValue>
+        <fullName>Flexible Funding</fullName>
+        <default>false</default>
+        <label>Flexible Funding</label>
+    </customValue>
+    <masterLabel>Transferable Funds</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>

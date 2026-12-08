@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Email 32_Interview Panel Notification</name>
+    <style>none</style>
+    <subject>Interview Schedule – {Interview_Date}</subject>
+    <textOnly>Dear {Panel_Member_Name},
+
+You have been confirmed as a panel member for the {Scheme_Name} interviews scheduled on {Interview_Date}. Please find the panel schedule and logistics below.
+
+Scheme: {Scheme_Name}
+Date: {Interview_Date}
+Reporting time: {Panel_Reporting_Time} ({Time_Zone})
+Venue: {Interview_Venue}
+Number of candidates: {Number_Of_Candidates}
+
+View Candidate Applications: {Portal_URL}
+
+Please review the candidate applications ahead of the interview date. If you have any questions let us know as soon as possible at grants@indiaalliance.org.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

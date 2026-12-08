@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Proposal Pre Interview Docs Returned</name>
+    <style>none</style>
+    <subject>Action Required: Recheck Your Pre-Interview Documents – {{ProjectTitle}}</subject>
+    <textOnly>Dear {{ApplicantName}},
+
+Your Pre-Interview documentation (Host Institution documents) for the proposal below has been returned by the Grants Team and needs to be rechecked.
+
+Please log in and review your Pre-Interview documents, correcting or re-uploading anything needed.
+
+Login Link: {{LoginLink}}
+
+**Proposal Details**
+
+Proposal ID: {{ProposalId}}
+
+Project Title: {{ProjectTitle}}
+
+Scheme: {{SchemeName}}
+
+Thank you for your time and continued engagement with the DBT Alliance process.
+
+Regards,
+DBT Alliance Team
+
+---
+
+This is an automated email regarding your proposal. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

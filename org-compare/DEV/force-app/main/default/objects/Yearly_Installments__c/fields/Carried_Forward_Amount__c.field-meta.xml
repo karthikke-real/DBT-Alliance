@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Carried_Forward_Amount__c</fullName>
+    <description>The previous year&apos;s Unspent Amount, copied here when the previous year closes (its last quarter is approved). Negative when the previous year was overspent. Informational.</description>
+    <inlineHelpText>Unspent amount of the previous year, carried into this year. Set automatically when the previous year closes.</inlineHelpText>
+    <label>Carried Forward From Previous Year</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

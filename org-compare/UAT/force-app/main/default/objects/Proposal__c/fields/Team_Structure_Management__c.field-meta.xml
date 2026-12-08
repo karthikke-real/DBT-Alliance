@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Team_Structure_Management__c</fullName>
+    <description>Team structure and management</description>
+    <inlineHelpText>What are the mechanisms to ensure effective integration, coordination, and synergy among the PI and Co-Investigator(s), including decision-making processes and clearly defined responsibilities?</inlineHelpText>
+    <label>Team Structure &amp; Management</label>
+    <length>6000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

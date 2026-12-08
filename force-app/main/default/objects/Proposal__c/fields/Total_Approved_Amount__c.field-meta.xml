@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Approved_Amount__c</fullName>
+    <description>On Budget Revision this field is updated on Pre-Award Stage</description>
+    <inlineHelpText>On Budget Revision this field is updated on Pre-Award Stage</inlineHelpText>
+    <label>Total Approved Amount</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

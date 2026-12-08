@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Inform About Changes</name>
+    <style>none</style>
+    <subject>Changes Information</subject>
+    <textOnly>Dear {Applicant_Name}, 
+
+We are writing to inform you that the guidelines for the {Scheme_Name} scheme have been updated (Version: {Version_Number}, effective {Effective_Date}). Since you have already started an application under this scheme, please review the revised guidelines before proceeding and update your application if required. We are reiterating the submission deadline which is {Deadline_Date}. 
+
+Summary of changes: 
+{Summary_Of_Changes} 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

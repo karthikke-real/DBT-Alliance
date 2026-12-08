@@ -1,0 +1,4 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"Workflow","Assigned_Reviewer__c","Different","0","15","[workflows/Assigned_Reviewer__c.workflow-meta.xml] DEV+0/UAT+15 UAT: <alerts> || UAT: <fullName>Send_Notification</fullName> || UAT: <description>Send Notification</description>"
+"Workflow","Proposal__c","Only in DEV","0","0",""
+"Workflow","Yearly_Schemes__c","Different","1","0","[workflows/Yearly_Schemes__c.workflow-meta.xml] DEV+1/UAT+0 DEV: <description>after approving scheme gets Publish</description>"

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fields>
+        <fullName>Old_AhaId__c</fullName>
+        <deleteConstraint>SetNull</deleteConstraint>
+        <label>Old AhaId</label>
+        <referenceTo>Applicant_Host_Association__c</referenceTo>
+        <relationshipLabel>Applicant Host Associations</relationshipLabel>
+        <relationshipName>Applicant_Host_Associations</relationshipName>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Lookup</type>
+    </fields>
+    <fields>
+        <fullName>Old_Host__c</fullName>
+        <description>Name of the host account of the old AHA (Old_AhaId__c); &quot;No Old Host&quot; when there is none.</description>
+        <externalId>false</externalId>
+        <formula>IF(ISBLANK(Old_AhaId__c) || ISBLANK(Old_AhaId__r.Host__c), &quot;No Old Host&quot;, Old_AhaId__r.Host__r.Name)</formula>
+        <label>Old Host</label>
+        <required>false</required>
+        <trackHistory>false</trackHistory>
+        <trackTrending>false</trackTrending>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>

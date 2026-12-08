@@ -1,0 +1,35 @@
+<html>
+<body>
+<table>
+<tr><td colspan="2" style="text-align:right"><img src="https://indiaalliance.my.salesforce.com/servlet/servlet.ImageServer?id=0152u000000TgduAAC&oid=00DC3000003J9sHEAA"/></td></tr>
+<tr>
+<td colspan="2"><b><u>Private and Confidential</u></b>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;width:75%">
+<b>Dr. {!Grants__c.Lead_Principal_Investigator_Full_Name__c}
+<br/>
+{!Grants__c.designation__c}
+<br/>
+{!Grants__c.LP1_Institution__c}</b>
+</td>
+<td style="text-align:right;">E-mail: team.science@indiaalliance.org<br/>
+Tel: Hyd: +91 040 4018 9445<br/>New Del: +91 011 4100 8403<br/><b>Grant Ref:
+{!Grants__c.Reference_Number__c}
+<br/>
+{!TODAY()}
+</br/>
+</td>
+</tr>
+</table>
+<br/><br/><b>Dear Dr {!Grants__c.Lead_Principal_Investigator_Full_Name__c} <br/><br/>{!Grants__c.Title__c}</b>
+<br/><br/>Thank you and your team (DELETE \'and your team\' if not applicable) for interviewing with the DBT/ Wellcome Trust India Alliance’s Grants Funding Committee for a Team Science Grant OR Clinical/Public Health Research Centre Grant. As informed earlier, your application was not successful.
+<br/><br/>The Committee assessed your application based on its own merit, assessments from reviewers, your interview with the Committee and in competition with other applications received in the cohort. Reviewers have identified both strengths and weaknesses of your proposal, which we hope you will find useful. These comments are being shared with you in the attached document.
+<br/><br/>We are unable to discuss the shared reviewers’ comments or the Committee’s decision any further.
+<br/><br/>Please be aware of our resubmission policy. As your proposal has been unsuccessful after the Funding Committee review, it cannot be re-submitted to the scheme. Please also note that you cannot re-apply to the scheme as the Lead Principal Investigator (LPI). However, you may apply as a Principal Investigator (PI) in any future round.
+<br/><br/><br/>We wish you success in your future endeavors.
+<br/><br/>Yours sincerely,<br/>India Alliance
+<br/><br/><center><img src="https://indiaalliance.my.salesforce.com/servlet/servlet.ImageServer?id=0152u000000TgdtAAC&oid=00DC3000003J9sHEAA"/></center>
+</body>
+</html>

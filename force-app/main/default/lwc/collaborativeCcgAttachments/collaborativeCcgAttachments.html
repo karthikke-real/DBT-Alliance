@@ -1,0 +1,85 @@
+<template>
+    <div class="cca-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cca-loading">
+                <lightning-spinner alternative-text="Loading Attachments..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cca-error" role="alert">{error}</p>
+            <button type="button" class="cca-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cca-title">{heading}</h2>
+            <hr class="cca-rule" />
+
+            <!-- PI Host Institution Support Letters -->
+            <section class="cca-pi-block">
+                <h3 class="cca-pi-title">PI Host Institution Support Letters</h3>
+                <p class="cca-muted">These are the same letters attached in Salaries for PIs.</p>
+                <template lwc:if={noPiLetters}>
+                    <p class="cca-muted">No PI salary support letters are currently required.</p>
+                </template>
+                <template for:each={piLetters} for:item="pi">
+                    <div key={pi.key} class="cca-pi">
+                        <p class="cca-pi-head">Host Institution Support Letter <span class={pi.statusClass}>{pi.statusText}</span></p>
+                        <p class="cca-pi-name">{pi.heading}</p>
+                        <p class="cca-muted">{salaryLetterDescription} One letter covers all salary years for this PI.</p>
+                        <template for:each={pi.docs} for:item="doc">
+                            <div key={doc.key} class="cca-doc">
+                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                <span class="cca-doc-name" title={doc.name}>{doc.name}</span>
+                                <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                    class="cca-doc-view">View letter</a>
+                            </div>
+                        </template>
+                        <template lwc:if={pi.retained}>
+                            <p class="cca-muted">Retained from an earlier salary request.</p>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={hasLegacyLetters}>
+                    <p class="cca-warn">Previously uploaded general salary letters have not been assigned to a PI and
+                        do not satisfy individual requirements.</p>
+                    <template for:each={legacyLetters} for:item="doc">
+                        <div key={doc.key} class="cca-doc">
+                            <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                            <span class="cca-doc-name" title={doc.name}>{doc.name}</span>
+                            <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                class="cca-doc-view">View previous general salary letter</a>
+                        </div>
+                    </template>
+                </template>
+            </section>
+
+            <p class="cca-help">Please attach the following files, if applicable. <span class="cca-rose">[all are
+                    optional uploads]</span> Upload one document per category.</p>
+
+            <template for:each={categories} for:item="category">
+                <section key={category.key} class="cca-category">
+                    <h3 class="cca-heading">{category.heading}</h3>
+                    <p class="cca-sub">Upload attachment</p>
+                    <template lwc:if={category.hasDocs}>
+                        <template for:each={category.docs} for:item="doc">
+                            <div key={doc.key} class="cca-doc">
+                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                <span class="cca-doc-name" title={doc.name}>{doc.name}</span>
+                                <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                    class="cca-doc-view">View</a>
+                            </div>
+                        </template>
+                        <template lwc:if={category.multiple}>
+                            <p class="cca-warn">Multiple documents were uploaded for this category.</p>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p class="cca-empty">No document uploaded.</p>
+                    </template>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

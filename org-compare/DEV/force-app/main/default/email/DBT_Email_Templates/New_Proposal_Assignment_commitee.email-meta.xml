@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>New Proposal Assignment for commitee</name>
+    <style>none</style>
+    <subject>New Proposal Assigned</subject>
+    <textOnly>DBT Alliance
+
+Dear {!Committee_Member__c.First_Name__c} {!Committee_Member__c.Last_Name__c},
+
+{!Reviewer_Assignment_Notice__c}
+
+A proposal has been assigned to you for review under the following scheme. Please review the proposal details below and proceed with the review using the secure portal.
+
+Proposal ID    {!Proposal_Committee__c.Proposal_ID_Text__c}
+Scheme    {!Proposal_Committee__c.Scheme_Name__c}
+
+Please click the button below to access the reviewer portal and proceed with the assigned proposal.
+
+Access Reviewer Portal
+
+If the button above does not work, copy and paste the following link into your browser:
+
+{!Reviewer_Portal_URL__c}
+
+If you have any questions regarding this assignment, please contact the DBT India Alliance team.
+
+Regards,
+DBT India Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

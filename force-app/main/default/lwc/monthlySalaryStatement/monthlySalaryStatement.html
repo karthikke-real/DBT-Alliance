@@ -1,0 +1,475 @@
+<template>
+    <div class="report-container">
+
+        <!-- HEADER -->
+        <div class="report-header">
+
+            <div class="header-icon">
+                <lightning-icon
+                    icon-name="standard:report"
+                    size="medium">
+                </lightning-icon>
+            </div>
+
+            <div class="header-content">
+                <h1>Monthly Salary Statement</h1>
+                <p>Review and analyze monthly salary deductions.</p>
+            </div>
+
+            <div class="header-right">
+                <lightning-icon
+                    icon-name="standard:orders"
+                    size="large">
+                </lightning-icon>
+            </div>
+
+        </div>
+
+        <!-- REPORT CARD -->
+        <div class="report-card">
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+
+                <div class="toolbar-left">
+
+                    <div class="report-icon">
+                        <lightning-icon
+                            icon-name="utility:table"
+                            size="small"
+                            variant="inverse">
+                        </lightning-icon>
+                    </div>
+
+                    <span class="report-tab">
+                        Salary Statement ({recordCount})
+                    </span>
+
+                </div>
+
+                <div class="toolbar-right">
+
+                    <lightning-button
+                        label={filterButtonLabel}
+                        icon-name="utility:filterList"
+                        variant="neutral"
+                        onclick={toggleFilters}>
+                    </lightning-button>
+
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh"
+                        title="Refresh"
+                        variant="border-filled"
+                        onclick={handleRefresh}>
+                    </lightning-button-icon>
+
+                    <lightning-button
+                        label="Export CSV"
+                        icon-name="utility:download"
+                        variant="brand"
+                        onclick={handleExport}
+                        disabled={isLoading}>
+                    </lightning-button>
+
+                </div>
+
+            </div>
+
+            <!-- FILTER SECTION - HIDDEN BY DEFAULT -->
+            <template if:true={isFilterVisible}>
+
+                <div class="filter-section">
+
+                    <div class="filter-item">
+                        <lightning-input
+                            type="date"
+                            label="Created From"
+                            value={createdFrom}
+                            onchange={handleCreatedFrom}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="filter-item">
+                        <lightning-input
+                            type="date"
+                            label="Created To"
+                            value={createdTo}
+                            onchange={handleCreatedTo}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="search-box">
+                        <lightning-input
+                            type="search"
+                            label="Search"
+                            placeholder="Search Expense, Proposal or Month..."
+                            value={searchKey}
+                            onchange={handleSearch}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <lightning-button
+                            label="Apply"
+                            variant="brand"
+                            onclick={handleApplyFilters}>
+                        </lightning-button>
+
+                        <lightning-button
+                            label="Reset"
+                            variant="neutral"
+                            onclick={handleReset}>
+                        </lightning-button>
+
+                    </div>
+
+                </div>
+
+            </template>
+
+            <!-- LOADING -->
+            <template if:true={isLoading}>
+                <div class="loading-section">
+                    <lightning-spinner
+                        alternative-text="Loading report"
+                        size="medium">
+                    </lightning-spinner>
+                </div>
+            </template>
+
+            <!-- ERROR -->
+            <template if:true={hasError}>
+                <div class="error-message">
+                    {errorMessage}
+                </div>
+            </template>
+
+            <!-- REPORT TABLE -->
+            <template if:true={hasRecords}>
+
+                <div class="table-wrapper">
+
+                    <table class="salary-table">
+
+                        <thead>
+                            <tr>
+                                <th>Expense Name</th>
+                                <th>Expense Date</th>
+                                <th>Employer Contribution NPS PF</th>
+                                <th>Leave Encashment</th>
+                                <th>LTC</th>
+                                <th>Other Irregular Benefits</th>
+                                <th>Total Deduction</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <template
+                                for:each={groupedProposals}
+                                for:item="proposal">
+
+                                <!-- PROPOSAL GROUP -->
+                                <tr
+                                    key={proposal.headerKey}
+                                    class="proposal-row">
+
+                                    <td colspan="7">
+
+                                        <lightning-icon
+                                            icon-name="standard:folder"
+                                            size="x-small">
+                                        </lightning-icon>
+
+                                        <span class="group-title">
+                                            Proposal: {proposal.proposalName}
+                                        </span>
+
+                                    </td>
+
+                                </tr>
+
+                                <template
+                                    for:each={proposal.months}
+                                    for:item="month">
+
+                                    <!-- MONTH GROUP -->
+                                    <tr
+                                        key={month.headerKey}
+                                        class="month-row">
+
+                                        <td colspan="7">
+                                            <span class="month-indicator"></span>
+                                            Expense Month: {month.monthName}
+                                        </td>
+
+                                    </tr>
+
+                                    <!-- EXPENSE DETAILS -->
+                                    <template
+                                        for:each={month.records}
+                                        for:item="exp">
+
+                                        <tr
+                                            key={exp.recordId}
+                                            class="data-row">
+
+                                            <td class="expense-name">
+                                                {exp.expenseName}
+                                            </td>
+
+                                            <td>
+                                                <template if:true={exp.expenseDate}>
+                                                    <lightning-formatted-date-time
+                                                        value={exp.expenseDate}
+                                                        year="numeric"
+                                                        month="short"
+                                                        day="2-digit">
+                                                    </lightning-formatted-date-time>
+                                                </template>
+
+                                                <template if:false={exp.expenseDate}>
+                                                    -
+                                                </template>
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-number
+                                                    value={exp.employerContribution}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-number
+                                                    value={exp.leaveEncashment}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-number
+                                                    value={exp.ltc}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-number
+                                                    value={exp.otherBenefits}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                            <td class="amount-highlight">
+                                                <lightning-formatted-number
+                                                    value={exp.totalDeduction}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                        </tr>
+
+                                    </template>
+
+                                    <!-- MONTH SUBTOTAL -->
+                                    <tr
+                                        key={month.subtotalKey}
+                                        class="subtotal-row">
+
+                                        <td colspan="2">
+                                            {month.monthName} Subtotal
+                                        </td>
+
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={month.totals.employerContribution}
+                                                format-style="currency"
+                                                currency-code="INR">
+                                            </lightning-formatted-number>
+                                        </td>
+
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={month.totals.leaveEncashment}
+                                                format-style="currency"
+                                                currency-code="INR">
+                                            </lightning-formatted-number>
+                                        </td>
+
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={month.totals.ltc}
+                                                format-style="currency"
+                                                currency-code="INR">
+                                            </lightning-formatted-number>
+                                        </td>
+
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={month.totals.otherBenefits}
+                                                format-style="currency"
+                                                currency-code="INR">
+                                            </lightning-formatted-number>
+                                        </td>
+
+                                        <td>
+                                            <lightning-formatted-number
+                                                value={month.totals.totalDeduction}
+                                                format-style="currency"
+                                                currency-code="INR">
+                                            </lightning-formatted-number>
+                                        </td>
+
+                                    </tr>
+
+                                </template>
+
+                                <!-- PROPOSAL SUBTOTAL -->
+                                <tr
+                                    key={proposal.subtotalKey}
+                                    class="proposal-subtotal-row">
+
+                                    <td colspan="2">
+                                        Proposal Subtotal
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={proposal.totals.employerContribution}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={proposal.totals.leaveEncashment}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={proposal.totals.ltc}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={proposal.totals.otherBenefits}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={proposal.totals.totalDeduction}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                </tr>
+
+                            </template>
+
+                            <!-- GRAND TOTAL -->
+                            <tr class="grand-total-row">
+
+                                <td colspan="2">GRAND TOTAL</td>
+
+                                <td>
+                                    <lightning-formatted-number
+                                        value={grandTotals.employerContribution}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </td>
+
+                                <td>
+                                    <lightning-formatted-number
+                                        value={grandTotals.leaveEncashment}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </td>
+
+                                <td>
+                                    <lightning-formatted-number
+                                        value={grandTotals.ltc}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </td>
+
+                                <td>
+                                    <lightning-formatted-number
+                                        value={grandTotals.otherBenefits}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </td>
+
+                                <td>
+                                    <lightning-formatted-number
+                                        value={grandTotals.totalDeduction}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </template>
+
+            <!-- EMPTY STATE -->
+            <template if:true={isEmpty}>
+                <div class="empty-state">
+
+                    <lightning-icon
+                        icon-name="utility:search"
+                        size="large">
+                    </lightning-icon>
+
+                    <h3>No Expense Records Found</h3>
+
+                    <p>Try changing your filters or search criteria.</p>
+
+                </div>
+            </template>
+
+            <!-- FOOTER -->
+            <div class="report-footer">
+
+                <span>
+                    Showing {recordCount} expense records
+                </span>
+
+                <span>
+                    Total Deduction: {formattedTotal}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+</template>

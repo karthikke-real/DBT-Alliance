@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>UTF-8</encodingKey>
+    <name>Refferre Invitation for Full</name>
+    <style>none</style>
+    <subject>Please Complete Details</subject>
+    <textOnly>DBT Alliance
+
+Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been added as a referee for the following India Alliance Fellowship application.
+
+Your referee role applies to the full stage of this application. You may be required to provide your recommendation and complete the relevant referee details as part of the application process.
+
+Applicant Name:  {{FirstName}} {{LastName}}
+Reference Number:  {{ProposalId}}
+Grant Title:  {{SchemeName}}
+
+Complete Your Details
+
+If the button above does not work, copy and paste the following link into your browser:
+
+{{InvitationLink}}
+
+Please note that your referee assignment is associated with the full stage of this application. You do not need to submit a separate referee request for each stage of the same application.
+
+If you were not expecting this invitation, please contact our support team.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>28_Committee Meeting</name>
+    <style>none</style>
+    <subject>Committee Meeting Schedule – {Meeting_Date}</subject>
+    <textOnly>Dear {Committee_Member_Name},
+
+This is to confirm the schedule for the upcoming {Committee_Name} meeting. Please find the details below and mark your calendar.
+
+Committee: {Committee_Name}
+Date: {Meeting_Date}
+Time: {Meeting_Time} ({Time_Zone})
+Venue / Link: {Meeting_Venue_Or_Link}
+Applications to be discussed: {Number_Of_Applications}
+
+Please ensure all your assigned evaluations are submitted before the meeting, as these will form the basis of the committee&apos;s discussion. The agenda and any pre-reading material will be shared closer to the meeting date.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

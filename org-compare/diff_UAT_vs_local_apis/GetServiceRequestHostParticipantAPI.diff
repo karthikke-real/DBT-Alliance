@@ -1,0 +1,177 @@
+﻿diff --git "a/org-compare\\UAT_apis_2026-12-04\\unpackaged\\unpackaged\\classes\\GetServiceRequestHostParticipantAPI.cls" "b/force-app\\main\\default\\classes\\GetServiceRequestHostParticipantAPI.cls"
+index f65685a..02a1470 100644
+--- "a/org-compare\\UAT_apis_2026-12-04\\unpackaged\\unpackaged\\classes\\GetServiceRequestHostParticipantAPI.cls"
++++ "b/force-app\\main\\default\\classes\\GetServiceRequestHostParticipantAPI.cls"
+@@ -9,6 +9,9 @@
+  *   proposalId     -> hosts: Applicant_Host_Association__c (Added_at_Service_Request__c = true) with the Host Account
+  *                     participants: Proposal_Participant_Association__c (Added_at_Service_Request__c = true) with the Contact
+  *                     serviceRequests: Service_Request__c (Active_Grant__c = proposalId) with their User_Documents__c
++ *                     oldHost: the host being replaced = the Old_AhaId__c tagged on the new AHA. It holds the old AHA (all
++ *                     fields), the old host Account and oldParticipants = PPAs (Added_at_Service_Request__c = false, any
++ *                     status) whose Participant's Account is the old host (all PPA fields + the Contact data)
+  *   hostAccountId  -> hostAccount: the Account details, hostAccountContacts: all Contacts of that Account
+  *
+  * At least one of proposalId / hostAccountId / serviceRequestId is required; they can be sent together.
+@@ -49,6 +52,9 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+                 response.proposalId = proposalId;
+                 response.hosts = getHosts(proposalId);
+                 response.participants = getParticipants(proposalId);
++
++                // The host being replaced (tagged in Old_AhaId__c of the new AHA) with its participants
++                response.oldHost = getOldHost(proposalId);
+             }
+ 
+             if (proposalId != null || serviceRequestId != null) {
+@@ -102,7 +108,7 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+     // Hosts added at Service Request time: AHA + the Host Account.
+     private static List<AssociationWrapper> getHosts(Id proposalId) {
+         List<Applicant_Host_Association__c> ahaList = [
+-            SELECT Id, Name, Host__c, Applicant__c, Status__c,
++            SELECT Id, Name, Host__c, Applicant__c, Status__c, Old_AhaId__c,
+                    Is_the_Host_Instituition_not_for_profit__c, Added_at_Service_Request__c
+             FROM Applicant_Host_Association__c
+             WHERE Proposal__c = :proposalId
+@@ -133,6 +139,7 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+             aw.status = aha.Status__c;
+             aw.isNonProfit = aha.Is_the_Host_Instituition_not_for_profit__c;
+             aw.addedAtServiceRequest = aha.Added_at_Service_Request__c;
++            aw.oldAssociationId = aha.Old_AhaId__c;
+             if (accountMap.containsKey(aha.Host__c)) {
+                 aw.host = new HostWrapper(accountMap.get(aha.Host__c));
+             }
+@@ -141,9 +148,88 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+         return result;
+     }
+ 
++    // The host being replaced. Found through the new AHA of the proposal (Added_at_Service_Request__c = true): its
++    // Old_AhaId__c is the old AHA (the latest new AHA that carries the tag). Returns the old AHA with all its fields, the old
++    // host Account, and the old participants = PPAs not added at a Service Request (any status) whose Contact belongs to the
++    // old host Account, with all PPA fields and the Contact data. Null when no new AHA is tagged.
++    private static OldHostWrapper getOldHost(Id proposalId) {
++        Id oldAhaId;
++        for (Applicant_Host_Association__c newAha : [
++            SELECT Old_AhaId__c
++            FROM Applicant_Host_Association__c
++            WHERE Proposal__c = :proposalId AND Added_at_Service_Request__c = true AND Old_AhaId__c != null
++            ORDER BY CreatedDate DESC
++            LIMIT 1
++        ]) {
++            oldAhaId = newAha.Old_AhaId__c;
++        }
++        if (oldAhaId == null) {
++            return null;
++        }
++
++        List<Applicant_Host_Association__c> ahaRows = Database.query(
++            'SELECT ' + allFields(Applicant_Host_Association__c.SObjectType) + ' FROM Applicant_Host_Association__c WHERE Id = :oldAhaId'
++        );
++        if (ahaRows.isEmpty()) {
++            return null;
++        }
++        OldHostWrapper result = new OldHostWrapper();
++        result.oldAhaId = oldAhaId;
++        result.oldAha = ahaRows[0];
++        result.oldParticipants = new List<OldParticipantWrapper>();
++
++        Id oldHostId = ahaRows[0].Host__c;
++        if (oldHostId == null) {
++            return result;
++        }
++        result.oldHostAccountId = oldHostId;
++        for (Account acc : [
++            SELECT Id, Name, Phone, Email__c, District__c,
++                   BillingStreet, BillingCity, BillingState, BillingPostalCode, BillingCountry
++            FROM Account
++            WHERE Id = :oldHostId
++        ]) {
++            result.oldHostAccount = new HostWrapper(acc);
++        }
++
++        List<Proposal_Participant_Association__c> ppaRows = Database.query(
++            'SELECT ' + allFields(Proposal_Participant_Association__c.SObjectType) + ' FROM Proposal_Participant_Association__c'
++            + ' WHERE Proposal__c = :proposalId AND Added_at_Service_Request__c = false AND Participant__c != null'
++            + ' AND Participant__r.AccountId = :oldHostId ORDER BY CreatedDate ASC'
++        );
++        Map<Id, ParticipantWrapper> contactDataByPpa = new Map<Id, ParticipantWrapper>();
++        for (ParticipantWrapper pw : toParticipantWrappers(ppaRows)) {
++            contactDataByPpa.put(pw.ppaId, pw);
++        }
++        for (Proposal_Participant_Association__c ppa : ppaRows) {
++            ParticipantWrapper contactData = contactDataByPpa.get(ppa.Id);
++            if (contactData == null) {
++                continue;   // the Contact can't be read
++            }
++            OldParticipantWrapper op = new OldParticipantWrapper();
++            op.oldPpaId = ppa.Id;
++            op.oldParticipantId = ppa.Participant__c;
++            op.oldPpa = ppa;
++            op.participant = contactData;
++            result.oldParticipants.add(op);
++        }
++        return result;
++    }
++
++    // Every field of the object the running user can read, for a SELECT that returns "all fields of the record".
++    private static String allFields(Schema.SObjectType objectType) {
++        List<String> names = new List<String>();
++        for (Schema.SObjectField f : objectType.getDescribe().fields.getMap().values()) {
++            if (f.getDescribe().isAccessible()) {
++                names.add(f.getDescribe().getName());
++            }
++        }
++        return String.join(names, ', ');
++    }
++
+     // Participants added at Service Request time: PPA + the Contact.
+     private static List<ParticipantWrapper> getParticipants(Id proposalId) {
+-        List<Proposal_Participant_Association__c> ppaList = [
++        return toParticipantWrappers([
+             SELECT Id, Participant__c, Roles__c, Stage__c, Status__c,
+                    Relationship_of_current_app_to_Host__c, Added_at_Service_Request__c
+             FROM Proposal_Participant_Association__c
+@@ -151,8 +237,11 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+             AND Added_at_Service_Request__c = true
+             AND Participant__c != null
+             ORDER BY CreatedDate ASC
+-        ];
++        ]);
++    }
+ 
++    // PPA + the Contact of each (a PPA whose Contact can't be read is skipped).
++    private static List<ParticipantWrapper> toParticipantWrappers(List<Proposal_Participant_Association__c> ppaList) {
+         Set<Id> contactIds = new Set<Id>();
+         for (Proposal_Participant_Association__c ppa : ppaList) {
+             contactIds.add(ppa.Participant__c);
+@@ -285,6 +374,24 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+         global List<ServiceRequestWrapper> serviceRequests; // proposalId: Service Requests with their documents
+         global HostWrapper hostAccount;                 // hostAccountId: the Account
+         global List<ContactInfo> hostAccountContacts;   // hostAccountId: the Account's Contacts
++        global OldHostWrapper oldHost;                  // proposalId: the host being replaced (Old_AhaId__c of the new AHA)
++    }
++
++    // The old host: the old AHA (every field), its Host Account, and the old participants
++    global class OldHostWrapper {
++        global Id oldAhaId;
++        global Applicant_Host_Association__c oldAha;       // all fields of the old AHA
++        global Id oldHostAccountId;
++        global HostWrapper oldHostAccount;                 // the old host Account
++        global List<OldParticipantWrapper> oldParticipants;
++    }
++
++    // An old participant: PPA (Added_at_Service_Request__c = false) whose Contact belongs to the old host Account
++    global class OldParticipantWrapper {
++        global Id oldPpaId;
++        global Id oldParticipantId;                        // the Contact Id
++        global Proposal_Participant_Association__c oldPpa; // all fields of the old PPA
++        global ParticipantWrapper participant;             // the Contact data (plus the PPA's role / stage / status)
+     }
+ 
+     global class ServiceRequestWrapper {
+@@ -353,6 +460,7 @@ global without sharing class GetServiceRequestHostParticipantAPI {
+         global String status;
+         global String isNonProfit;
+         global Boolean addedAtServiceRequest;
++        global Id oldAssociationId;    // Old_AhaId__c: the AHA this one replaces
+         global HostWrapper host;
+     }
+ 

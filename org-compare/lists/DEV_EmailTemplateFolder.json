@@ -1,0 +1,20 @@
+﻿{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "005C300000B25TuIAJ",
+      "createdByName": "Karthik K E",
+      "createdDate": "1970-01-01T00:00:00.000Z",
+      "fileName": "unfiled$public",
+      "fullName": "unfiled$public",
+      "id": "",
+      "lastModifiedById": "005C300000B25TuIAJ",
+      "lastModifiedByName": "Karthik K E",
+      "lastModifiedDate": "1970-01-01T00:00:00.000Z",
+      "manageableState": "unmanaged",
+      "namespacePrefix": "",
+      "type": "EmailTemplateFolder"
+    }
+  ],
+  "warnings": []
+}

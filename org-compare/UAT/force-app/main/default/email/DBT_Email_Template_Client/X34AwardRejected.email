@@ -1,0 +1,55 @@
+<html>
+<head>
+	<title>Application Decision Notification</title>
+</head>
+<body style="margin: 0px; padding: 0px; background-color: rgb(244, 244, 244); font-family: Arial, Helvetica, sans-serif; height: auto; min-height: auto;">
+<table cellpadding="0" cellspacing="0" style="background-color: #f4f4f4; padding: 24px 0;" width="100%">
+	<tbody>
+		<tr>
+			<td align="center">
+			<table cellpadding="0" cellspacing="0" style="background-color: #ffffff; border: 1px solid #dddddd;" width="600">
+				<tbody>
+					<tr>
+						<td style="background: linear-gradient(135deg, #8b1e3f 0%, #5c1029 100%); background-color: #8b1e3f; padding: 20px 32px; border: none;"><img alt="India Alliance DBT Wellcome" src="https://indiaalliance--dbtdev.sandbox.file.force.com/sfc/dist/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068C3000008gCOL&operationContext=DELIVERY&contentId=05TC300000ClaPJ&page=0&d=/a/C30000014QwD/i3zu30Y4ao4cuFCAaEH8sYO2CFbrvo1Qbph14P3f02U&oid=00DC3000003J9sH&dpt=null&viewId=" style="display:block; width:200px; max-width:100%; height:auto; border:0;" /></td>
+					</tr>
+					<tr>
+						<td style="padding: 32px;">
+						<div style="font-family: Arial, sans-serif; color: #333333; line-height: 1.6; font-size: 14px;">
+						<p style="margin: 0 0 16px 0;">Dear {Applicant_First_Name} {Applicant_Last_Name},</p>
+
+						<p style="margin: 0 0 20px 0;">Thank you for submitting your application ({Application_ID}) for <strong>{Scheme_Name}</strong>, and for the time and effort you put into it, including participating in the interview stage. After careful consideration by the selection committee, we regret to inform you that we are unable to offer you an award.</p>
+
+						<table cellpadding="0" cellspacing="0" style="background-color: #f9f9f9; border-left: 4px solid #8b1e3f; margin: 20px 0;" width="100%">
+							<tbody>
+								<tr>
+									<td style="padding: 16px 20px;">
+									<p style="margin: 0 0 8px 0;"><strong>Application ID:</strong> {Application_ID}</p>
+
+									<p style="margin: 0 0 8px 0;"><strong>Scheme:</strong> {Scheme_Name}</p>
+
+									
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<p style="margin: 20px 0 16px 0;">This was a highly competitive process, and this decision does not necessarily reflect on the quality or merit of your application.</p>
+
+						<p style="margin: 0 0 16px 0;">Feedback on your application will be available in your application portal shortly.</p>
+
+						<p style="margin: 0 0 20px 0;">We would like to thank you again for your interest in India Alliance.</p>
+
+						<p style="margin: 30px 0 0 0;">Regards,<br />
+						<strong>Grants Team</strong><br />
+						India Alliance</p>
+						</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			</td>
+		</tr>
+	</tbody>
+</table>
+</body>
+</html>

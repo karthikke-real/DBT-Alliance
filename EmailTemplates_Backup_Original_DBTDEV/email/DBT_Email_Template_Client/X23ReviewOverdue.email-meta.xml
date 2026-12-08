@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>23ReviewOverdue</name>
+    <style>none</style>
+    <subject>Overdue - Review Still Pending</subject>
+    <textOnly>Dear {Reviewer_Name}, 
+
+We are extremely grateful to see that you have accepted to review an application for us, details below. However, your review is now overdue. The original deadline of {Review_Deadline} has passed, and we have not yet received your review. This delay is affecting our ability to progress the application through the selection process. 
+
+Application ID: {Application_ID} 
+Scheme: {Scheme_Name} 
+Original deadline: {Review_Deadline} 
+Days overdue: {Days_Overdue} 
+
+We request you to kindly submit your review at the earliest. 
+
+Submit Your Review Now: {Review_Link} 
+
+For any questions or if you&apos;re facing difficulty completing this review, contact us at grants@indiaalliance.org as soon as possible. 
+
+Regards, 
+Grants Team 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

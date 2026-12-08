@@ -1,0 +1,34 @@
+<html>
+<body>
+<table>
+<tr><td colspan="2" style="text-align:right"><img src="https://indiaalliance.my.salesforce.com/servlet/servlet.ImageServer?id=0152u000000TgduAAC&oid=00DC3000003J9sHEAA"/></td></tr>
+<tr>
+<td colspan="2"><b><u>Private and Confidential</u></b>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;width:75%">
+<b>Dr. {!Grants__c.Lead_Principal_Investigator_Full_Name__c}
+<br/>
+{!Grants__c.designation__c}
+<br/>
+{!Grants__c.LP1_Institution__c}</b>
+</td>
+<td style="text-align:right;">E-mail: team.science@indiaalliance.org<br/>
+Tel: Hyd: +91 040 4018 9445<br/>New Del: +91 011 4100 8403<br/><b>Grant Ref:
+{!Grants__c.Reference_Number__c}
+<br/>
+{!TODAY()}
+</br/>
+</td>
+</tr>
+</table>
+<br/><br/><b>Dear Dr {!Grants__c.Lead_Principal_Investigator_Full_Name__c} <br/><br/>{!Grants__c.Title__c}</b>
+<br/><br/>DBT/ Wellcome Trust India Alliance’s Committee has considered your application for a Team Science Grant. We regret to inform you that your application has not been shortlisted to the next stage in this competition.
+<br/><br/>The Round received many high-quality submissions and the selection process was very competitive. We regret to notify you that you did not meet all the eligibility criteria provided for the call, therefore, your application did not proceed to the review stage.
+<br/><br/>We thank you for your interest in this program and appreciate the significant amount of work that you put in preparing your application. If you wish, as per India Alliance policy, you may reapply in a future TSG competition.
+<br/><br/>Please inform the other team members on this grant of this decision. We would not be writing to them individually.
+<br/><br/>We wish you success in your future endeavours.<br/><br/>With best wishes<br/><br/>Team TSG<br/>India Alliance
+<br/><br/><center><img src="https://indiaalliance.my.salesforce.com/servlet/servlet.ImageServer?id=0152u000000TgdtAAC&oid=00DC3000003J9sHEAA"/></center>
+</body>
+</html>

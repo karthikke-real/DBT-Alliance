@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>10 Application Rejected – Eligibility</name>
+    <style>none</style>
+    <subject>Application Rejected</subject>
+    <textOnly>Dear {{ApplicantName}},
+
+Thank you for your interest in {{SchemeName}} and for taking the time to submit an application. After careful review, we regret to inform you that your application ({{ProposalId}}) has not been taken forward, as it did not meet the eligibility criteria for this scheme.
+
+Application ID: {{ProposalId}}
+
+Scheme: {{SchemeName}}
+
+Reason: {{RejectionReason}}
+
+We recognise this may be disappointing news, and we encourage you to review the eligibility criteria for our other schemes, which may be a better fit for your current career stage or area of work.
+
+Thank you again for your interest in India Alliance, and we wish you well in your future endeavours.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

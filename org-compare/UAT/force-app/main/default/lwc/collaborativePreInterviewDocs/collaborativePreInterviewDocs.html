@@ -1,0 +1,77 @@
+<template>
+    <div class="cpi-container">
+        <div class="cpi-banner">
+            <div class="cpi-banner-title">Pre-Interview Details</div>
+            <div class="cpi-banner-subtitle">Publications, patents and grants of each applicant (read only).</div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="cpi-loading">
+                <lightning-spinner alternative-text="Loading details" size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="cpi-error">{error}</div>
+        </template>
+        <template lwc:elseif={hasApplicants}>
+            <!-- one tab per applicant; only the opened applicant's tables are shown -->
+            <lightning-tabset>
+                <template for:each={applicants} for:item="applicant">
+                    <lightning-tab key={applicant.key} label={applicant.tabLabel} value={applicant.key}>
+                        <template lwc:if={applicant.hasTables}>
+                            <template for:each={applicant.tables} for:item="table">
+                                <section key={table.key} class="cpi-card">
+                                    <h3 class="cpi-card-title">
+                                        <lightning-icon icon-name={table.icon} size="x-small" class="cpi-card-icon"></lightning-icon>
+                                        {table.title}
+                                    </h3>
+                                    <div class="cpi-scroll">
+                                        <table class="slds-table slds-table_bordered slds-table_cell-buffer cpi-table">
+                                            <thead>
+                                                <tr class="slds-line-height_reset">
+                                                    <template for:each={table.columns} for:item="column">
+                                                        <th key={column.key} scope="col" class="cpi-th">{column.label}</th>
+                                                    </template>
+                                                    <th scope="col" class="cpi-th cpi-added">Added at Pre-Interview</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <template for:each={table.rows} for:item="row">
+                                                    <tr key={row.key}>
+                                                        <template for:each={row.cells} for:item="cell">
+                                                            <td key={cell.key} class="cpi-td">
+                                                                <template lwc:if={cell.isLink}>
+                                                                    <a href={row.url} target="_blank" rel="noopener noreferrer" class="cpi-link">{cell.value}</a>
+                                                                </template>
+                                                                <template lwc:else>{cell.value}</template>
+                                                            </td>
+                                                        </template>
+                                                        <td class="cpi-td cpi-added">
+                                                            <lightning-input type="checkbox" variant="label-hidden" label="Added at Pre-Interview"
+                                                                checked={row.added} disabled></lightning-input>
+                                                        </td>
+                                                    </tr>
+                                                </template>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </section>
+                            </template>
+                        </template>
+                        <template lwc:else>
+                            <p class="cpi-empty">No publications, patents or grants added.</p>
+                        </template>
+                    </lightning-tab>
+                </template>
+            </lightning-tabset>
+        </template>
+        <template lwc:else>
+            <p class="cpi-empty">No applicants found for this proposal.</p>
+        </template>
+
+        <div class="cpi-footer">
+            <lightning-button variant="brand" label="Move to Pre-Award" disabled={isMoving} onclick={handleMoveToPreAward}></lightning-button>
+            <lightning-button variant="brand" label="Close" onclick={handleClose}></lightning-button>
+        </div>
+    </div>
+</template>

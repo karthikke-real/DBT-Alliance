@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>22_Pending Review</name>
+    <style>none</style>
+    <subject>Reminder: Pending Review</subject>
+    <textOnly>Dear {Reviewer_Name}, 
+
+This is a reminder that your review of the application below is pending. We would be grateful if you could complete and submit your review by {Review Deadline date} at the latest. 
+
+Application ID: {Application_ID} 
+Scheme: {Scheme_Name} 
+Review deadline: {Review_Deadline} 
+Days remaining: {Days_Remaining} 
+
+We look forward to receiving your comments as the committee relies on reviews from experts such as yourself, to shortlist applications for the final interview. 
+
+To assess this application and the peer review form, please use the link below: 
+{Access_Link} 
+
+Please do not hesitate to get in touch should you have any queries. 
+
+Regards, 
+{Sender name and designation} 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

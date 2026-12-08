@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>20ReviewerAccepted</name>
+    <style>none</style>
+    <subject>Reviewer Accepted</subject>
+    <textOnly>Dear Team, 
+
+This is to notify you that {Reviewer_Name} has accepted the review assignment for the application below. 
+
+Reviewer: {Reviewer_Name} ({Reviewer_Email}) 
+Application ID: {Application_ID} 
+Scheme: {Scheme_Name} 
+Date accepted: {Acceptance_Date} 
+Review deadline: {Review_Deadline} 
+
+View Reviewer Assignment: {Assignment_Link} 
+
+No further action is needed at this stage; the reviewer will be sent reminders as the review deadline approaches. 
+
+Regards, 
+Grants Management System 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

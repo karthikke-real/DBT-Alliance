@@ -1,0 +1,6 @@
+﻿"Type","Component","Status","LinesOnlyInDEV","LinesOnlyInUAT","Details"
+"QuickAction","Proposal__c.Budget_Revision","Only in DEV","0","0",""
+"QuickAction","Yearly_Schemes__c.Assign_Committee_Members","Different","1","1","[quickActions/Yearly_Schemes__c.Assign_Committee_Members.quickAction-meta.xml] DEV+1/UAT+1 UAT: <label>Add Committee Members</label>DEV: <label>Assign Committee Members</label>"
+"QuickAction","Yearly_Schemes__c.Assign_Reviewers","Different","1","1","[quickActions/Yearly_Schemes__c.Assign_Reviewers.quickAction-meta.xml] DEV+1/UAT+1 UAT: <label>Add Reviewers</label>DEV: <label>Assign Reviewers</label>"
+"QuickAction","Yearly_Schemes__c.Assign_Reviewers_2","Only in UAT","0","0",""
+"QuickAction","Yearly_Schemes__c.Clone1","Only in UAT","0","0",""

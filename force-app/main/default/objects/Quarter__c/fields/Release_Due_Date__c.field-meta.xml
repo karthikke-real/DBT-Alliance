@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Release_Due_Date__c</fullName>
+    <description>Date of the first scheduled release in this quarter (counted from the grant start in calendar steps). A payment is Overdue when this date has passed and the scheduled amount is not fully paid.</description>
+    <label>Release Due Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

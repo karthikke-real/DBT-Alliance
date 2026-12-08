@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <description>Post a Query Template -Query Completion template to Applicants</description>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <letterhead>India_Alliance</letterhead>
+    <name>Post a Query Template -Query Completion template to Applicants</name>
+    <style>freeForm</style>
+    <subject>{!Issues__c.Issue_Title__c} - {!Issues__c.Name} is Resolved.</subject>
+    <textOnly>Dear {!User.Name},
+
+Application has Submitted Successfully and you need more Clarification on this Application Please click on the below link .
+{!Grants__c.Link}
+
+
+Thanks &amp; Regards,
+Inida Alliance Team</textOnly>
+    <type>html</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

@@ -1,0 +1,465 @@
+<template>
+    <div class="cab-root">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cab-loading">
+                <lightning-spinner alternative-text="Loading budget..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <section class="cab-card">
+                <p class="cab-error" role="alert">{error}</p>
+                <button type="button" class="cab-btn" onclick={handleRetry}>Retry</button>
+            </section>
+        </template>
+
+        <template lwc:elseif={hasData}>
+
+            <div class="cab-banner">
+                <lightning-icon icon-name="utility:warning" size="small" variant="inverse" class="cab-banner-icon">
+                </lightning-icon>
+                <div>
+                    <h2 class="cab-banner-title">Budget Instructions</h2>
+                    <p class="cab-banner-text">While preparing the budget, please be mindful of costing guidelines,
+                        particularly the disallowed costs. All requests made in this section should be commensurate
+                        with the objectives of the proposal and supported with strong justification.</p>
+                </div>
+            </div>
+
+            <h2 class="cab-title">{heading}</h2>
+
+            <template lwc:if={noLead}>
+                <p class="cab-warning">No investigators are on this application yet, so there is no budget to show.</p>
+            </template>
+
+            <div class="cab-tabs" role="tablist" aria-label="Budget subsections">
+                <template for:each={tabs} for:item="tab">
+                    <button key={tab.key} type="button" role="tab" class={tab.tabClass} data-key={tab.key}
+                        onclick={handleTab}>{tab.text}</button>
+                </template>
+            </div>
+
+            <!-- A. Salaries for PIs -->
+            <template lwc:if={isPi}>
+                <section class="cab-card">
+                    <h3 class="cab-heading">{piView.title}</h3>
+                    <p class="cab-text">{piView.intro}</p>
+                    <div class="cab-table-wrap">
+                        <table class="cab-table cab-table_wide">
+                            <thead>
+                                <tr class="cab-th-light">
+                                    <th>Investigator</th>
+                                    <template for:each={yearHeaders} for:item="header">
+                                        <th key={header.key}>{header.label}</th>
+                                    </template>
+                                    <th>Total Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={piView.rows} for:item="row">
+                                    <tr key={row.key}>
+                                        <td>{row.investigator}</td>
+                                        <template for:each={row.cells} for:item="cell">
+                                            <td key={cell.key}>{cell.value}</td>
+                                        </template>
+                                        <td>{row.total}</td>
+                                    </tr>
+                                </template>
+                                <template lwc:if={piView.noRows}>
+                                    <tr>
+                                        <td colspan={yearColspan} class="cab-empty">No salary amounts have been entered.</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <div class="cab-just">
+                    <p class="cab-just-label">{piView.justification.label}</p>
+                    <div class="cab-box">
+                        <lightning-formatted-rich-text value={piView.justification.value}>
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Animals sub-tabs -->
+            <template lwc:if={isAnimals}>
+                <section class="cab-card">
+                    <h3 class="cab-heading">Animal Research Costs</h3>
+                    <div class="cab-subtabs">
+                        <template for:each={animalTabs} for:item="sub">
+                            <button key={sub.key} type="button" class={sub.tabClass} data-key={sub.key}
+                                onclick={handleAnimalTab}>{sub.text}</button>
+                        </template>
+                    </div>
+                    <template lwc:if={showAnimalCostTable}>
+                        <h4 class="cab-subheading">{animalCostView.title}</h4>
+                        <div class="cab-table-wrap">
+                            <table class="cab-table cab-table_wide">
+                                <thead>
+                                    <tr class="cab-th-light">
+                                        <th>Species</th>
+                                        <th>Strain</th>
+                                        <th>Cost per Animal (INR)</th>
+                                        <th>Year Required</th>
+                                        <th>{animalCostView.placeLabel}</th>
+                                        <th>Total Number</th>
+                                        <th>Total Cost (INR)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={animalCostView.rows} for:item="row">
+                                        <tr key={row.key}>
+                                            <td>{row.species}</td>
+                                            <td>{row.strain}</td>
+                                            <td>{row.cost}</td>
+                                            <td>{row.year}</td>
+                                            <td>{row.place}</td>
+                                            <td>{row.number}</td>
+                                            <td class="cab-red">{row.total}</td>
+                                        </tr>
+                                    </template>
+                                    <template lwc:if={animalCostView.noRows}>
+                                        <tr>
+                                            <td colspan="7" class="cab-empty">No entries.</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                                <template lwc:if={animalCostView.hasRows}>
+                                    <tfoot>
+                                        <tr class="cab-total">
+                                            <td colspan="6">Total</td>
+                                            <td class="cab-red">{animalCostView.grandTotal}</td>
+                                        </tr>
+                                    </tfoot>
+                                </template>
+                            </table>
+                        </div>
+                        <div class="cab-just">
+                            <p class="cab-just-label">{animalCostView.justification.label}</p>
+                            <div class="cab-box">
+                                <lightning-formatted-rich-text value={animalCostView.justification.value}>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                    </template>
+                </section>
+            </template>
+
+            <!-- B, E, G, J and Animals > Associated Costs -->
+            <template lwc:if={showYearTable}>
+                <section class="cab-card">
+                    <template lwc:if={showMainYearHeading}>
+                        <h3 class="cab-heading">{yearView.heading}</h3>
+                    </template>
+                    <template lwc:if={isAnimals}>
+                        <h4 class="cab-subheading">{yearView.heading}</h4>
+                    </template>
+                    <div class="cab-table-wrap">
+                        <table class="cab-table cab-table_wide">
+                            <thead>
+                                <tr class="cab-th-light">
+                                    <th>{yearView.firstLabel}</th>
+                                    <template for:each={yearHeaders} for:item="header">
+                                        <th key={header.key}>{header.label}</th>
+                                    </template>
+                                    <th>Total Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={yearView.rows} for:item="row">
+                                    <tr key={row.key}>
+                                        <td>{row.label}</td>
+                                        <template for:each={row.cells} for:item="cell">
+                                            <td key={cell.key}>{cell.value}</td>
+                                        </template>
+                                        <td class="cab-red">{row.total}</td>
+                                    </tr>
+                                </template>
+                                <template lwc:if={yearView.noRows}>
+                                    <tr>
+                                        <td colspan={yearColspan} class="cab-empty">No entries.</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                            <template lwc:if={yearView.hasRows}>
+                                <tfoot>
+                                    <tr class="cab-total">
+                                        <td>Total</td>
+                                        <template for:each={yearView.totalCells} for:item="cell">
+                                            <td key={cell.key}>{cell.value}</td>
+                                        </template>
+                                        <td class="cab-red">{yearView.grandTotal}</td>
+                                    </tr>
+                                </tfoot>
+                            </template>
+                        </table>
+                    </div>
+                    <div class="cab-just">
+                        <p class="cab-just-label">{yearView.justification.label}</p>
+                        <div class="cab-box">
+                            <lightning-formatted-rich-text value={yearView.justification.value}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- C, D. Training -->
+            <template lwc:if={isTraining}>
+                <section class="cab-card">
+                    <h3 class="cab-heading">{trainingView.title}</h3>
+                    <div class="cab-table-wrap">
+                        <table class="cab-table">
+                            <thead>
+                                <tr class="cab-th-light">
+                                    <th>{trainingView.countLabel}</th>
+                                    <th>Location/Host Institution</th>
+                                    <th>Duration (months)</th>
+                                    <th>Year of grant</th>
+                                    <th>Total Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={trainingView.rows} for:item="row">
+                                    <tr key={row.key}>
+                                        <td>{row.count}</td>
+                                        <td>{row.institution}</td>
+                                        <td>{row.months}</td>
+                                        <td>{row.year}</td>
+                                        <td>{row.cost}</td>
+                                    </tr>
+                                </template>
+                                <template lwc:if={trainingView.noRows}>
+                                    <tr>
+                                        <td colspan="5" class="cab-empty">No entries.</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <div class="cab-just">
+                    <p class="cab-just-label">{trainingView.justification.label}</p>
+                    <div class="cab-box">
+                        <lightning-formatted-rich-text value={trainingView.justification.value}>
+                        </lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+
+            <!-- F. Equipment -->
+            <template lwc:if={isEquipment}>
+                <section class="cab-card">
+                    <h3 class="cab-heading">Equipment</h3>
+                    <div class="cab-table-wrap">
+                        <table class="cab-table cab-table_wide">
+                            <thead>
+                                <tr class="cab-th-light">
+                                    <th>Equipment Name</th>
+                                    <th>Year Required</th>
+                                    <th>Quantity</th>
+                                    <th>Cost per Item (INR)</th>
+                                    <th>Maintenance Charges (INR)</th>
+                                    <th>Contribution from other sources (INR)</th>
+                                    <th>Total Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={equipmentView.rows} for:item="row">
+                                    <tr key={row.key}>
+                                        <td>{row.name}</td>
+                                        <td>{row.year}</td>
+                                        <td>{row.quantity}</td>
+                                        <td>{row.costPerItem}</td>
+                                        <td>{row.maintenance}</td>
+                                        <td>{row.contribution}</td>
+                                        <td class="cab-red">{row.total}</td>
+                                    </tr>
+                                </template>
+                                <template lwc:if={equipmentView.noRows}>
+                                    <tr>
+                                        <td colspan="7" class="cab-empty">No entries.</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                            <template lwc:if={equipmentView.hasRows}>
+                                <tfoot>
+                                    <tr class="cab-total">
+                                        <td colspan="6">Total</td>
+                                        <td class="cab-red">{equipmentView.grandTotal}</td>
+                                    </tr>
+                                </tfoot>
+                            </template>
+                        </table>
+                    </div>
+                    <div class="cab-just">
+                        <p class="cab-just-label">{equipmentView.justification.label}</p>
+                        <div class="cab-box">
+                            <lightning-formatted-rich-text value={equipmentView.justification.value}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- I. Travel -->
+            <template lwc:if={isTravel}>
+                <section class="cab-card">
+                    <div class="cab-info">
+                        <lightning-icon icon-name="utility:info" size="x-small" class="cab-info-icon">
+                        </lightning-icon>
+                        <div>
+                            <p class="cab-info-title">Travel Guidelines</p>
+                            <ul class="cab-info-list">
+                                <li>Maximum allowed total amount for travel to meetings is ₹7,00,000 across the
+                                    fellowship duration.</li>
+                                <li>Maximum 1 entry allowed</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 class="cab-heading">Travel to Meetings</h3>
+                    <template for:each={travelView.rows} for:item="row">
+                        <div class="cab-pair" key={row.key}>
+                            <div>
+                                <p class="cab-field-label">Year</p>
+                                <div class="cab-box">{row.year}</div>
+                            </div>
+                            <div>
+                                <p class="cab-field-label">Total (INR)</p>
+                                <div class="cab-box">{row.total}</div>
+                            </div>
+                        </div>
+                    </template>
+                    <template lwc:if={travelView.overCap}>
+                        <p class="cab-over">Total amount cannot exceed ₹7,00,000</p>
+                    </template>
+                    <div class="cab-just">
+                        <p class="cab-just-label">{travelView.justification.label}</p>
+                        <div class="cab-box">
+                            <lightning-formatted-rich-text value={travelView.justification.value}>
+                            </lightning-formatted-rich-text>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <!-- Flexible Funding -->
+            <template lwc:if={isFlexible}>
+                <section class="cab-card">
+                    <div class="cab-row">
+                        <h3 class="cab-heading">Flexible Funding Allowance</h3>
+                        <div class="cab-cap">
+                            <div class="cab-cap-label">Budget Cap</div>
+                            <div class={flexibleView.capClass}>{flexibleView.cap}</div>
+                        </div>
+                    </div>
+                    <p class="cab-text">{flexibleIntro}</p>
+                    <p class="cab-text">{flexibleView.durationNote}</p>
+                    <template lwc:if={flexibleView.overCap}>
+                        <p class="cab-warning">{flexibleView.capMessage}</p>
+                    </template>
+
+                    <div class="cab-table-wrap cab-gap">
+                        <table class="cab-table">
+                            <thead>
+                                <tr class="cab-th-light">
+                                    <template for:each={flexibleView.headers} for:item="header">
+                                        <th key={header.key}>{header.label}</th>
+                                    </template>
+                                    <th>Total Cost (INR)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <template for:each={flexibleView.allowance} for:item="cell">
+                                        <td key={cell.key}>{cell.value}</td>
+                                    </template>
+                                    <td class="cab-red">{flexibleView.allowanceTotal}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="cab-note">No user input is required for this section.</p>
+                </section>
+            </template>
+
+            <!-- Overall Budget -->
+            <template lwc:if={isOverall}>
+                <section class="cab-card">
+                    <h3 class="cab-heading cab-heading_rose">{overallView.letter}. Overall Budget</h3>
+
+                    <div class="cab-o-block">
+                        <h4 class="cab-o-title">Year-wise Budget Summary</h4>
+                        <div class="cab-table-wrap">
+                            <table class="cab-table cab-o-table">
+                                <thead>
+                                    <tr>
+                                        <th class="cab-o-corner">Budget category</th>
+                                        <template for:each={overallView.headers} for:item="header">
+                                            <th key={header.key} class="cab-center">{header.label}</th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={overallView.summaryRows} for:item="row">
+                                        <tr key={row.key} class={row.rowClass}>
+                                            <th scope="row" class="cab-o-label">{row.label}</th>
+                                            <template for:each={row.cells} for:item="cell">
+                                                <td key={cell.key} class="cab-center">{cell.value}</td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                                <tfoot>
+                                    <tr class={overallView.totalRow.rowClass}>
+                                        <th scope="row" class="cab-o-label">{overallView.totalRow.label}</th>
+                                        <template for:each={overallView.totalRow.cells} for:item="cell">
+                                            <td key={cell.key} class="cab-center">{cell.value}</td>
+                                        </template>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="cab-o-block">
+                        <h4 class="cab-o-title">{overallView.grandTitle}</h4>
+                        <p class="cab-text">{overallView.grandIntro}</p>
+                        <template lwc:if={overallView.capWarning}>
+                            <p class="cab-warning" role="alert">{overallView.capWarning}</p>
+                        </template>
+                        <div class="cab-table-wrap">
+                            <table class="cab-table cab-o-table">
+                                <thead>
+                                    <tr>
+                                        <th class="cab-o-corner">Budget calculation</th>
+                                        <template for:each={overallView.headers} for:item="header">
+                                            <th key={header.key} class="cab-center">{header.label}</th>
+                                        </template>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={overallView.grandRows} for:item="row">
+                                        <tr key={row.key} class={row.rowClass}>
+                                            <th scope="row" class="cab-o-label">{row.label}</th>
+                                            <template for:each={row.cells} for:item="cell">
+                                                <td key={cell.key} class="cab-center">{cell.value}</td>
+                                            </template>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p class="cab-note">{overallView.durationNote}</p>
+                    <p class="cab-note">{overallView.note}</p>
+                    <p class={overallView.capNoteClass}>{overallView.capNote}</p>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

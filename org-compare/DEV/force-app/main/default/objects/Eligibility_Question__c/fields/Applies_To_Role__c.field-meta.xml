@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Applies_To_Role__c</fullName>
+    <description>PI roles required to answer this question. Blank legacy values are treated as All PIs.</description>
+    <label>Applies to Role</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>All PIs</fullName>
+                <default>true</default>
+                <label>All PIs</label>
+            </value>
+            <value>
+                <fullName>Team Lead PI</fullName>
+                <default>false</default>
+                <label>Team Lead PI</label>
+            </value>
+            <value>
+                <fullName>Team PI</fullName>
+                <default>false</default>
+                <label>Team PI</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

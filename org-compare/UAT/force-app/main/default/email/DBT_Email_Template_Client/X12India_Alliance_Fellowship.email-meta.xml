@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>12India Alliance Fellowship</name>
+    <style>none</style>
+    <subject>India Alliance Fellowship – Full application invitation</subject>
+    <textOnly>Dear {Applicant_Last_Name}, 
+
+Congratulations! Following review of your preliminary application for {Scheme_Name} ({Application_ID}), we are pleased to invite you to submit a full application as the next stage of the selection process. 
+
+Application Details:
+- Application ID: {Application_ID} 
+- Scheme: {Scheme_Name} 
+- Full application opens: {Stage2_Open_Date} 
+- Full application deadline: {Stage2_Deadline_Date} 
+
+Please note the following: 
+- Submit early: Complete your application well ahead of the deadline to avoid last-minute issues. 
+- Final submission: Only the Fellowship Supervisor can submit the application to India Alliance. 
+- Follow guidance: Adhere strictly to instructions for the Abstract and Proposal sections to support effective peer review. 
+- Scope: Substantive changes to the proposal title or core aims are not permitted. 
+- Post-submission edits: Applications cannot be modified once submitted. 
+- Role confirmations: Notify all participants in advance to confirm their roles and upload required letters via portal. 
+- Budget preparation: Work with experienced colleagues, Research Management/Finance teams to develop a realistic budget. See scheme guidelines: {link} 
+- Costing template: Attached with this email and provided for guidance only; do not upload with your application. 
+- Deadline adherence: Applications not submitted by the deadline will be treated as withdrawn. 
+- Queries and support: Clarification queries will be addressed until Date Month 202. Report technical issues promptly (by … Month 202., EOD); support will be available up to the final deadline (… Month 202.., 02:00 PM IST). 
+
+Please acknowledge receipt of this email and let me know if any clarification is required. 
+
+Regards, 
+Sender Name, designation 
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

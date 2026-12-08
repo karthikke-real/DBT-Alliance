@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>false</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Welcome Email</name>
+    <style>none</style>
+    <subject>Welcome to the India Alliance Grants Portal {!Contact.Title__c} {!Contact.Name}</subject>
+    <textOnly>Dear {!Contact.Title__c} {!Contact.Name},
+
+Welcome to the India Alliance Grants Portal!
+
+Your portal account has been successfully created. You can now log in to manage your profile, apply for research fellowship schemes, submit reports, and track your application progress.
+
+Account Details:
+- Registered User: {!Contact.Title__c} {!Contact.Name}
+- Registered Email: {!Contact.Email}
+
+Please log in to the portal and ensure your profile information is complete before submitting any scheme applications.
+
+If you have any technical issues or questions regarding the portal, feel free to contact the Grants Team.
+
+Best regards,
+Grants Team
+DBT Wellcome Trust India Alliance
+
+--------------------------------------------------
+This is an automated notification sent from Salesforce. Please do not reply directly to this message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

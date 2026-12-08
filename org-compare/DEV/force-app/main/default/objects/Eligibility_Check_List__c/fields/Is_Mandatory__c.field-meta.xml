@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Mandatory__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Whether this checklist question is mandatory for the reviewer to answer.</description>
+    <inlineHelpText>Whether this checklist question is mandatory for the reviewer to answer.</inlineHelpText>
+    <label>Is Mandatory</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

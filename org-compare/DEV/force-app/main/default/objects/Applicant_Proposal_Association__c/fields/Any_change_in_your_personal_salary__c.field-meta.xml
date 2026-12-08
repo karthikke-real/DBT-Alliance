@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Any_change_in_your_personal_salary__c</fullName>
+    <label>Any change in your personal salary?</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>No change</fullName>
+                <default>false</default>
+                <label>No change</label>
+            </value>
+            <value>
+                <fullName>Yes,salary/support arrangement has changed</fullName>
+                <default>false</default>
+                <label>Yes,salary/support arrangement has changed</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

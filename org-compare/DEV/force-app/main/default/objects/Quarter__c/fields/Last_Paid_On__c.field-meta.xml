@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Paid_On__c</fullName>
+    <description>Latest Payment Date of the successful payments tagged to this quarter. Maintained by Apex.</description>
+    <label>Last Paid On</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>DateTime</type>
+</CustomField>

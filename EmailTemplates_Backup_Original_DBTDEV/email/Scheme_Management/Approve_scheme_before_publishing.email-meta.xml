@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Approve scheme before publishing</name>
+    <style>none</style>
+    <subject>Action Required: Approve Scheme – {!Yearly_Schemes__c.Scheme_Items__r.Name}</subject>
+    <textOnly>Dear Approver,
+
+A new scheme configuration has been prepared and requires your review and approval before it can be published.
+
+Scheme Details:
+- Scheme Name: {!Yearly_Schemes__c.Scheme_Items__r.Name}
+- Action: Approval Required Prior to Publishing
+
+Please log in to Salesforce to review the scheme details and complete the approval process.
+
+Best regards,
+Grants Team
+DBT Wellcome Trust India Alliance
+
+--------------------------------------------------
+This is an automated notification sent from Salesforce. Please do not reply directly to this message.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

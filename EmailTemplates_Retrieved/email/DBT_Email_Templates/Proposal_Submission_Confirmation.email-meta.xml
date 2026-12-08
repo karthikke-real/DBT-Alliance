@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>Proposal Submission Confirmation</name>
+    <style>none</style>
+    <subject>Proposal Submitted</subject>
+    <textOnly>DBT Alliance
+
+Dear {{ApplicantName}},
+
+We are pleased to confirm that your application has been submitted successfully to DBT Alliance.
+
+Submission details:
+
+Proposal ID: {{ProposalId}}
+Project Title: {{ProjectTitle}}
+
+You can log in to the DBT Alliance portal at any time to track the status of your application.
+
+If you did not initiate this submission, please contact our support team immediately.
+
+Regards,
+DBT Alliance Team
+
+This is an automated message. Please do not reply directly to this email.</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

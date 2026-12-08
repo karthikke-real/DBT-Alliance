@@ -1,0 +1,111 @@
+﻿{
+  "status": 0,
+  "result": [
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "reports/Sales_Marketing_Reports",
+      "fullName": "Sales_Marketing_Reports",
+      "id": "00l2v000003EJu5AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "005HF000005x1dQYAQ",
+      "createdByName": "saurabh girhe",
+      "createdDate": "1970-01-01T00:00:00.000Z",
+      "fileName": "unfiled$public",
+      "fullName": "unfiled$public",
+      "id": "",
+      "lastModifiedById": "005HF000005x1dQYAQ",
+      "lastModifiedByName": "saurabh girhe",
+      "lastModifiedDate": "1970-01-01T00:00:00.000Z",
+      "manageableState": "unmanaged",
+      "namespacePrefix": "",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "reports/Sales_and_Marketing_Reports",
+      "fullName": "Sales_and_Marketing_Reports",
+      "id": "00l2v000003EJu3AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "reports/DashboardReportsAdoption",
+      "fullName": "DashboardReportsAdoption",
+      "id": "00l2v000003EJu4AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "005HF000005x1dQYAQ",
+      "createdByName": "saurabh girhe",
+      "createdDate": "2026-10-05T13:24:28.000Z",
+      "fileName": "reports/DBTReports",
+      "fullName": "DBTReports",
+      "id": "00lHF000001bZmDYAU",
+      "lastModifiedById": "005HF000005x1dQYAQ",
+      "lastModifiedByName": "saurabh girhe",
+      "lastModifiedDate": "2026-10-05T13:24:28.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-04T02:34:55.000Z",
+      "fileName": "reports/IAGrants",
+      "fullName": "IAGrants",
+      "id": "00l2u000000gmxmAAA",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-04T02:34:55.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "0052v00000bJrWDAA0",
+      "createdByName": "IT ADMIN",
+      "createdDate": "2019-08-06T08:38:19.000Z",
+      "fileName": "reports/Service_Dashboards_Reports",
+      "fullName": "Service_Dashboards_Reports",
+      "id": "00l2v000003EJu2AAG",
+      "lastModifiedById": "0052v00000bJrWDAA0",
+      "lastModifiedByName": "IT ADMIN",
+      "lastModifiedDate": "2019-08-06T08:38:19.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    },
+    {
+      "createdById": "0052v00000dlklPAAQ",
+      "createdByName": "Phaneendra Arigachetta",
+      "createdDate": "2020-05-06T03:08:18.000Z",
+      "fileName": "reports/DB_Adoption",
+      "fullName": "DB_Adoption",
+      "id": "00l2u000000gmyBAAQ",
+      "lastModifiedById": "0052v00000dlklPAAQ",
+      "lastModifiedByName": "Phaneendra Arigachetta",
+      "lastModifiedDate": "2020-05-06T03:08:18.000Z",
+      "manageableState": "unmanaged",
+      "type": "ReportFolder"
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,140 @@
+<template>
+    <!-- MODE A: launcher card + overlay popup (Proposal Record Page, when enabled) -->
+    <template lwc:if={showLaunchButton}>
+        <lightning-card title={cardTitle} icon-name="standard:event">
+            <div class="slds-p-horizontal_small slds-p-bottom_x-small">
+                <button type="button" class="sis-btn sis-btn_primary" onclick={handleOpen} disabled={isSaving}>
+                    <span>{buttonLabel}</span>
+                </button>
+            </div>
+        </lightning-card>
+
+        <template lwc:if={isModalOpen}>
+            <div class="sis-overlay">
+                <div class="sis-card sis-card_modal">
+                    <div class="sis-banner">
+                        <div class="sis-banner-icon">
+                            <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+                        </div>
+                        <div class="sis-banner-text">
+                            <div class="sis-banner-title">Schedule Interview</div>
+                            <div class="sis-banner-subtitle">Set the date, time and status for this interview.</div>
+                        </div>
+                        <button type="button" class="sis-close-btn" title="Close" onclick={handleCancel}>
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                    </div>
+
+                    <div class="sis-body">
+                        <template lwc:if={isSaving}>
+                            <lightning-spinner alternative-text="Saving" size="small"></lightning-spinner>
+                        </template>
+
+                        <template lwc:if={showProposalPicker}>
+                            <div class="sis-field sis-field_full">
+                                <lightning-record-picker label="Proposal" placeholder="Search Proposals..."
+                                    object-api-name="Proposal__c" required value={selectedProposalId}
+                                    onchange={handleProposalChange}></lightning-record-picker>
+                            </div>
+                        </template>
+
+                        <lightning-record-edit-form object-api-name="Interview__c">
+                            <div class="sis-grid">
+                                <div class="sis-field">
+                                    <lightning-input-field field-name="Start_Date_Time__c" required></lightning-input-field>
+                                </div>
+                                <div class="sis-field">
+                                    <lightning-input-field field-name="End_Date_Time__c"></lightning-input-field>
+                                </div>
+                                <div class="sis-field">
+                                    <lightning-input-field field-name="Status__c" value={defaultStatus}></lightning-input-field>
+                                </div>
+                                <div class="sis-field">
+                                    <lightning-input-field field-name="Online__c"></lightning-input-field>
+                                </div>
+                                <div class="sis-field">
+                                    <lightning-input-field field-name="Venue__c"></lightning-input-field>
+                                </div>
+                            </div>
+                        </lightning-record-edit-form>
+
+                        <template lwc:if={errorMessage}>
+                            <div class="sis-error" role="alert">{errorMessage}</div>
+                        </template>
+                    </div>
+
+                    <div class="sis-footer">
+                        <button type="button" class="sis-btn sis-btn_secondary" onclick={handleCancel} disabled={isSaving}>
+                            <span>Cancel</span>
+                        </button>
+                        <button type="button" class="sis-btn sis-btn_primary" onclick={handleSave} disabled={isSaving}>
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </template>
+
+    <!-- MODE B: inline card (Record Action / default) -->
+    <template lwc:else>
+        <div class="sis-card">
+            <div class="sis-banner">
+                <div class="sis-banner-icon">
+                    <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+                </div>
+                <div class="sis-banner-text">
+                    <div class="sis-banner-title">Schedule Interview</div>
+                    <div class="sis-banner-subtitle">Set the date, time and status for this interview.</div>
+                </div>
+            </div>
+
+            <div class="sis-body">
+                <template lwc:if={isSaving}>
+                    <lightning-spinner alternative-text="Saving" size="medium"></lightning-spinner>
+                </template>
+
+                <template lwc:if={showProposalPicker}>
+                    <div class="sis-field sis-field_full">
+                        <lightning-record-picker label="Proposal" placeholder="Search Proposals..."
+                            object-api-name="Proposal__c" required value={selectedProposalId}
+                            onchange={handleProposalChange}></lightning-record-picker>
+                    </div>
+                </template>
+
+                <lightning-record-edit-form object-api-name="Interview__c">
+                    <div class="sis-grid">
+                        <div class="sis-field">
+                            <lightning-input-field field-name="Start_Date_Time__c" required></lightning-input-field>
+                        </div>
+                        <div class="sis-field">
+                            <lightning-input-field field-name="End_Date_Time__c"></lightning-input-field>
+                        </div>
+                        <div class="sis-field">
+                            <lightning-input-field field-name="Status__c" value={defaultStatus}></lightning-input-field>
+                        </div>
+                        <div class="sis-field">
+                            <lightning-input-field field-name="Online__c"></lightning-input-field>
+                        </div>
+                        <div class="sis-field">
+                            <lightning-input-field field-name="Venue__c"></lightning-input-field>
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+
+                <template lwc:if={errorMessage}>
+                    <div class="sis-error" role="alert">{errorMessage}</div>
+                </template>
+            </div>
+
+            <div class="sis-footer">
+                <button type="button" class="sis-btn sis-btn_secondary" onclick={handleCancel} disabled={isSaving}>
+                    <span>Cancel</span>
+                </button>
+                <button type="button" class="sis-btn sis-btn_primary" onclick={handleSave} disabled={isSaving}>
+                    <span>Save</span>
+                </button>
+            </div>
+        </div>
+    </template>
+</template>

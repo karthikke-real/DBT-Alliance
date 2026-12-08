@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>MCG Programme Coordinator Notification</name>
+    <style>none</style>
+    <subject>India Alliance - Programme Coordinator notification: {{ProposalId}}</subject>
+    <textOnly>Dear {{Title}} {{FirstName}} {{LastName}},
+
+You have been listed as the Programme Coordinator for the Multi-institutional Collaborative Grants (MCG) proposal {{ProposalId}}, with organisation {{Organisation}}.
+
+The Programme Coordinator&apos;s responsibilities include managing grant operations, liaising with India Alliance, organising regular team meetings, and coordinating reporting requirements.
+
+This email is for your information. No portal login, form completion, or document upload is required in response to this notification. Please contact the Team Lead PI if your details need to be corrected.
+
+Regards,
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>

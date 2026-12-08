@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invited_For_Post_Interview_Award__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set true once the Post-Interview/Pre-Award eligibility email has actually been sent to the applicant (Pre-Interview sub-tab &quot;Send Email&quot;).</description>
+    <inlineHelpText>Set true once the Post-Interview/Pre-Award eligibility email has actually been sent to the applicant.</inlineHelpText>
+    <label>Invited for Post-Interview/Award</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

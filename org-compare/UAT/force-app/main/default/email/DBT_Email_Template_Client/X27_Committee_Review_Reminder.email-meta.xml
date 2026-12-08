@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <available>true</available>
+    <encodingKey>ISO-8859-1</encodingKey>
+    <name>27_Committee Review Reminder</name>
+    <style>none</style>
+    <subject>Committee Review Reminder</subject>
+    <textOnly>Dear {Committee_Member_Name},
+
+This is a gentle reminder that you have {Pending_Evaluations_Count} pending evaluation(s) as a member of the {Committee_Name}. Please complete these before the deadline so the shortlisting meeting preparations can proceed on schedule.
+
+Committee: {Committee_Name}
+Pending evaluations: {Pending_Evaluations_Count}
+Evaluation deadline: {Evaluation_Deadline}
+Days remaining: {Days_Remaining}
+Committee meeting date: {Meeting_Date}
+
+View Pending Evaluations: {Portal_URL}
+
+For any questions or difficulties accessing the applications, contact us at grants@indiaalliance.org.
+
+Regards,
+Grants Team
+India Alliance</textOnly>
+    <type>custom</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
