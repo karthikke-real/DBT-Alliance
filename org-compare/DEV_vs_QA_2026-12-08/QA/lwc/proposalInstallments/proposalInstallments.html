@@ -1,0 +1,216 @@
+<template>
+    <div class="pi-page">
+
+        <!-- BANNER (same pattern as the other popups); the close button sits inside it -->
+        <div class="pi-banner">
+            <div class="pi-banner-icon">
+                <lightning-icon icon-name="utility:currency" alternative-text="Installments" size="small"></lightning-icon>
+            </div>
+            <div class="pi-banner-text">
+                <div class="pi-banner-title">Installments</div>
+                <div class="pi-banner-subtitle">Yearly installments, what has been paid and what is still due<template lwc:if={proposalNumber}> for proposal {proposalNumber}</template>.</div>
+            </div>
+            <button type="button" class="pi-banner-close" title="Close" aria-label="Close" onclick={handleCloseScreen}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="pi-loading">
+                <lightning-spinner alternative-text="Loading installments" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="pi-error">{error}</div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="pi-empty">
+                <div class="pi-empty-title">No yearly installments yet</div>
+                <div class="pi-empty-text">Yearly installments are created when the proposal is awarded. Nothing has been created for this proposal.</div>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <!-- SUMMARY -->
+            <div class="pi-summary">
+                <div class="pi-card">
+                    <div class="pi-card-label">Total approved amount</div>
+                    <div class="pi-card-value">{totalApprovedLabel}</div>
+                </div>
+                <div class="pi-card">
+                    <div class="pi-card-label">Scheduled amount</div>
+                    <div class="pi-card-value">{scheduledLabel}</div>
+                </div>
+                <div class="pi-card pi-card_paid">
+                    <div class="pi-card-label">Paid</div>
+                    <div class="pi-card-value">{paidLabel}</div>
+                </div>
+                <div class="pi-card">
+                    <div class="pi-card-label">In process</div>
+                    <div class="pi-card-value">{inProcessLabel}</div>
+                </div>
+                <div class="pi-card">
+                    <div class="pi-card-label">Balance</div>
+                    <div class="pi-card-value">{balanceLabel}</div>
+                </div>
+            </div>
+
+            <template lwc:if={hasMismatch}>
+                <div class="pi-warning">
+                    <lightning-icon icon-name="utility:warning" size="x-small" class="pi-warning-icon"></lightning-icon>
+                    <span>The scheduled amount (the years' Revised Amounts) differs from the total approved amount.</span>
+                </div>
+            </template>
+
+            <!-- STATUS CHIPS + EXPAND ALL -->
+            <div class="pi-toolbar">
+                <div class="pi-chips">
+                    <template for:each={statusChips} for:item="chip">
+                        <button key={chip.label} type="button" class={chip.chipClass} data-value={chip.value}
+                            onclick={handleChipClick}>{chip.text}</button>
+                    </template>
+                </div>
+                <div class="pi-toolbar-right">
+                    <span class="pi-counts">{countsLabel}</span>
+                    <template lwc:if={showToggleAll}>
+                        <button type="button" class="pi-link-btn" onclick={handleToggleAll}>{toggleAllLabel}</button>
+                    </template>
+                </div>
+            </div>
+
+            <!-- YEARS -->
+            <template for:each={years} for:item="year">
+                <div key={year.id} class="pi-year">
+                    <button type="button" class={year.headerClass} data-id={year.id} onclick={handleToggleYear}>
+                        <lightning-icon icon-name={year.chevron} size="x-small" class="pi-chevron"></lightning-icon>
+                        <span class="pi-year-title">{year.label}</span>
+                        <span class="pi-year-meta">{year.name}</span>
+                        <span class="pi-year-meta">Starts {year.startDateLabel}</span>
+                        <span class="pi-year-meta">{year.countLabel}</span>
+                        <span class="pi-year-meta pi-year-paid">Paid {year.paidLabel}</span>
+                        <span class={year.statusClass}>{year.statusLabel}</span>
+                        <span class="pi-year-amount">{year.dueLabel}</span>
+                    </button>
+
+                    <template lwc:if={year.isOpen}>
+                        <div class="pi-year-body">
+                            <!-- the year in numbers -->
+                            <div class="pp-strip">
+                                <span class="pp-strip-item">Due <strong>{year.dueLabel}</strong></span>
+                                <span class="pp-strip-item">Paid <strong>{year.paidLabel}</strong></span>
+                                <template lwc:if={year.hasInProcess}>
+                                    <span class="pp-strip-item">In process <strong>{year.inProcessLabel}</strong></span>
+                                </template>
+                                <span class="pp-strip-item">Balance <strong>{year.balanceLabel}</strong></span>
+                                <span class="pp-strip-item">Approval <strong>{year.approvalLabel}</strong></span>
+                            </div>
+
+                            <table class="pi-table pp-table">
+                                <thead>
+                                    <tr>
+                                        <th class="pi-th pi-th_num">#</th>
+                                        <th class="pi-th">Payment date</th>
+                                        <th class="pi-th pi-th_amount">Amount (INR)</th>
+                                        <th class="pi-th">Payment mode</th>
+                                        <th class="pi-th">UTR number</th>
+                                        <th class="pi-th">Status</th>
+                                        <th class="pi-th">Quarter</th>
+                                        <th class="pi-th pi-th_action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- ADD-PAYMENT ROW -->
+                                    <template lwc:if={year.canPay}>
+                                        <tr class="pp-add-row">
+                                            <td class="pi-td pi-td_num"><span class="pp-plus">+</span></td>
+                                            <td class="pi-td">
+                                                <lightning-input class="pi-pay-field pp-field" type="datetime" variant="label-hidden" label="Payment date"
+                                                    data-id={year.id} data-field="date" value={year.draft.date} required
+                                                    onchange={handleDraftChange} disabled={year.saveDisabled}></lightning-input>
+                                            </td>
+                                            <td class="pi-td">
+                                                <lightning-input class="pi-pay-field pp-field" type="number" variant="label-hidden" label="Amount"
+                                                    data-id={year.id} data-field="amount" value={year.draft.amount} required min="0.01"
+                                                    max={year.amountMax} step="0.01" onchange={handleDraftChange}
+                                                    message-when-range-overflow="More than what is left to pay"
+                                                    message-when-range-underflow="Enter an amount greater than zero"
+                                                    disabled={year.saveDisabled}></lightning-input>
+                                            </td>
+                                            <td class="pi-td">
+                                                <lightning-combobox class="pi-pay-field pp-field" variant="label-hidden" label="Payment mode"
+                                                    placeholder="Select..." data-id={year.id} data-field="mode" value={year.draft.mode}
+                                                    options={paymentModeOptions} required onchange={handleDraftChange}
+                                                    disabled={year.saveDisabled}></lightning-combobox>
+                                            </td>
+                                            <td class="pi-td">
+                                                <lightning-input class="pi-pay-field pp-field" type="text" variant="label-hidden" label="UTR number"
+                                                    data-id={year.id} data-field="utr" value={year.draft.utr} onchange={handleDraftChange}
+                                                    disabled={year.saveDisabled}></lightning-input>
+                                            </td>
+                                            <td class="pi-td">
+                                                <lightning-combobox class="pi-pay-field pp-field" variant="label-hidden" label="Status"
+                                                    data-id={year.id} data-field="status" value={year.draft.status}
+                                                    options={paymentStatusOptions} required onchange={handleDraftChange}
+                                                    disabled={year.saveDisabled}></lightning-combobox>
+                                            </td>
+                                            <td class="pi-td pp-muted">Current quarter</td>
+                                            <td class="pi-td pi-td_action">
+                                                <button type="button" class="pi-btn pi-btn_primary pi-btn_small" data-id={year.id}
+                                                    disabled={year.saveDisabled} onclick={handleSavePayment}>
+                                                    <span>Save payment</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <template lwc:if={year.rowError}>
+                                            <tr>
+                                                <td class="pi-td" colspan="8"><div class="pp-row-error" role="alert">{year.rowError}</div></td>
+                                            </tr>
+                                        </template>
+                                    </template>
+
+                                    <!-- EXISTING PAYMENTS -->
+                                    <template for:each={year.payments} for:item="payment">
+                                        <tr key={payment.id} class="pi-tr">
+                                            <td class="pi-td pi-td_num"><span class="pi-row-number">{payment.number}</span></td>
+                                            <td class="pi-td">{payment.dateLabel}</td>
+                                            <td class="pi-td pi-td_amount">{payment.amountLabel}</td>
+                                            <td class="pi-td">{payment.modeLabel}</td>
+                                            <td class="pi-td">{payment.utrLabel}</td>
+                                            <td class="pi-td"><span class={payment.statusClass}>{payment.status}</span></td>
+                                            <td class="pi-td">{payment.quarterLabel}</td>
+                                            <td class="pi-td"></td>
+                                        </tr>
+                                    </template>
+                                    <template lwc:if={year.hasPayments}></template>
+                                    <template lwc:else>
+                                        <tr>
+                                            <td class="pi-td pp-muted" colspan="8">No payment has been made for this year yet.</td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+
+                            <template lwc:if={year.payBlockedReason}>
+                                <template lwc:if={year.canPay}></template>
+                                <template lwc:else>
+                                    <div class="pp-note">{year.payBlockedReason}</div>
+                                </template>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <template lwc:if={hasYears}></template>
+            <template lwc:else>
+                <div class="pi-empty">
+                    <div class="pi-empty-title">No year matches this filter</div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

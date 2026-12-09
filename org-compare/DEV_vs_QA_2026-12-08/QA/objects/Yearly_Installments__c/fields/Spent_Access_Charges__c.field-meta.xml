@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Spent_Access_Charges__c</fullName>
+    <description>Sum of the quarters&apos; Spent - Access Charges (expenses of this yearly installment whose Budget Head is Access Charges).</description>
+    <label>Spent - Access Charges</label>
+    <summarizedField>Quarter__c.Spent_Access_Charges__c</summarizedField>
+    <summaryForeignKey>Quarter__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

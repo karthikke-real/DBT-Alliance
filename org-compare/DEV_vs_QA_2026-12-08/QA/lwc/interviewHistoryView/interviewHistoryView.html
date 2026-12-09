@@ -1,0 +1,110 @@
+<template>
+    <!-- Reschedule / new interview: the Schedule Interview form takes the place of the list; Cancel or Save returns to it. -->
+    <template lwc:if={showForm}>
+        <c-schedule-interview proposal-id={recordId} interview-id={editingInterviewId}
+            onschedulecomplete={handleFormSaved} oncancel={handleFormClosed}></c-schedule-interview>
+    </template>
+    <div lwc:else class="ihv-container">
+        <div class="ihv-banner">
+            <div class="ihv-banner-icon">
+                <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+            </div>
+            <div class="ihv-banner-text">
+                <div class="ihv-banner-title">All Interviews</div>
+                <div class="ihv-banner-subtitle">Every interview scheduled for this proposal.</div>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading interviews..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="slds-text-color_error slds-p-around_medium">{error}</div>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <div class="ihv-table-wrap">
+                <table class="ihv-table">
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Start Date/Time</th>
+                            <th>City</th>
+                            <th>Online</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key}>
+                                <td><span class={row.statusClass}>{row.statusLabel}</span></td>
+                                <td>{row.startLabel}</td>
+                                <td>
+                                    <div class="ihv-venue-cell">
+                                        <span>{row.cityLabel}</span>
+                                        <button
+                                            class="ihv-eye-btn"
+                                            data-key={row.key}
+                                            title="View address"
+                                            onclick={handleToggleAddress}
+                                        >
+                                            <lightning-icon icon-name="utility:preview" size="x-small"></lightning-icon>
+                                        </button>
+                                    </div>
+                                    <template lwc:if={row.showAddress}>
+                                        <div class="ihv-address-popover">
+                                            <template lwc:if={row.hasAddress}>
+                                                <template for:each={row.addressLines} for:item="line">
+                                                    <div key={line.label} class="ihv-address-line">
+                                                        <span class="ihv-address-label">{line.label}</span>
+                                                        <span class="ihv-address-value">{line.value}</span>
+                                                    </div>
+                                                </template>
+                                            </template>
+                                            <template lwc:else>
+                                                <div class="ihv-address-empty">No address available for this interview.</div>
+                                            </template>
+                                        </div>
+                                    </template>
+                                </td>
+                                <td>{row.onlineLabel}</td>
+                                <td>
+                                    <template lwc:if={row.canChange}>
+                                        <div class="ihv-actions">
+                                            <template lwc:if={row.confirmingCancel}>
+                                                <span class="ihv-confirm-text">Cancel this interview?</span>
+                                                <button type="button" class="ihv-btn ihv-btn_primary" data-key={row.key}
+                                                    disabled={isCancelling} onclick={handleConfirmCancel}>Yes</button>
+                                                <button type="button" class="ihv-btn" disabled={isCancelling}
+                                                    onclick={handleDismissCancel}>No</button>
+                                            </template>
+                                            <template lwc:else>
+                                                <button type="button" class="ihv-btn" data-key={row.key}
+                                                    onclick={handleAskCancel}>Cancelled</button>
+                                                <button type="button" class="ihv-btn ihv-btn_primary" data-key={row.key}
+                                                    onclick={handleReschedule}>Rescheduled</button>
+                                            </template>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>—</template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center">
+                No interviews scheduled for this proposal.
+            </p>
+        </template>
+
+        <div class="ihv-footer">
+            <button type="button" class="ihv-btn ihv-btn_primary ihv-btn_large" onclick={handleScheduleNew}>
+                Schedule Interview
+            </button>
+        </div>
+    </div>
+</template>

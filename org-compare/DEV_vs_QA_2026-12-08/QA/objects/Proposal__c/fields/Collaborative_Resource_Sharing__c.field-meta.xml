@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Collaborative_Resource_Sharing__c</fullName>
+    <inlineHelpText>How will resources, expertise, infrastructure, data etc. be shared and jointly leveraged to achieve the programme’s objectives?</inlineHelpText>
+    <label>Collaborative Resource Sharing</label>
+    <length>2000</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>25</visibleLines>
+</CustomField>

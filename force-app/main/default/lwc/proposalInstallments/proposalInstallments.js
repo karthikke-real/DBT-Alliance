@@ -172,6 +172,10 @@ export default class ProposalInstallments extends LightningElement {
         return value === 'Paid' ? year.paymentStatus === 'Paid' : year.paymentStatus !== 'Paid';
     }
 
+    get activeHostLabel() {
+        return this.data?.activeHostName || '—';
+    }
+
     get countsLabel() {
         const years = this.data?.years?.length || 0;
         return `${years} year${years === 1 ? '' : 's'} · ${this.data?.paymentCount || 0} payment${this.data?.paymentCount === 1 ? '' : 's'}`;
@@ -203,6 +207,7 @@ export default class ProposalInstallments extends LightningElement {
                         number: i + 1,
                         dateLabel: this.formatDateTime(p.paymentDate),
                         quarterLabel: p.quarterLabel || '—',
+                        hostLabel: p.hostName || '—',
                         amountLabel: this.formatMoney(p.amount),
                         modeLabel: p.paymentMode || '—',
                         utrLabel: p.utrNumber || '—',

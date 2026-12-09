@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Institutional_Support__c</fullName>
+    <description>CDG Investigator CV 3.5: administrative, technical and financial support from this investigator&apos;s sponsoring institution (200 words).</description>
+    <label>Institutional Support</label>
+    <length>32768</length>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>3</visibleLines>
+</CustomField>

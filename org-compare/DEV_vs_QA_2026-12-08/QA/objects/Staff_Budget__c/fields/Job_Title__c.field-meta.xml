@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Job_Title__c</fullName>
+    <label>Job Title</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Programme Coordinator</fullName>
+                <default>false</default>
+                <label>Programme Coordinator</label>
+            </value>
+            <value>
+                <fullName>Project Assistant</fullName>
+                <default>false</default>
+                <label>Project Assistant</label>
+            </value>
+            <value>
+                <fullName>Student</fullName>
+                <default>false</default>
+                <label>Student</label>
+            </value>
+            <value>
+                <fullName>Post Doctoral Fellow</fullName>
+                <default>false</default>
+                <label>Post Doctoral Fellow</label>
+            </value>
+            <value>
+                <fullName>Technician</fullName>
+                <default>false</default>
+                <label>Technician</label>
+            </value>
+            <value>
+                <fullName>Senior Resident</fullName>
+                <default>false</default>
+                <label>Senior Resident</label>
+            </value>
+            <value>
+                <fullName>Consultant</fullName>
+                <default>false</default>
+                <label>Consultant</label>
+            </value>
+            <value>
+                <fullName>Field Worker</fullName>
+                <default>false</default>
+                <label>Field Worker</label>
+            </value>
+            <value>
+                <fullName>Other</fullName>
+                <default>false</default>
+                <label>Other</label>
+            </value>
+            <value>
+                <fullName>Research Assistants</fullName>
+                <default>false</default>
+                <label>Research Assistants</label>
+            </value>
+            <value>
+                <fullName>Junior Research Fellows</fullName>
+                <default>false</default>
+                <label>Junior Research Fellows</label>
+            </value>
+            <value>
+                <fullName>Senior Research Fellows</fullName>
+                <default>false</default>
+                <label>Senior Research Fellows</label>
+            </value>
+            <value>
+                <fullName>Research Associates</fullName>
+                <default>false</default>
+                <label>Research Associates</label>
+            </value>
+            <value>
+                <fullName>Nurses</fullName>
+                <default>false</default>
+                <label>Nurses</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

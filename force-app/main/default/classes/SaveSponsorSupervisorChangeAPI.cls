@@ -9,6 +9,7 @@
  *   "applicantContactId": "003...",      // optional: Service_Request__c.Applicant__c, default = proposal coordinator
  *   "oldPpaId": "a0P...",                // required: the PPA being replaced (must belong to the proposal)
  *   "serviceRequestId": "a1S...",        // optional: update this request instead of creating a new one
+ *   "requestStatus": "Under Approval",   // Service_Request__c.Status__c; blank = 'Under Approval' on create, untouched on update
  *   "participant": {                     // the new / updated Sponsor or Supervisor
  *     "ppaId": "a0P...",                 //   PPA Id: update it. Omit to create (or reuse the flagged PPA of the same contact)
  *     "role": "Supervisor",              //   default = the old PPA's role
@@ -19,7 +20,7 @@
  *   }
  * }
  *
- * Creates (or updates) the Service Request: Request_Type__c = 'Sponsor / Supervisor Change', Status__c = 'Under Approval',
+ * Creates (or updates) the Service Request: Request_Type__c = 'Sponsor / Supervisor Change', Status__c = requestStatus,
  * Active_Grant__c, Applicant__c, Proposal_Participant_Association__c = the new / updated PPA.
  * The PPA has Added_at_Service_Request__c = true and Old_PPA__c = oldPpaId. A newly created PPA gets Status__c = 'Inactive'.
  * A blank / missing field is left untouched on update.
@@ -28,7 +29,7 @@
 global without sharing class SaveSponsorSupervisorChangeAPI {
 
     private static final String REQUEST_TYPE = 'Sponsor / Supervisor Change';
-    private static final String REQUEST_STATUS = 'Under Approval';
+    private static final String DEFAULT_REQUEST_STATUS = 'Under Approval';
     private static final String PPA_STAGE = 'Full';
     private static final String ROLE_SPONSOR = 'Sponsor';
     private static final String ROLE_SUPERVISOR = 'Supervisor';
@@ -139,11 +140,15 @@ global without sharing class SaveSponsorSupervisorChangeAPI {
             // 3. Service Request
             Service_Request__c sr = new Service_Request__c(
                 Request_Type__c = REQUEST_TYPE,
-                Status__c = REQUEST_STATUS,
                 Active_Grant__c = proposalId,
                 Applicant__c = applicantId,
                 Proposal_Participant_Association__c = ppa.Id
             );
+            if (String.isNotBlank(reqBody.requestStatus)) {
+                sr.Status__c = reqBody.requestStatus;
+            } else if (serviceRequestId == null) {
+                sr.Status__c = DEFAULT_REQUEST_STATUS;   // new request with no status supplied
+            }
             if (serviceRequestId != null) {
                 sr.Id = serviceRequestId;
                 update sr;
@@ -275,6 +280,7 @@ global without sharing class SaveSponsorSupervisorChangeAPI {
         public String applicantContactId;
         public String oldPpaId;
         public String serviceRequestId;
+        public String requestStatus;   // Service_Request__c.Status__c
         public ParticipantInput participant;
     }
 

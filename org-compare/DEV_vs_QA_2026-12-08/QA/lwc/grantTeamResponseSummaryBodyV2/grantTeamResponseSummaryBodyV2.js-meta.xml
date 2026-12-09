@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata"
+    fqn="grantTeamResponseSummaryBodyV2">
+    <apiVersion>58.0</apiVersion>
+    <isExposed>false</isExposed>
+    <masterLabel>Grant Team Response Summary Body V2</masterLabel>
+    <description>Internal: renders the stage nav and section/question tables for grantTeamResponseSummaryV2. Not for standalone use.</description>
+</LightningComponentBundle>

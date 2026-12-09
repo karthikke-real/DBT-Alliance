@@ -1,0 +1,83 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="cvm-heading"
+        class="slds-modal slds-fade-in-open slds-modal_large" onkeydown={handleKeyDown}>
+        <div class="slds-modal__container cvm-container">
+            <div class="cvm-header">
+                <div>
+                    <h2 id="cvm-heading" class="cvm-title">Investigator Profiles / CV</h2>
+                    <p class="cvm-subtitle">Investigator CV</p>
+                </div>
+                <button type="button" class="cvm-close" aria-label="Close" onclick={handleClose}>&times;</button>
+            </div>
+
+            <div class="cvm-body">
+                <h3 class="cvm-person">{heading}</h3>
+                <p class="cvm-banner">View only.</p>
+
+                <template for:each={tables} for:item="table">
+                    <section key={table.key} class="cvm-section">
+                        <h4 class="cvm-label">{table.label}<span class="cvm-required"> *</span></h4>
+                        <template lwc:if={table.help}>
+                            <p class="cvm-help">{table.help}</p>
+                        </template>
+                        <template lwc:if={table.showNoPatentsFlag}>
+                            <p class="cvm-flag">
+                                <lightning-input type="checkbox" label="No patents or patent applications"
+                                    checked={table.noPatents} disabled></lightning-input>
+                            </p>
+                        </template>
+                        <template lwc:if={table.showTable}>
+                            <div class="cvm-table-wrap">
+                                <table class="cvm-table">
+                                    <thead>
+                                        <tr>
+                                            <template for:each={table.columns} for:item="column">
+                                                <th key={column.key}>{column.label}</th>
+                                            </template>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template lwc:if={table.hasRows}>
+                                            <template for:each={table.rows} for:item="row">
+                                                <tr key={row.key}>
+                                                    <template for:each={row.cells} for:item="cell">
+                                                        <td key={cell.key}>{cell.value}</td>
+                                                    </template>
+                                                </tr>
+                                            </template>
+                                        </template>
+                                        <template lwc:else>
+                                            <tr>
+                                                <td colspan={table.colSpan} class="cvm-empty">No entries.</td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </template>
+                    </section>
+                </template>
+
+                <section class="cvm-section">
+                    <h4 class="cvm-label">d. Provide your experience in the proposed research area (100 words)<span
+                            class="cvm-required"> *</span></h4>
+                    <div class="cvm-box cvm-box_rich">
+                        <lightning-formatted-rich-text value={member.experience}></lightning-formatted-rich-text>
+                    </div>
+                </section>
+
+                <template for:each={textFields} for:item="field">
+                    <section key={field.key} class="cvm-section">
+                        <h4 class="cvm-label">{field.label}<span class="cvm-required"> *</span></h4>
+                        <div class="cvm-box">{field.value}</div>
+                    </section>
+                </template>
+            </div>
+
+            <div class="cvm-footer">
+                <button type="button" class="cvm-btn" onclick={handleClose}>Close</button>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</template>

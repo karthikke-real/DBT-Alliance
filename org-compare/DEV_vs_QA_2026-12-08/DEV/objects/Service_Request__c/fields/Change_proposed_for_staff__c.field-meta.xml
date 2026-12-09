@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Change_proposed_for_staff__c</fullName>
+    <label>Change proposed for staff</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Replace Existing Staff</fullName>
+                <default>false</default>
+                <label>Replace Existing Staff</label>
+            </value>
+            <value>
+                <fullName>Add Staff</fullName>
+                <default>false</default>
+                <label>Add Staff</label>
+            </value>
+            <value>
+                <fullName>Remove Staff</fullName>
+                <default>false</default>
+                <label>Remove Staff</label>
+            </value>
+            <value>
+                <fullName>None</fullName>
+                <default>false</default>
+                <label>None</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

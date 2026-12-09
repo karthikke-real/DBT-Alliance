@@ -1,0 +1,138 @@
+.cam-card {
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    color: #0f172a;
+}
+
+.cam-loading {
+    min-height: 120px;
+}
+
+.cam-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cam-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.cam-divider {
+    height: 1px;
+    margin: 12px 0 16px;
+    background: #e2e8f0;
+}
+
+.cam-help {
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 20px;
+    color: #475569;
+}
+
+.cam-block {
+    margin-bottom: 32px;
+}
+
+.cam-block:last-child {
+    margin-bottom: 0;
+}
+
+.cam-label {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.cam-limit {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.cam-required {
+    color: #dc2626;
+}
+
+.cam-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #d1d5db;
+    border-radius: 7.5px;
+}
+
+.cam-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.cam-table thead {
+    background: #b62647;
+}
+
+.cam-table th {
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.cam-table td {
+    padding: 12px;
+    vertical-align: top;
+    border-top: 1px solid #d1d5db;
+    color: #1f2937;
+    word-break: break-word;
+}
+
+.cam-table td:empty::before {
+    content: '\2014';
+    color: #94a3b8;
+}
+
+.cam-td_wrap {
+    min-width: 220px;
+}
+
+.cam-empty {
+    text-align: center;
+    color: #94a3b8;
+}
+
+.cam-note {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.cam-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+.cam-box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 14px;
+    color: #0f172a;
+}

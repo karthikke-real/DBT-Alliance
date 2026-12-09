@@ -1,0 +1,199 @@
+<template>
+    <div class="gmr-container">
+
+            <!-- ===================================================== -->
+            <!-- LOADING -->
+            <!-- ===================================================== -->
+            <template if:true={isLoading}>
+                <div class="slds-is-relative slds-p-around_large">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <template if:true={hasItems}>
+
+                    <!-- Everything that can get long (banner, table header, every section's
+                         questions) lives inside its own scroll box, so the Cancel/Save footer
+                         below - a genuine sibling, never part of this scrolling content - can
+                         never have a row scroll underneath or behind it. -->
+                    <div class="gmr-scroll-area">
+
+                        <!-- ================================================= -->
+                        <!-- BANNER -->
+                        <!-- ================================================= -->
+                        <div class="gmr-banner">
+                            <div class="gmr-banner-icon">
+                                <lightning-icon icon-name="utility:task" alternative-text="Check Eligibility"
+                                    size="small"></lightning-icon>
+                            </div>
+                            <div class="gmr-banner-text">
+                                <div class="gmr-banner-title">Check Eligibility</div>
+                                <div class="gmr-banner-subtitle">Please provide the required responses for the following
+                                    items.</div>
+                            </div>
+                            <div class="gmr-banner-art" aria-hidden="true">
+                                <lightning-icon icon-name="utility:file" size="large"></lightning-icon>
+                            </div>
+                        </div>
+
+                        <!-- ================================================= -->
+                        <!-- TABLE HEADER -->
+                        <!-- ================================================= -->
+                        <div class="gmr-table-header">
+                            <div class="gmr-col-question">Response Items</div>
+                            <div class="gmr-col-answer">Your Response</div>
+                        </div>
+
+                        <!-- ================================================= -->
+                        <!-- ITEMS, GROUPED BY SECTION -->
+                        <!-- ================================================= -->
+                        <template if:true={showConflictNote}>
+                            <div class="gmr-conflict-note">You have declared a conflict of interest. Save Responses will
+                                submit this as a Conflict - the remaining sections are not required.</div>
+                        </template>
+
+                        <div class="gmr-rows">
+                            <template for:each={visibleSections} for:item="section">
+                                <div key={section.key} class="gmr-section">
+                                    <div class="gmr-section-header">{section.name}</div>
+
+                                    <template for:each={section.items} for:item="item">
+                                        <div key={item.Id} class="gmr-row">
+
+                                            <div class="gmr-row-number">{item.rowNumber}</div>
+
+                                            <div class="gmr-row-question">{item.displayQuestion}<template if:true={item.isRequired}><span class="gmr-required-marker">*</span></template></div>
+
+                                            <div class="gmr-row-answer">
+                                                <template if:true={item.isDropdownType}>
+                                                    <div class="gmr-dd">
+                                                        <button type="button" class={item.answerTriggerClass}
+                                                            data-id={item.Id} onclick={handleToggleAnswerDropdown}
+                                                            disabled={item.isDisabled}>
+                                                            <span class={item.answerLabelClass}>{item.answerLabel}</span>
+                                                            <lightning-icon icon-name="utility:chevrondown"
+                                                                size="xx-small" class="gmr-dd-caret"></lightning-icon>
+                                                        </button>
+                                                        <template if:true={item.isDropdownOpen}>
+                                                            <ul class={item.answerMenuClass}>
+                                                                <template for:each={item.answerMenuOptions} for:item="opt">
+                                                                    <li key={opt.value}>
+                                                                        <button type="button" class={opt.itemClass}
+                                                                            data-id={item.Id} data-value={opt.value}
+                                                                            onclick={handleSelectAnswer}>{opt.label}</button>
+                                                                    </li>
+                                                                </template>
+                                                            </ul>
+                                                        </template>
+                                                    </div>
+                                                    <template if:true={item.isAnswerInvalid}>
+                                                        <div class="gmr-dd-error">Complete this field.</div>
+                                                    </template>
+                                                </template>
+                                                <template if:false={item.isDropdownType}>
+                                                    <lightning-textarea label="Answer" variant="label-hidden"
+                                                        value={item.Answer__c} data-id={item.Id} onchange={handleInputChange}
+                                                        placeholder="Enter your answer" required={item.isRequired}
+                                                        disabled={item.isDisabled}>
+                                                    </lightning-textarea>
+                                                </template>
+                                            </div>
+
+                                            <div class={item.statusClass}>
+                                                <template if:true={item.isAnswered}>
+                                                    <lightning-icon icon-name="utility:check" alternative-text="Answered"
+                                                        size="x-small" class="gmr-status-answered"></lightning-icon>
+                                                </template>
+                                            </div>
+
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- ================================================= -->
+                    <!-- FOOTER - outside the scroll area, always visible -->
+                    <!-- ================================================= -->
+                    <div class="gmr-footer">
+                        <button type="button" class="gmr-pill-btn gmr-pill-btn_secondary" onclick={handleClose}>
+                            <span>Cancel</span>
+                        </button>
+                        <button type="button" class="gmr-pill-btn gmr-pill-btn_primary" onclick={handleRejectClick}
+                            disabled={isRejecting}>
+                            <span>Reject</span>
+                        </button>
+                        <template if:true={showMoveToPeerButton}>
+                            <button type="button" class="gmr-pill-btn gmr-pill-btn_primary"
+                                onclick={handleMoveToPeerReview} disabled={isMoveToPeerDisabled}>
+                                <span>Move to Committee Review</span>
+                            </button>
+                        </template>
+                        <template if:true={showBackButton}>
+                            <button type="button" class="gmr-pill-btn gmr-pill-btn_secondary" onclick={handleBack}>
+                                <span>Back</span>
+                            </button>
+                        </template>
+                        <template if:true={showSaveDraftButton}>
+                            <button type="button" class="gmr-pill-btn gmr-pill-btn_secondary" onclick={handleSaveDraft}
+                                disabled={isSaveDisabled}>
+                                <lightning-icon icon-name="utility:save" size="xx-small"
+                                    class="gmr-pill-btn-icon"></lightning-icon>
+                                <span>Save Draft</span>
+                            </button>
+                        </template>
+                        <template if:true={showNextButton}>
+                            <button type="button" class="gmr-pill-btn gmr-pill-btn_primary" onclick={handleNext}>
+                                <span>Next</span>
+                            </button>
+                        </template>
+                        <template if:true={showSaveButton}>
+                            <button type="button" class="gmr-pill-btn gmr-pill-btn_primary" onclick={handleSave}
+                                disabled={isSaveDisabled}>
+                                <lightning-icon icon-name="utility:save" size="xx-small"
+                                    class="gmr-pill-btn-icon"></lightning-icon>
+                                <span>Save Responses</span>
+                            </button>
+                        </template>
+                    </div>
+
+                </template>
+
+                <!-- ================================================= -->
+                <!-- REJECT POPUP - a true fixed overlay, independent of the scroll area and
+                     footer, so the reason textarea and its buttons are always fully visible
+                     together with no scrolling, regardless of how long the checklist above is. -->
+                <!-- ================================================= -->
+                <template if:true={showRejectionPanel}>
+                    <div class="gmr-reject-overlay">
+                        <div class="gmr-reject-modal">
+                            <div class="gmr-reject-modal-header">Reason for Rejection</div>
+                            <div class="gmr-reject-modal-body">
+                                <textarea class="slds-textarea gmr-reject-textarea" value={rejectionReason}
+                                    onchange={handleRejectionReasonChange}
+                                    placeholder="Enter reason for rejection..." disabled={isRejecting}></textarea>
+                            </div>
+                            <div class="gmr-reject-modal-footer">
+                                <button type="button" class="gmr-pill-btn gmr-pill-btn_secondary"
+                                    onclick={handleCancelRejection} disabled={isRejecting}>
+                                    <span>Cancel</span>
+                                </button>
+                                <button type="button" class="gmr-pill-btn gmr-pill-btn_primary"
+                                    onclick={handleConfirmRejection} disabled={isRejecting}>
+                                    <span>Confirm Rejection</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <template if:false={hasItems}>
+                    <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center">
+                        No response items assigned to you for this stage.
+                    </p>
+                </template>
+            </template>
+    </div>
+</template>

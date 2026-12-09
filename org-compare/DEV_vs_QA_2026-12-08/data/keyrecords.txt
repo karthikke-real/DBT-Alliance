@@ -1,0 +1,42 @@
+DEV|YS||||
+DEV|SCH|Collaborative Grants
+DEV|SCH|Default
+DEV|SCH|Research Fellowships
+DEV|SCH|Research Management Programme [RM]
+DEV|SCH|Test Scheme
+DEV|CM|CMS-00001|karthikkework+1c@gmail.com
+DEV|CM|CMS-00003|karthikkework+3c@gmail.com
+DEV|CM|CMS-00004|sunny@gmail.com
+DEV|CM|CMS-00005|md@gmail.com
+DEV|CM|CMS-00006|at@gmail.com
+DEV|CM|CMS-00007|tapaskumarpalai363@gmail.com
+DEV|CM|CMS-00008|vk@mailinator.com
+DEV|CM|CMS-00009|lanak@gmail.com
+DEV|CM|CMS-00010|rhodes@gmail.com
+DEV|CM|CMS-00011|shark@mailinator.com
+DEV|CM|CMS-00012|kappu@mailinator.com
+DEV|CM|CMS-00013|ravikishan@mailinator.com
+DEV|CM|CMS-00014|raina@mailinator.com
+DEV|CM|CMS-00015|jane.smith@example.com
+DEV|CM|CMS-00017|committeetest@mailinator.com
+DEV|CM|CMS-00018|gystejaswini+commity@gmail.com
+DEV|CM|CMS-00028|ankitcommitte1@mailinator.com
+DEV|CM|CMS-00029|ankitcommitte2@mailinator.com
+DEV|CM|CMS-00030|ankitcommitte3@mailinator.com
+DEV|CM|CMS-00031|ankitcommitte4@mailinator.com
+DEV|CM|CMS-00032|ankitcommitte5@mailinator.com
+QA|YS||||
+QA|SCH|Collaborative Grants
+QA|SCH|Research Fellowships
+QA|SCH|Research Management Programme [RM]
+QA|CM|CMS-00030|raju@mailinator.com
+QA|CM|CMS-00031|gaurav@mailinator.com
+QA|CM|CMS-00032|dhruv@mailinator.com
+QA|CM|CMS-00033|singhhimanshurk024+committee8@gmail.com
+QA|CM|CMS-00034|test_committee_user1@yopmail.com
+QA|CM|CMS-00035|arifuoh+23@gmail.com
+QA|CM|CMS-00036|arifuoh+24@gmail.com
+QA|CM|CMS-00037|ac9028455+committee1@gmail.com
+QA|CM|CMS-00038|ac9028455+committee2@gmail.com
+QA|CM|CMS-00039|ac9028455+committee3@gmail.com
+QA|CM|CMS-00040|ac9028455+committee4@gmail.com

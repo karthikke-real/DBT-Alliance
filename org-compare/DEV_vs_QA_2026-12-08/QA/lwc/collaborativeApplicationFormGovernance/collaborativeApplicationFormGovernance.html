@@ -1,0 +1,103 @@
+<template>
+    <div class="cag-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cag-loading">
+                <lightning-spinner alternative-text="Loading Governance and Oversight..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cag-error" role="alert">{error}</p>
+            <button type="button" class="cag-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cag-title">12. Governance and Oversight</h2>
+            <div class="cag-divider"></div>
+
+            <template for:each={narratives} for:item="field">
+                <div key={field.key} class="cag-field">
+                    <label class="cag-label">{field.title} <span class="cag-limit">(250 words)</span></label>
+                    <p class="cag-help">{field.help}</p>
+                    <div class="cag-box cag-box_rich">
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+
+            <!-- d. Programme Coordinator -->
+            <section class="cag-field">
+                <h3 class="cag-subheading">d. Programme Coordinator <span class="cag-limit">(Exactly 1 entry)</span><span
+                        class="cag-required">*</span></h3>
+                <template for:each={coordinatorCards} for:item="contact">
+                    <div key={contact.key} class="cag-contact">
+                        <p class="cag-contact-title">{contact.heading}</p>
+                        <div class="cag-grid">
+                            <template for:each={contact.fields} for:item="field">
+                                <div key={field.key}>
+                                    <label class="cag-field-label">{field.label}<template lwc:if={field.required}><span
+                                                class="cag-required">*</span></template></label>
+                                    <template lwc:if={field.isRich}>
+                                        <div class="cag-input">
+                                            <lightning-formatted-rich-text value={field.value}>
+                                            </lightning-formatted-rich-text>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="cag-input">{field.value}</div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="cag-footer">
+                            <span class={contact.statusClass}>{contact.statusText}</span>
+                            <span class="cag-footer-note">This notification is informational; no recipient response is
+                                required.</span>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={noCoordinator}>
+                    <p class="cag-empty">No Programme Coordinator has been added.</p>
+                </template>
+            </section>
+
+            <!-- e. Research Advisory Committee -->
+            <section class="cag-field">
+                <h3 class="cag-subheading">e. Research Advisory Committee (RAC) <span class="cag-limit">(Minimum 1,
+                        maximum 5 entries)</span><span class="cag-required">*</span></h3>
+                <template for:each={racCards} for:item="contact">
+                    <div key={contact.key} class="cag-contact">
+                        <p class="cag-contact-title">{contact.heading}</p>
+                        <div class="cag-grid">
+                            <template for:each={contact.fields} for:item="field">
+                                <div key={field.key}>
+                                    <label class="cag-field-label">{field.label}<template lwc:if={field.required}><span
+                                                class="cag-required">*</span></template></label>
+                                    <template lwc:if={field.isRich}>
+                                        <div class="cag-input">
+                                            <lightning-formatted-rich-text value={field.value}>
+                                            </lightning-formatted-rich-text>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="cag-input">{field.value}</div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <div class="cag-footer">
+                            <span class={contact.statusClass}>{contact.statusText}</span>
+                            <span class="cag-footer-note">This notification is informational; no recipient response is
+                                required.</span>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={noRac}>
+                    <p class="cag-empty">No Research Advisory Committee members have been added.</p>
+                </template>
+            </section>
+        </template>
+    </div>
+</template>

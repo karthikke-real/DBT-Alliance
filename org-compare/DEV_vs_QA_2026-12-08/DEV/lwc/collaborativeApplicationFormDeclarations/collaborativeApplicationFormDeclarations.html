@@ -1,0 +1,148 @@
+<template>
+    <div class="cad-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cad-loading">
+                <lightning-spinner alternative-text="Loading Declarations..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cad-error" role="alert">{error}</p>
+            <button type="button" class="cad-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:else>
+            <h2 class="cad-title">{heading}</h2>
+            <hr class="cad-rule" />
+            <p class="cad-intro">Each PI saves their own declaration to Salesforce. All PI declarations and mandatory
+                application sections must be complete before submitting.</p>
+
+            <div class="cad-table-wrap">
+                <table class="cad-table">
+                    <thead>
+                        <tr>
+                            <th>Investigator</th>
+                            <th>Declaration Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key}>
+                                <td>
+                                    <p class="cad-name">{row.name}</p>
+                                    <p class="cad-email">{row.email}</p>
+                                </td>
+                                <td><span class={row.statusClass}>{row.statusText}</span></td>
+                                <td>
+                                    <button type="button" class="cad-btn" data-id={row.key} onclick={handleView}>
+                                        <lightning-icon icon-name="utility:preview" size="xx-small"
+                                            class="cad-btn-icon"></lightning-icon>
+                                        View
+                                    </button>
+                                </td>
+                            </tr>
+                        </template>
+                        <template lwc:if={noMembers}>
+                            <tr>
+                                <td colspan="3" class="cad-empty">No investigators have been added to the Research
+                                    Team.</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <!-- Declaration popup -->
+        <template lwc:if={showDeclaration}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open slds-modal_large"
+                onkeydown={handleKeyDown}>
+                <div class="slds-modal__container cad-modal">
+                    <div class="cad-modal-head">
+                        <div>
+                            <h2 class="cad-modal-title">{popupTitle}</h2>
+                            <p class="cad-modal-sub">{popupSubtitle}</p>
+                        </div>
+                        <button type="button" class="cad-close" aria-label="Close"
+                            onclick={handleClose}>&times;</button>
+                    </div>
+
+                    <div class="cad-modal-body">
+                        <p class="cad-banner">You can view this declaration. Only this investigator can update it.</p>
+
+                        <section class="cad-block">
+                            <h3 class="cad-h">Risk of research misuse</h3>
+                            <p class="cad-hint">Indicate whether the proposed research or its outcomes pose any
+                                “non-hypothetical” risk of misuse for harmful purposes</p>
+                            <div class="cad-grid">
+                                <template for:each={riskOptions} for:item="option">
+                                    <div key={option.key} class={option.itemClass}>
+                                        <span class={option.dotClass}></span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                            <template lwc:if={riskIsYes}>
+                                <div class="cad-details">{riskDetails}</div>
+                                <p class="cad-count">{riskCount}</p>
+                            </template>
+                        </section>
+
+                        <section class="cad-block">
+                            <h3 class="cad-h">Conflicts of interest</h3>
+                            <p class="cad-hint">Indicate any financial or professional interests of the investigators
+                                that are related to the proposed research</p>
+                            <div class="cad-grid">
+                                <template for:each={interestChoices} for:item="option">
+                                    <div key={option.key} class={option.itemClass}>
+                                        <span class={option.boxClass}>
+                                            <template lwc:if={option.checked}>&#10003;</template>
+                                        </span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </section>
+
+                        <section class="cad-block">
+                            <h3 class="cad-h">Conflicts of interest</h3>
+                            <p class="cad-hint">Indicate if the project involves any intellectual property or external
+                                agreements</p>
+                            <div class="cad-grid">
+                                <template for:each={agreementChoices} for:item="option">
+                                    <div key={option.key} class={option.itemClass}>
+                                        <span class={option.boxClass}>
+                                            <template lwc:if={option.checked}>&#10003;</template>
+                                        </span>
+                                        <span>{option.label}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </section>
+
+                        <section class="cad-terms">
+                            <h3 class="cad-terms-title">Declarations &amp; Terms</h3>
+                            <div class="cad-terms-body">
+                                <template for:each={termChoices} for:item="term">
+                                    <div key={term.key} class="cad-term">
+                                        <span class={term.boxClass}>
+                                            <template lwc:if={term.checked}>&#10003;</template>
+                                        </span>
+                                        <span>{term.text}</span>
+                                    </div>
+                                </template>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div class="cad-modal-foot">
+                        <button type="button" class="cad-btn" onclick={handleClose}>Close</button>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+    </div>
+</template>

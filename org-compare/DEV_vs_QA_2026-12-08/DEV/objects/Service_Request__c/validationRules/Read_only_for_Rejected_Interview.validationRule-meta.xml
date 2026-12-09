@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Read_only_for_Rejected_Interview</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+
+ISPICKVAL( Active_Grant__r.Interview_Stage__c, &quot;Interview Rejected&quot;),
+
+NOT($Permission.Edit_Rejected_Record)
+
+)</errorConditionFormula>
+    <errorMessage>Rejected Interview cannot be edited</errorMessage>
+</ValidationRule>

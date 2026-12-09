@@ -97,9 +97,6 @@ global without sharing class StaffModificationRequestAPI {
             List<Object> supervisorLetters = asList(first(body, new List<String>{
                 'supervisorLetter', 'supervisorLetters', 'supervisorLetterDocuments'
             }));
-            if (isBlankDocs(supervisorLetters)) {
-                return fail(response, 'supervisorLetter is required (at least one real Document_Link__c URL).');
-            }
             String letterError = validateDocs(supervisorLetters, 'supervisorLetter');
             if (letterError != null) {
                 return fail(response, letterError);
@@ -215,6 +212,9 @@ global without sharing class StaffModificationRequestAPI {
     }
 
     private static String validateDocs(List<Object> docs, String key) {
+        if (docs == null) {
+            return null;
+        }
         Integer i = 0;
         for (Object raw : docs) {
             String link = documentLinkOf(asMap(raw));

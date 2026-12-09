@@ -1,0 +1,77 @@
+.cad-card {
+    padding: 24px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
+    background: #ffffff;
+    color: #0f172a;
+}
+
+.cad-loading {
+    min-height: 120px;
+}
+
+.cad-error {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #e11d48;
+}
+
+.cad-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #be123c;
+}
+
+.cad-divider {
+    height: 1px;
+    margin: 12px 0 16px;
+    background: #cbd5e1;
+}
+
+.cad-label {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cad-limit {
+    font-size: 12px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+.cad-guidance {
+    margin: 12px 0;
+    padding-left: 20px;
+    list-style: lower-alpha;
+    font-size: 12px;
+    line-height: 17px;
+    color: #475569;
+}
+
+.cad-box {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 140px;
+    padding: 10px 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+
+    font-size: 14px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.cad-btn {
+    padding: 6px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}

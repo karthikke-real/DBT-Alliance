@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Grant_Closing_Soon__c</fullName>
+    <formula>(
+  ADDMONTHS(
+    BLANKVALUE(Requested_Start_Date__c, Proposed_Start_Date__c), 
+    Yearly_Scheme__r.Scheme_Items__r.Duration__c * 12
+  ) - TODAY()
+) &lt; 90</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Grant Closing Soon</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

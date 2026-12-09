@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Manually_Added__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True when this Grants Team Response was created by manually adding the Grant Team Member to an already-existing Proposal (via the Add Grant Team Members action on Proposal), rather than automatically at Proposal creation.</description>
+    <inlineHelpText>Checked when this Grant Team Member was added to the Proposal manually after creation, rather than automatically when the Proposal was created.</inlineHelpText>
+    <label>Manually Added</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

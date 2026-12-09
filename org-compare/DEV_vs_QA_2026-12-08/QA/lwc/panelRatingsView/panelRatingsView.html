@@ -1,0 +1,97 @@
+<template>
+    <div class="prv-container">
+        <div class="prv-banner">
+            <div class="prv-banner-icon">
+                <lightning-icon icon-name="utility:rating" size="small"></lightning-icon>
+            </div>
+            <div class="prv-banner-text">
+                <div class="prv-banner-title">Panel Ratings</div>
+                <div class="prv-banner-subtitle">Committee interview ratings for this proposal.</div>
+            </div>
+            <div class="prv-banner-score">
+                <div class="prv-banner-score-label">Committee Overall Interview Score</div>
+                <div class="prv-banner-score-value">{overallScoreLabel}</div>
+            </div>
+            <div class="prv-banner-score">
+                <div class="prv-banner-score-label">Ratings Submitted (No Conflict)</div>
+                <div class="prv-banner-score-value">{submittedCountLabel}</div>
+            </div>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative slds-p-around_large">
+                <lightning-spinner alternative-text="Loading panel ratings..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+        <template lwc:elseif={error}>
+            <div class="slds-text-color_error slds-p-around_medium">{error}</div>
+        </template>
+        <template lwc:elseif={hasRows}>
+            <div class="prv-table-wrap">
+                <table class="prv-table">
+                    <thead>
+                        <tr>
+                            <th>Committee Master Name</th>
+                            <th>Type</th>
+                            <th>I-DCM</th>
+                            <th>Conflict Status</th>
+                            <th>Committee Interview Rating</th>
+                            <th>Committee Interview Rating Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rows} for:item="row">
+                            <tr key={row.key} class={row.rowClass}>
+                                <td>{row.committeeMasterName}</td>
+                                <td>{row.type}</td>
+                                <td>{row.iDcmLabel}</td>
+                                <td>{row.conflictStatus}</td>
+                                <td>{row.ratingLabel}</td>
+                                <td><span class={row.submittedClass}>{row.submittedLabel}</span></td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+        <template lwc:else>
+            <p class="slds-text-color_weak slds-p-around_medium slds-text-align_center">
+                No committee members assigned to this proposal.
+            </p>
+        </template>
+
+        <!-- Reject: the Proposal validation rule needs a Reason for Rejection, so it is asked for before saving -->
+        <template lwc:if={showRejectBox}>
+            <div class="prv-reject-box">
+                <lightning-textarea label="Reason for Rejection" placeholder="Why is this proposal being rejected?"
+                    required maxlength="5000" value={rejectReason} onchange={handleRejectReasonChange}></lightning-textarea>
+                <template lwc:if={rejectError}>
+                    <div class="prv-reject-error">{rejectError}</div>
+                </template>
+                <div class="prv-reject-actions">
+                    <button type="button" class="prv-btn prv-btn_secondary" disabled={isSaving} onclick={handleCancelReject}><span>Cancel</span></button>
+                    <button type="button" class="prv-btn prv-btn_reject" disabled={isSaving} onclick={handleConfirmReject}><span>Confirm Reject</span></button>
+                </div>
+            </div>
+        </template>
+        <!-- Committee decision: saves Proposal__c.Eligible_For_Post_Interview_Pre_Award__c -->
+        <div class="prv-footer">
+            <span class="prv-footer-current">
+                <template lwc:if={decision}>
+                    Current decision: <span class={decisionBadgeClass}>{decision}</span>
+                </template>
+                <template lwc:else>
+                    No decision yet
+                </template>
+            </span>
+            <div class="prv-footer-actions">
+                <!-- same button styling as Approve / Re-Submit in Verify Docs -->
+                <button type="button" class="prv-btn prv-btn_approve" data-decision="Approved"
+                    disabled={eligibleDisabled} onclick={handleDecision}><span>Approve</span></button>
+                <button type="button" class="prv-btn prv-btn_secondary" data-decision="Waitlisted"
+                    disabled={undecidedDisabled} onclick={handleDecision}><span>Waitlisted</span></button>
+                <button type="button" class="prv-btn prv-btn_reject" data-decision="Reject"
+                    disabled={rejectDisabled} onclick={handleReject}><span>Reject</span></button>
+            </div>
+        </div>    </div>
+</template>

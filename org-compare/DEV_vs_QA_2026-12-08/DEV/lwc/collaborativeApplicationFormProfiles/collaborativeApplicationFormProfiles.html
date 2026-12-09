@@ -1,0 +1,55 @@
+<template>
+    <div class="cap-root">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cap-loading">
+                <lightning-spinner alternative-text="Loading investigator profiles..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <section class="cap-panel" role="alert">
+                <p class="cap-error">{error}</p>
+                <button type="button" class="cap-btn" onclick={handleRetry}>Retry</button>
+            </section>
+        </template>
+
+        <template lwc:else>
+            <section class="cap-panel">
+                <h2 class="cap-title">{heading}</h2>
+
+                <div class="cap-list">
+                    <template for:each={memberRows} for:item="member">
+                        <div key={member.associationId} class="cap-item">
+                            <span class="cap-avatar">{member.initials}</span>
+                            <div class="cap-item-text">
+                                <p class="cap-name">{member.displayName}</p>
+                                <p class="cap-role">{member.roleText}</p>
+                            </div>
+                            <span class={member.statusClass}>
+                                <lightning-icon icon-name={member.iconName} size="xx-small" class="cap-badge-icon">
+                                </lightning-icon>
+                                {member.statusText}
+                            </span>
+                            <button type="button" class="cap-btn" data-id={member.associationId}
+                                onclick={handleView}>
+                                <lightning-icon icon-name="utility:preview" size="xx-small" class="cap-btn-icon">
+                                </lightning-icon>
+                                View
+                            </button>
+                        </div>
+                    </template>
+                    <template lwc:if={noMembers}>
+                        <p class="cap-empty">No investigators have been added.</p>
+                    </template>
+                </div>
+            </section>
+        </template>
+
+        <template lwc:if={showCv}>
+            <c-collaborative-investigator-cv-modal member={selectedMember} onclose={handleCloseCv}>
+            </c-collaborative-investigator-cv-modal>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,253 @@
+:host {
+    display: block;
+}
+
+.agt-container {
+    padding: 0;
+}
+
+/* Banner + table scroll inside this box; the footer below stays visible. */
+.agt-scroll-area {
+    max-height: calc(100vh - 260px);
+    overflow-y: auto;
+}
+
+.agt-scroll-area .agt-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* ---- Banner (same look as the other RM screens) ---- */
+.agt-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 88px;
+    padding: 0 24px;
+    margin-bottom: 16px;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.agt-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.agt-banner-icon {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.agt-banner-icon lightning-icon,
+.agt-banner-art lightning-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+}
+
+.agt-banner-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.agt-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 20px;
+}
+
+.agt-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 16px;
+}
+
+.agt-banner-art {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-12deg);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+/* ---- Search + summary ---- */
+.agt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.agt-search-wrap {
+    position: relative;
+    width: 320px;
+    max-width: 60%;
+}
+
+.agt-search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.agt-search-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 34px;
+    padding: 0 12px 0 32px;
+    border: 1px solid #d8dde3;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+.agt-search-input:focus {
+    outline: none;
+    border-color: #8b1e3f;
+    box-shadow: 0 0 0 2px rgba(139, 30, 63, 0.15);
+}
+
+.agt-summary {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* ---- Table ---- */
+.agt-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #eef1f6;
+    border-radius: 10px;
+}
+
+.agt-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.agt-table th {
+    background: #8b1e3f;
+    color: #ffffff;
+    text-align: left;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+.agt-table td {
+    padding: 0.55rem 0.9rem;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    color: #334155;
+    white-space: nowrap;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.agt-table tr:last-child td {
+    border-bottom: none;
+}
+
+.agt-th_checkbox,
+.agt-td_checkbox {
+    width: 60px;
+    text-align: center;
+}
+
+/* Rows already on the proposal (class comes from the JS) */
+.member-row-disabled td {
+    background: #f4f6f9;
+    opacity: 0.65;
+}
+
+.agt-added-badge {
+    margin-left: 8px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #eef1f6;
+    color: #64748b;
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+/* ---- Footer buttons ---- */
+.agt-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 12px;
+    margin-top: 8px;
+    background: #ffffff;
+    box-shadow: 0 -4px 8px -4px rgba(0, 0, 0, 0.08);
+    border-top: 1px solid #e5e7eb;
+}
+
+.agt-btn-icon {
+    --slds-c-icon-color-foreground-default: #ffffff;
+    --sds-c-icon-color-foreground-default: #ffffff;
+}
+
+.agt-ghost-btn {
+    padding: 0.5rem 1.25rem;
+    border: 1px solid #d8dde3;
+    border-radius: 0.5rem;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.agt-ghost-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.agt-save-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.25rem;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(120deg, #7a1a37 0%, #8b1e3f 100%);
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.25);
+}
+
+.agt-save-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+}

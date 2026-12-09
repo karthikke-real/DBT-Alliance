@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Section__c</fullName>
+    <label>Section</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Applicant</fullName>
+                <default>false</default>
+                <label>Applicant</label>
+            </value>
+            <value>
+                <fullName>Proposal</fullName>
+                <default>false</default>
+                <label>Proposal</label>
+            </value>
+            <value>
+                <fullName>Host Institution</fullName>
+                <default>false</default>
+                <label>Host Institution</label>
+            </value>
+            <value>
+                <fullName>Letter</fullName>
+                <default>false</default>
+                <label>Letter</label>
+            </value>
+            <value>
+                <fullName>Overall comment</fullName>
+                <default>false</default>
+                <label>Overall comment</label>
+            </value>
+            <value>
+                <fullName>Comparison with prelim</fullName>
+                <default>false</default>
+                <label>Comparison with prelim</label>
+            </value>
+            <value>
+                <fullName>Human/animal sections</fullName>
+                <default>false</default>
+                <label>Human/animal sections</label>
+            </value>
+            <value>
+                <fullName>Other grants</fullName>
+                <default>false</default>
+                <label>Other grants</label>
+            </value>
+            <value>
+                <fullName>WOHI</fullName>
+                <default>false</default>
+                <label>WOHI</label>
+            </value>
+            <value>
+                <fullName>Attachments</fullName>
+                <default>false</default>
+                <label>Attachments</label>
+            </value>
+            <value>
+                <fullName>Budget check</fullName>
+                <default>false</default>
+                <label>Budget check</label>
+            </value>
+            <value>
+                <fullName>0. Pre-check</fullName>
+                <default>false</default>
+                <label>0. Pre-check</label>
+            </value>
+            <value>
+                <fullName>A. Team and institutions</fullName>
+                <default>false</default>
+                <label>A. Team and institutions</label>
+            </value>
+            <value>
+                <fullName>B. Application history and concurrent awards</fullName>
+                <default>false</default>
+                <label>B. Application history and concurrent awards</label>
+            </value>
+            <value>
+                <fullName>C. Fit, integrity and flags</fullName>
+                <default>false</default>
+                <label>C. Fit, integrity and flags</label>
+            </value>
+            <value>
+                <fullName>D. Proposal content</fullName>
+                <default>false</default>
+                <label>D. Proposal content</label>
+            </value>
+            <value>
+                <fullName>E. Investigator details</fullName>
+                <default>false</default>
+                <label>E. Investigator details</label>
+            </value>
+            <value>
+                <fullName>F. Letters and attachments</fullName>
+                <default>false</default>
+                <label>F. Letters and attachments</label>
+            </value>
+            <value>
+                <fullName>G. Budget</fullName>
+                <default>false</default>
+                <label>G. Budget</label>
+            </value>
+            <value>
+                <fullName>H. Screening set-up and overall</fullName>
+                <default>false</default>
+                <label>H. Screening set-up and overall</label>
+            </value>
+            <value>
+                <fullName>A. Host Institution and Sponsor</fullName>
+                <default>false</default>
+                <label>A. Host Institution and Sponsor</label>
+            </value>
+            <value>
+                <fullName>B. Fellowship Supervisor</fullName>
+                <default>false</default>
+                <label>B. Fellowship Supervisor</label>
+            </value>
+            <value>
+                <fullName>C. Nominee / applicant</fullName>
+                <default>false</default>
+                <label>C. Nominee / applicant</label>
+            </value>
+            <value>
+                <fullName>D. Application history</fullName>
+                <default>false</default>
+                <label>D. Application history</label>
+            </value>
+            <value>
+                <fullName>E. Proposal</fullName>
+                <default>false</default>
+                <label>E. Proposal</label>
+            </value>
+            <value>
+                <fullName>F. Event and travel</fullName>
+                <default>false</default>
+                <label>F. Event and travel</label>
+            </value>
+            <value>
+                <fullName>H. Overall</fullName>
+                <default>false</default>
+                <label>H. Overall</label>
+            </value>
+            <value>
+                <fullName>A. Applicant eligibility</fullName>
+                <default>false</default>
+                <label>A. Applicant eligibility</label>
+            </value>
+            <value>
+                <fullName>B. Proposal</fullName>
+                <default>false</default>
+                <label>B. Proposal</label>
+            </value>
+            <value>
+                <fullName>C. Host Institution and Fellowship Supervisor</fullName>
+                <default>false</default>
+                <label>C. Host Institution and Fellowship Supervisor</label>
+            </value>
+            <value>
+                <fullName>D. Letters</fullName>
+                <default>false</default>
+                <label>D. Letters</label>
+            </value>
+            <value>
+                <fullName>E. Overall</fullName>
+                <default>false</default>
+                <label>E. Overall</label>
+            </value>
+            <value>
+                <fullName>A. Comparison with prelim</fullName>
+                <default>false</default>
+                <label>A. Comparison with prelim</label>
+            </value>
+            <value>
+                <fullName>C. Human participants and animals</fullName>
+                <default>false</default>
+                <label>C. Human participants and animals</label>
+            </value>
+            <value>
+                <fullName>D. Other grants</fullName>
+                <default>false</default>
+                <label>D. Other grants</label>
+            </value>
+            <value>
+                <fullName>E. Work Outside Host Institution (WOHI)</fullName>
+                <default>false</default>
+                <label>E. Work Outside Host Institution (WOHI)</label>
+            </value>
+            <value>
+                <fullName>H. Declarations and overall</fullName>
+                <default>false</default>
+                <label>H. Declarations and overall</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

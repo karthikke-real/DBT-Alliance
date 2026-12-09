@@ -59,6 +59,10 @@
                 </div>
             </div>
 
+            <div class="pp-strip">
+                <span class="pp-strip-item">Current active host <strong>{activeHostLabel}</strong></span>
+            </div>
+
             <template lwc:if={hasMismatch}>
                 <div class="pi-warning">
                     <lightning-icon icon-name="utility:warning" size="x-small" class="pi-warning-icon"></lightning-icon>
@@ -129,6 +133,7 @@
                                         <th class="pi-th">UTR number</th>
                                         <th class="pi-th">Status</th>
                                         <th class="pi-th">Quarter</th>
+                                        <th class="pi-th">Host</th>
                                         <th class="pi-th pi-th_action">Action</th>
                                     </tr>
                                 </thead>
@@ -174,6 +179,7 @@
                                                 </template>
                                             </td>
                                             <td class="pi-td pp-muted">Current quarter</td>
+                                            <td class="pi-td pp-muted">{activeHostLabel}</td>
                                             <td class="pi-td pi-td_action">
                                                 <button type="button" class="pi-btn pi-btn_primary pi-btn_small" data-id={year.id}
                                                     disabled={year.saveDisabled} onclick={handleSavePayment}>
@@ -183,7 +189,7 @@
                                         </tr>
                                         <template lwc:if={year.rowError}>
                                             <tr>
-                                                <td class="pi-td" colspan="8"><div class="pp-row-error" role="alert">{year.rowError}</div></td>
+                                                <td class="pi-td" colspan="9"><div class="pp-row-error" role="alert">{year.rowError}</div></td>
                                             </tr>
                                         </template>
                                     </template>
@@ -237,6 +243,7 @@
                                                     </template>
                                                 </td>
                                                 <td class="pi-td">{payment.quarterLabel}</td>
+                                                <td class="pi-td">{payment.hostLabel}</td>
                                                 <td class="pi-td pi-td_action">
                                                     <button type="button" class="pi-btn pi-btn_primary pi-btn_small" data-payment-id={payment.id}
                                                         disabled={payment.editSaveDisabled} onclick={handleSaveEditedPayment}>
@@ -250,7 +257,7 @@
                                             </tr>
                                             <template lwc:if={payment.editRowError}>
                                                 <tr key={payment.editErrorKey}>
-                                                    <td class="pi-td" colspan="8"><div class="pp-row-error" role="alert">{payment.editRowError}</div></td>
+                                                    <td class="pi-td" colspan="9"><div class="pp-row-error" role="alert">{payment.editRowError}</div></td>
                                                 </tr>
                                             </template>
                                         </template>
@@ -269,6 +276,7 @@
                                                     </template>
                                                 </td>
                                                 <td class="pi-td">{payment.quarterLabel}</td>
+                                                <td class="pi-td">{payment.hostLabel}</td>
                                                 <td class="pi-td pi-td_action">
                                                     <template lwc:if={payment.canEdit}>
                                                         <button key={payment.id} type="button" class="pi-btn pi-btn_secondary pi-btn_small" data-payment-id={payment.id}
@@ -283,7 +291,7 @@
                                     <template lwc:if={year.hasPayments}></template>
                                     <template lwc:else>
                                         <tr>
-                                            <td class="pi-td pp-muted" colspan="8">No payment has been made for this year yet.</td>
+                                            <td class="pi-td pp-muted" colspan="9">No payment has been made for this year yet.</td>
                                         </tr>
                                     </template>
                                 </tbody>

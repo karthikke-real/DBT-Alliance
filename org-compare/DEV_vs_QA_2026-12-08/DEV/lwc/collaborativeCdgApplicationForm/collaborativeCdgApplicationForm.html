@@ -1,0 +1,168 @@
+<template>
+    <div class="caf-container">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative caf-loading">
+                <lightning-spinner alternative-text="Loading application..." size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="caf-error" role="alert">{error}</div>
+        </template>
+
+        <template lwc:elseif={hasData}>
+
+            <div class="caf-header">
+                <div class="caf-title">Full Application - CDG</div>
+                <template lwc:if={proposalIdDisplay}>
+                    <span class="caf-proposal-badge">{proposalIdDisplay}</span>
+                </template>
+            </div>
+
+            <div class="caf-layout">
+
+                <!-- ================= SIDEBAR ================= -->
+                <aside class="caf-sidebar">
+                    <div class="caf-step-list">
+                        <template for:each={sidebarItems} for:item="item">
+                            <button key={item.key} type="button" class={item.itemClass} data-key={item.key}
+                                onclick={handleSelectSection}>
+                                <span class={item.badgeClass}>{item.number}</span>
+                                <span class="caf-step-label">{item.label}</span>
+                            </button>
+                        </template>
+                    </div>
+                </aside>
+
+                <!-- ================= MAIN ================= -->
+                <div class="caf-main">
+                    <template lwc:if={isProjectSummaryActive}>
+                        <div class="caf-card">
+                            <div class="caf-card-title">1. Project Summary</div>
+                            <div class="caf-divider"></div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">1.1 Project Title<span class="caf-required">*</span></label>
+                                <div class="caf-input">{projectTitle}</div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">1.2 Research summary
+                                    <span class="caf-limit">(350 words)</span></label>
+                                <p class="caf-help">Concisely articulate the central vision of the proposed
+                                    collaboration, demonstrating linkages to prior work while representing a meaningful
+                                    expansion in scope, ambition, or approach. Briefly outline the key objectives, the
+                                    complementary roles of the Co-Investigator(s), and the anticipated scientific
+                                    advances.</p>
+                                <div class="caf-input caf-input_rich caf-input_tall">
+                                    <lightning-formatted-rich-text value={researchSummary}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">1.3 Non-technical summary
+                                    <span class="caf-limit">(200 words)</span></label>
+                                <p class="caf-help">Provide a summary of the proposed research for a non-specialist
+                                    audience.</p>
+                                <div class="caf-input caf-input_rich">
+                                    <lightning-formatted-rich-text value={nonSpecialistSummary}>
+                                    </lightning-formatted-rich-text>
+                                </div>
+                            </div>
+
+                            <div class="caf-field">
+                                <label class="caf-label">1.4 Keywords (Provide 5)<span
+                                        class="caf-required">*</span></label>
+                                <template lwc:if={hasKeywords}>
+                                    <div class="caf-chip-row">
+                                        <template for:each={keywordChips} for:item="chip">
+                                            <span key={chip.key} class="caf-chip">{chip.label}</span>
+                                        </template>
+                                    </div>
+                                </template>
+                                <template lwc:else>
+                                    <div class="caf-input"></div>
+                                </template>
+                                <div class="caf-counter">{keywordCountLabel}</div>
+                            </div>
+                        </div>
+                    </template>
+                    <template lwc:elseif={isResearchProposalActive}>
+                        <c-collaborative-ccg-research-proposal record-id={recordId}>
+                        </c-collaborative-ccg-research-proposal>
+                    </template>
+                    <template lwc:elseif={isResearchTeamActive}>
+                        <c-collaborative-application-form-team record-id={recordId} scheme="cdg"
+                            heading="3. Research Team">
+                        </c-collaborative-application-form-team>
+                    </template>
+                    <template lwc:elseif={isInvestigatorProfilesActive}>
+                        <c-collaborative-application-form-profiles record-id={recordId}
+                            heading="4. Investigator Profiles / CV">
+                        </c-collaborative-application-form-profiles>
+                    </template>
+                    <template lwc:elseif={isEngagementActive}>
+                        <c-collaborative-ccg-narrative record-id={recordId} section="engagement"
+                            heading="5. Collaborative Engagement">
+                        </c-collaborative-ccg-narrative>
+                    </template>
+                    <template lwc:elseif={isMilestonesActive}>
+                        <c-collaborative-application-form-milestones record-id={recordId}
+                            heading="6. Milestones & Gantt" show-risk-mitigation>
+                        </c-collaborative-application-form-milestones>
+                    </template>
+                    <template lwc:elseif={isOutputActive}>
+                        <c-collaborative-ccg-narrative record-id={recordId} section="output"
+                            heading="7. Proposed Output & Dissemination Plans">
+                        </c-collaborative-ccg-narrative>
+                    </template>
+                    <template lwc:elseif={isDataManagementActive}>
+                        <c-collaborative-application-form-data-management record-id={recordId}
+                            heading="8. Data Management and Sharing">
+                        </c-collaborative-application-form-data-management>
+                    </template>
+                    <template lwc:elseif={isHumanActive}>
+                        <c-collaborative-application-form-human record-id={recordId}
+                            heading="9. Human Participants">
+                        </c-collaborative-application-form-human>
+                    </template>
+                    <template lwc:elseif={isAnimalsActive}>
+                        <c-collaborative-application-form-animals record-id={recordId}
+                            heading="10. Animal Experiments">
+                        </c-collaborative-application-form-animals>
+                    </template>
+                    <template lwc:elseif={isBudgetActive}>
+                        <c-collaborative-application-form-budget record-id={recordId} scheme="cdg"
+                            heading="11. Budget and Justification">
+                        </c-collaborative-application-form-budget>
+                    </template>
+                    <template lwc:elseif={isOtherRolesActive}>
+                        <c-collaborative-application-form-other-roles record-id={recordId}
+                            heading="12. Other Roles" hide-alternates>
+                        </c-collaborative-application-form-other-roles>
+                    </template>
+                    <template lwc:elseif={isCollaborationActive}>
+                        <c-collaborative-application-form-collaboration record-id={recordId}
+                            heading="13. Collaboration">
+                        </c-collaborative-application-form-collaboration>
+                    </template>
+                    <template lwc:elseif={isReviewersActive}>
+                        <c-collaborative-application-form-reviewers record-id={recordId} heading="14. Reviewers">
+                        </c-collaborative-application-form-reviewers>
+                    </template>
+                    <template lwc:elseif={isAttachmentsActive}>
+                        <c-collaborative-ccg-attachments record-id={recordId} scheme="cdg">
+                        </c-collaborative-ccg-attachments>
+                    </template>
+                    <template lwc:elseif={isDeclarationsActive}>
+                        <c-collaborative-application-form-declarations record-id={recordId}
+                            heading="16. Declarations">
+                        </c-collaborative-application-form-declarations>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

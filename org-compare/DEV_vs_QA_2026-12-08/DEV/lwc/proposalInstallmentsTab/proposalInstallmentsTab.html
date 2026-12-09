@@ -1,0 +1,513 @@
+<template>
+    <div class="fi-page">
+
+        <!-- BANNER (same as My Dashboard) -->
+        <div class="fi-banner">
+            <div class="fi-banner-icon">
+                <lightning-icon icon-name="utility:currency" alternative-text="Installments" size="small"></lightning-icon>
+            </div>
+            <div class="fi-banner-body">
+                <h1 class="fi-banner-title">{pageTitle}</h1>
+                <p class="fi-banner-subtitle">Proposals in Award status, the amount approved, what has been paid and what is still due.</p>
+            </div>
+            <div class="fi-banner-art" aria-hidden="true">
+                <svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="120" cy="35" r="34" fill="#ffffff" opacity="0.18"></circle>
+                    <circle cx="30" cy="105" r="24" fill="#ffffff" opacity="0.14"></circle>
+                    <rect x="22" y="40" width="96" height="58" rx="9" fill="#ffffff" opacity="0.95"></rect>
+                    <rect x="32" y="50" width="76" height="38" rx="6" fill="none" stroke="#f3d9e0" stroke-width="3"></rect>
+                    <circle cx="70" cy="69" r="12" fill="#8b1e3f"></circle>
+                    <rect x="66" y="64" width="8" height="10" rx="2" fill="#ffffff"></rect>
+                    <circle cx="112" cy="96" r="18" fill="#b0284f"></circle>
+                    <circle cx="112" cy="96" r="12" fill="none" stroke="#ffffff" stroke-width="3"></circle>
+                </svg>
+            </div>
+        </div>
+
+        <div class="fi-card">
+            <!-- TOOLBAR -->
+            <div class="fi-toolbar">
+                <template lwc:if={showRolePills}>
+                <div class="fi-toolbar-row">
+                    <!-- Old single tab: <span class="fi-tab-pill">Award <span class="fi-count-badge">{countLabel}</span></span> -->
+                    <!-- Under FO / Under FM pills only when role="both"; the Finance Officer and Finance Manager tabs each show one side -->
+                    <template lwc:if={showRolePills}>
+                        <div class="fi-tabs">
+                            <button type="button" class={foPillClass} data-tab="fo" onclick={handleTab}>Under FO <span class="fi-count-badge">{foCountLabel}</span></button>
+                            <button type="button" class={fmPillClass} data-tab="fm" onclick={handleTab}>Under FM <span class="fi-count-badge">{fmCountLabel}</span></button>
+                        </div>
+                    </template>
+                    <button type="button" class="fi-refresh-btn" title="Refresh" onclick={handleRefresh}>
+                        <lightning-icon icon-name="utility:refresh" size="x-small" class="fi-refresh-icon"></lightning-icon>
+                    </button>
+                </div>
+                </template>
+                <!-- Under FM sub-tabs: Yearly Installments (everything Under FM showed before) and Payments -->
+                <template lwc:if={isFmTab}>
+                    <div class="fi-toolbar-row fi-subtabs" role="tablist">
+                        <button type="button" role="tab" class={fmInstallmentsSubTabClass} data-subtab="installments" onclick={handleFmSubTab}>Yearly Installments</button>
+                        <button type="button" role="tab" class={fmPaymentsSubTabClass} data-subtab="payments" onclick={handleFmSubTab}>Payments <span class="fi-count-badge">{payCountLabel}</span></button>
+                        <button type="button" role="tab" class={fmRequestsSubTabClass} data-subtab="requests" onclick={handleFmSubTab}>Service Request Approvals</button>
+                        <!-- refresh sits on the sub-tab line when the Under FO / Under FM pills are not shown -->
+                        <template lwc:if={showRoleRefresh}>
+                            <button type="button" class="fi-refresh-btn" title="Refresh" onclick={handleRefresh}>
+                            <lightning-icon icon-name="utility:refresh" size="x-small" class="fi-refresh-icon"></lightning-icon>
+                        </button>
+                        </template>
+                    </div>
+                </template>
+                <!-- Under FO sub-tabs: Yearly Installments (everything Under FO showed before) and Payments (Award proposals with payments) -->
+                <template lwc:if={isFoTab}>
+                    <div class="fi-toolbar-row fi-subtabs" role="tablist">
+                        <button type="button" role="tab" class={foInstallmentsSubTabClass} data-subtab="installments" onclick={handleFoSubTab}>Yearly Installments</button>
+                        <button type="button" role="tab" class={foPaymentsSubTabClass} data-subtab="payments" onclick={handleFoSubTab}>Payments <span class="fi-count-badge">{foPayCountLabel}</span></button>
+                        <button type="button" role="tab" class={foRequestsSubTabClass} data-subtab="requests" onclick={handleFoSubTab}>Service Request Approvals</button>
+                        <!-- refresh sits on the sub-tab line when the Under FO / Under FM pills are not shown -->
+                        <template lwc:if={showRoleRefresh}>
+                            <button type="button" class="fi-refresh-btn" title="Refresh" onclick={handleRefresh}>
+                            <lightning-icon icon-name="utility:refresh" size="x-small" class="fi-refresh-icon"></lightning-icon>
+                        </button>
+                        </template>
+                    </div>
+                </template>
+                <!-- Payments sub-tab filters (Under FM and Under FO) -->
+                <template lwc:if={showPayFilters}>
+                    <div class="fi-toolbar-row fi-filters">
+                        <select class="fi-select" data-filter="payScheme" aria-label="Scheme item" onchange={handleFilterChange}>
+                            <template for:each={paySchemeOptions} for:item="option">
+                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                            </template>
+                        </select>
+                        <!-- Application Stages filter hidden for now
+                        <select class="fi-select" data-filter="payStage" aria-label="Application stage" onchange={handleFilterChange}>
+                            <template for:each={payStageOptions} for:item="option">
+                                <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                            </template>
+                        </select>
+                        -->
+                        <div class="fi-search-wrap">
+                            <lightning-icon icon-name="utility:search" size="xx-small" class="fi-search-icon"></lightning-icon>
+                            <input type="search" class="fi-search-input" aria-label="Search" placeholder="Search..." value={paySearch}
+                                oninput={handlePaySearch} />
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={showListControls}>
+                <div class="fi-toolbar-row fi-filters">
+                    <select class="fi-select" data-filter="selectedScheme" aria-label="Scheme item" onchange={handleFilterChange}>
+                        <template for:each={schemeOptions} for:item="option">
+                            <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                        </template>
+                    </select>
+                    <!-- Application Stages filter hidden for now
+                    <select class="fi-select" data-filter="selectedStage" aria-label="Application stage" onchange={handleFilterChange}>
+                        <template for:each={stageOptions} for:item="option">
+                            <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                        </template>
+                    </select>
+                    -->
+                    <select class="fi-select" data-filter="selectedStatus" aria-label="Payment status" onchange={handleFilterChange}>
+                        <template for:each={statusOptions} for:item="option">
+                            <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                        </template>
+                    </select>
+                    <template lwc:if={showFoFilter}>
+                        <!-- Old: <select class="fi-select" data-filter="selectedFoFilter" aria-label="Financial Officer status" onchange={handleFilterChange}> ... foFilterOptions ... </select> -->
+                        <div class="fi-seg" role="group" aria-label="Financial Officer status">
+                            <template for:each={foFilterOptions} for:item="option">
+                                <button key={option.value} type="button" class={option.className} data-filter="selectedFoFilter" data-value={option.value}
+                                    onclick={handleStatusToggle}>{option.label}</button>
+                            </template>
+                        </div>
+                    </template>
+                    <template lwc:if={showFmFilter}>
+                        <!-- Old: <select class="fi-select" data-filter="selectedFmFilter" aria-label="Finance Manager status" onchange={handleFilterChange}> ... fmFilterOptions ... </select> -->
+                        <div class="fi-seg" role="group" aria-label="Finance Manager status">
+                            <template for:each={fmFilterOptions} for:item="option">
+                                <button key={option.value} type="button" class={option.className} data-filter="selectedFmFilter" data-value={option.value}
+                                    onclick={handleStatusToggle}>{option.label}</button>
+                            </template>
+                        </div>
+                    </template>
+                    <div class="fi-search-wrap">
+                        <lightning-icon icon-name="utility:search" size="xx-small" class="fi-search-icon"></lightning-icon>
+                        <input type="search" class="fi-search-input" aria-label="Search" placeholder="Search..." value={searchKey}
+                            oninput={handleSearch} />
+                    </div>
+                </div>
+                </template>
+            </div>
+
+            <!-- Service Request Approvals sub-tab: Host Institution Transfer requests assigned to this team -->
+            <template lwc:if={showServiceRequests}>
+                <template lwc:if={isFoTab}>
+                    <c-service-request-approval role="fo"></c-service-request-approval>
+                </template>
+                <template lwc:else>
+                    <c-service-request-approval role="fm"></c-service-request-approval>
+                </template>
+            </template>
+
+            <template lwc:elseif={showPayFilters}>
+                <template lwc:if={currentPayLoading}>
+                    <div class="fi-loading">
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </div>
+                </template>
+                <template lwc:elseif={currentPayError}>
+                    <div class="fi-error">{currentPayError}</div>
+                </template>
+                <template lwc:elseif={payShowEmpty}>
+                    <div class="fi-empty">
+                        <template lwc:if={showFmPayments}>
+                            <div class="fi-empty-title">No payments waiting for the Finance Manager</div>
+                            <div class="fi-empty-text">No payment with Approval Status "Reviewed by Financial Officer" and Status "Pending" matches the filters.</div>
+                        </template>
+                        <template lwc:else>
+                            <div class="fi-empty-title">No payments found</div>
+                            <div class="fi-empty-text">No proposal in Award status with a payment matches the filters.</div>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:else>
+                    <div class="fi-table-wrap">
+                        <table class="fi-table">
+                            <thead>
+                                <tr>
+                                    <th class="fi-th">Proposal Id</th>
+                                    <th class="fi-th">Applicant</th>
+                                    <th class="fi-th">Application Stage</th>
+                                    <th class="fi-th fi-th_right">Requested Amount</th>
+                                    <th class="fi-th fi-th_right">Total Approved</th>
+                                    <template lwc:if={showFmPayments}>
+                                        <th class="fi-th fi-th_right" title="Payments with Approval Status 'Reviewed by Financial Officer' and Status 'Pending'">Pending Payments</th>
+                                        <th class="fi-th fi-th_right">Pending Amount</th>
+                                    </template>
+                                    <template lwc:else>
+                                        <th class="fi-th fi-th_right" title="Payments__c of the proposal (every Approval Status)">Payments</th>
+                                        <th class="fi-th fi-th_right" title="Payments with Status 'Pending' (not paid out yet)">Pending Amount</th>
+                                        <th class="fi-th fi-th_right" title="Payments the Finance Manager sent back (Approval Status 'Re-Evaluate')">Sent Back</th>
+                                        <th class="fi-th fi-th_right" title="Payments with Status 'Success'">Paid Amount</th>
+                                        <th class="fi-th" title="Payments__c.Status__c of the proposal's latest payment">Payment Status</th>
+                                        <th class="fi-th" title="Payments__c.Payment_Mode__c of the proposal's latest payment">Payment Mode</th>
+                                    </template>
+                                    <th class="fi-th">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={payPageRows} for:item="row">
+                                    <tr key={row.proposalId} class="fi-tr">
+                                        <td class="fi-td">
+                                            <div class="fi-cell fi-cell_clickable" data-proposal-id={row.proposalId} onclick={handleOpenProposal}>
+                                                <div class="fi-cell-icon">
+                                                    <lightning-icon icon-name="standard:document" size="x-small"></lightning-icon>
+                                                </div>
+                                                <div>
+                                                    <div class="fi-cell-value fi-cell-value_link">{row.proposalNumber}</div>
+                                                    <div class="fi-cell-sub">Proposal</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="fi-td">
+                                            <template lwc:if={row.applicantContactId}>
+                                                <span class="fi-applicant fi-applicant_link" data-contact-id={row.applicantContactId}
+                                                    title="Open the Contact in a new tab" onclick={handleOpenContact}>{row.applicantLabel}</span>
+                                            </template>
+                                            <template lwc:else>
+                                                <span class="fi-applicant">{row.applicantLabel}</span>
+                                            </template>
+                                        </td>
+                                        <td class="fi-td">
+                                            <template lwc:if={row.hasStage}>
+                                                <span class={row.stageClass}><span class="fi-dot"></span>{row.stageLabel}</span>
+                                            </template>
+                                            <template lwc:else>—</template>
+                                        </td>
+                                        <td class="fi-td fi-td_right">{row.requestedLabel}</td>
+                                        <td class="fi-td fi-td_right">{row.approvedLabel}</td>
+                                        <template lwc:if={showFmPayments}>
+                                            <td class="fi-td fi-td_right">{row.pendingCount}</td>
+                                            <td class="fi-td fi-td_right">{row.pendingAmountLabel}</td>
+                                            <td class="fi-td fi-td_action">
+                                                <div class="fi-actions">
+                                                    <button type="button" class="fi-open-btn fi-open-btn_secondary" data-proposal-id={row.proposalId}
+                                                        onclick={handleOpenPayReview}>
+                                                        <span>FM Review</span>
+                                                        <lightning-icon icon-name="utility:approval" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </template>
+                                        <template lwc:else>
+                                            <td class="fi-td fi-td_right">{row.paymentCount}</td>
+                                            <td class="fi-td fi-td_right">{row.pendingAmountLabel}</td>
+                                            <td class="fi-td fi-td_right">{row.reEvaluateCount}</td>
+                                            <td class="fi-td fi-td_right">{row.paidAmountLabel}</td>
+                                            <td class="fi-td"><span class={row.latestStatusClass}><span class="fi-dot"></span>{row.latestStatusLabel}</span></td>
+                                            <td class="fi-td">{row.latestModeLabel}</td>
+                                            <td class="fi-td fi-td_action">
+                                                <div class="fi-actions">
+                                                    <template lwc:if={row.showFoPayments}>
+                                                        <button type="button" class="fi-open-btn" data-proposal-id={row.proposalId}
+                                                            onclick={handleOpenPayments}>
+                                                            <span>Payments</span>
+                                                            <lightning-icon icon-name="utility:currency" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                        </button>
+                                                    </template>
+                                                </div>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="fi-pager">
+                        <span class="fi-range">{payRangeLabel}</span>
+                        <div class="fi-pager-buttons">
+                            <button type="button" class="fi-page-btn" disabled={payIsFirstPage} onclick={handlePayFirst} title="First">«</button>
+                            <button type="button" class="fi-page-btn" disabled={payIsFirstPage} onclick={handlePayPrevious} title="Previous">‹</button>
+                            <span class="fi-page-label">{payPageLabel}</span>
+                            <button type="button" class="fi-page-btn" disabled={payIsLastPage} onclick={handlePayNext} title="Next">›</button>
+                            <button type="button" class="fi-page-btn" disabled={payIsLastPage} onclick={handlePayLast} title="Last">»</button>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template lwc:elseif={isLoading}>
+                <div class="fi-loading">
+                    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template lwc:elseif={error}>
+                <div class="fi-error">{error}</div>
+            </template>
+
+            <template lwc:elseif={showEmpty}>
+                <div class="fi-empty">
+                    <div class="fi-empty-title">No proposals found</div>
+                    <div class="fi-empty-text">No proposal in Award status matches the filters.</div>
+                </div>
+            </template>
+
+            <template lwc:else>
+                <div class="fi-table-wrap">
+                    <table class="fi-table">
+                        <thead>
+                            <tr>
+                                <template for:each={columns} for:item="col">
+                                    <th key={col.key} class={col.thClass} data-key={col.key} title={col.tip} onclick={handleSort}>
+                                        <span>{col.label}</span>
+                                        <lightning-icon icon-name={col.sortIcon} size="xx-small" class={col.iconClass}></lightning-icon>
+                                    </th>
+                                </template>
+                                <th class="fi-th" title="Buttons depend on the tab: Review / FM Review Installments, Payments (Payment__c / Yearly_Installments__c), Expense Report (Quarter__c, Expense__c)">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={pageRows} for:item="row">
+                                <tr key={row.proposalId} class="fi-tr">
+                                    <td class="fi-td">
+                                        <div class="fi-cell fi-cell_clickable" data-proposal-id={row.proposalId} onclick={handleOpenProposal}>
+                                            <div class="fi-cell-icon">
+                                                <lightning-icon icon-name="standard:document" size="x-small"></lightning-icon>
+                                            </div>
+                                            <div>
+                                                <div class="fi-cell-value fi-cell-value_link">{row.proposalNumber}</div>
+                                                <div class="fi-cell-sub">Proposal</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <!-- Old: <td class="fi-td"><span class="fi-applicant">{row.applicantLabel}</span></td> -->
+                                    <td class="fi-td">
+                                        <template lwc:if={row.applicantContactId}>
+                                            <span class="fi-applicant fi-applicant_link" data-contact-id={row.applicantContactId}
+                                                title="Open the Contact in a new tab" onclick={handleOpenContact}>{row.applicantLabel}</span>
+                                        </template>
+                                        <template lwc:else>
+                                            <span class="fi-applicant">{row.applicantLabel}</span>
+                                        </template>
+                                    </td>
+                                    <!-- Old scheme column: <td class="fi-td">{row.schemeLabel}</td> -->
+                                    <td class="fi-td">
+                                        <template lwc:if={row.hasStage}>
+                                            <span class={row.stageClass}><span class="fi-dot"></span>{row.stageLabel}</span>
+                                        </template>
+                                        <template lwc:else>—</template>
+                                    </td>
+                                    <td class="fi-td fi-td_right">{row.requestedLabel}</td>
+                                    <td class="fi-td fi-td_right">{row.approvedLabel}</td>
+                                    <!-- Old Paid / Balance / Next Installment Due cells (columns removed):
+                                    <td class="fi-td fi-td_right">
+                                        <div>{row.paidLabel}</div>
+                                        <template lwc:if={row.hasInProcess}>
+                                            <div class="fi-sub">{row.inProcessLabel}</div>
+                                        </template>
+                                    </td>
+                                    <td class="fi-td fi-td_right">{row.balanceLabel}</td>
+                                    <td class="fi-td">{row.nextDueLabel}</td>
+                                    -->
+                                    <td class="fi-td"><span class={row.statusClass}><span class="fi-dot"></span>{row.paymentStatus}</span></td>
+                                    <td class="fi-td">
+                                        <template lwc:if={row.hasFoState}>
+                                            <span class={row.foStateClass}><span class="fi-dot"></span>{row.foState}</span>
+                                        </template>
+                                        <template lwc:else>—</template>
+                                    </td>
+                                    <template lwc:if={showFmStatusColumn}>
+                                        <td class="fi-td">
+                                            <template lwc:if={row.hasFmState}>
+                                                <span class={row.fmStateClass}><span class="fi-dot"></span>{row.fmState}</span>
+                                            </template>
+                                            <template lwc:else>—</template>
+                                        </td>
+                                    </template>
+                                    <td class="fi-td fi-td_action">
+                                        <div class="fi-actions">
+                                            <template lwc:if={row.showReview}>
+                                                <button type="button" class="fi-open-btn fi-open-btn_secondary" data-proposal-id={row.proposalId}
+                                                    onclick={handleOpenReview}>
+                                                    <span>{row.reviewLabel}</span>
+                                                    <lightning-icon icon-name="utility:edit_form" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                </button>
+                                            </template>
+                                            <template lwc:if={row.showFmReview}>
+                                                <button type="button" class="fi-open-btn fi-open-btn_secondary" data-proposal-id={row.proposalId}
+                                                    onclick={handleOpenFmReview}>
+                                                    <span>{row.fmButtonLabel}</span>
+                                                    <lightning-icon icon-name="utility:approval" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                </button>
+                                            </template>
+                                            <template lwc:if={row.showPayments}>
+                                                <button type="button" class="fi-open-btn" data-proposal-id={row.proposalId}
+                                                    onclick={handleOpenPayments}>
+                                                    <span>Payments</span>
+                                                    <lightning-icon icon-name="utility:currency" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                </button>
+                                            </template>
+                                            <!-- Old single-quarter Expenses button (replaced by Expense Report, which has an All quarters / one quarter filter):
+                                            <button type="button" class="fi-open-btn fi-open-btn_secondary" data-proposal-id={row.proposalId}
+                                                onclick={handleOpenExpenses}>
+                                                <span>Expenses</span>
+                                                <lightning-icon icon-name="utility:moneybag" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                            </button>
+                                            -->
+                                            <template lwc:if={row.showExpenseReport}>
+                                                <button type="button" class="fi-open-btn fi-open-btn_secondary" data-proposal-id={row.proposalId}
+                                                    onclick={handleOpenExpenseReport}>
+                                                    <span>Expense Report</span>
+                                                    <lightning-icon icon-name="utility:moneybag" size="xx-small" class="fi-open-btn-icon"></lightning-icon>
+                                                </button>
+                                            </template>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- PAGER -->
+                <div class="fi-pager">
+                    <span class="fi-range">{rangeLabel}</span>
+                    <div class="fi-pager-buttons">
+                        <button type="button" class="fi-page-btn" disabled={isFirstPage} onclick={handleFirst} title="First">«</button>
+                        <button type="button" class="fi-page-btn" disabled={isFirstPage} onclick={handlePrevious} title="Previous">‹</button>
+                        <span class="fi-page-label">{pageLabel}</span>
+                        <button type="button" class="fi-page-btn" disabled={isLastPage} onclick={handleNext} title="Next">›</button>
+                        <button type="button" class="fi-page-btn" disabled={isLastPage} onclick={handleLast} title="Last">»</button>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- PAYMENTS POPUP -->
+        <template lwc:if={showPaymentsModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <!-- Old header bar with the close icon above the card (the close button now sits in the Installments header):
+                    <header class="slds-modal__header fi-modal-header">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                            variant="bare" onclick={handleClosePayments}>
+                        </lightning-button-icon>
+                    </header>
+                    -->
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-proposal-installments record-id={selectedProposalId} fo-mode={isFoTab} onclose={handleClosePayments}></c-proposal-installments>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+
+        <!-- REVIEW INSTALLMENTS POPUP (yearlyInstallmentReview: revise the draft yearly installments, then send to the Finance Manager) -->
+        <template lwc:if={showReviewModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <!-- Old header bar with the close icon above the card (the close button now sits in the component's banner):
+                    <header class="slds-modal__header fi-modal-header">
+                        <lightning-button-icon icon-name="utility:close" alternative-text="Close" class="slds-modal__close"
+                            variant="bare" onclick={handleCloseReview}>
+                        </lightning-button-icon>
+                    </header>
+                    -->
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-yearly-installment-review record-id={selectedProposalId} onsaved={handleReviewSaved} onclose={handleCloseReview}></c-yearly-installment-review>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+
+        <!-- FM REVIEW POPUP (financeManagerInstallmentReview: the Finance Manager approves the reviewed yearly installments) -->
+        <template lwc:if={showFmReviewModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-finance-manager-installment-review record-id={selectedProposalId} onsaved={handleFmReviewSaved} onclose={handleCloseFmReview}></c-finance-manager-installment-review>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+
+        <!-- PAYMENTS FM REVIEW POPUP (financeManagerPaymentReview: the Finance Manager approves the payments reviewed by the Financial Officer) -->
+        <template lwc:if={showPayReviewModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-finance-manager-payment-review record-id={selectedProposalId} onsaved={handlePayReviewSaved} onclose={handleClosePayReview}></c-finance-manager-payment-review>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+
+        <!-- EXPENSES POPUP (read-only expense rows of a quarter) -->
+        <template lwc:if={showExpensesModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-proposal-expenses record-id={selectedProposalId} onclose={handleCloseExpenses}></c-proposal-expenses>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+
+        <!-- EXPENSE REPORT POPUP (read-only, every expense of the proposal quarter by quarter) -->
+        <template lwc:if={showExpenseReportModal}>
+            <div class="slds-modal slds-fade-in-open slds-modal_large fi-modal-anim">
+                <div class="slds-modal__container fi-large-modal">
+                    <div class="slds-modal__content slds-p-horizontal_medium slds-p-vertical_medium fi-modal-content">
+                        <c-proposal-expense-report record-id={selectedProposalId} onclose={handleCloseExpenseReport}></c-proposal-expense-report>
+                    </div>
+                </div>
+            </div>
+            <div class="slds-backdrop slds-backdrop_open fi-backdrop"></div>
+        </template>
+    </div>
+</template>

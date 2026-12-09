@@ -1,0 +1,138 @@
+<template>
+    <div class="fmr-page">
+        <div class="fmr-banner">
+            <div class="fmr-banner-icon">
+                <lightning-icon icon-name="utility:approval" alternative-text="Review" size="small"></lightning-icon>
+            </div>
+            <div class="fmr-banner-text">
+                <div class="fmr-banner-title">
+                    Payments - Finance Manager Review
+                    <template lwc:if={proposalNumber}>
+                        <span class="fmr-banner-id">{proposalNumber}</span>
+                    </template>
+                </div>
+                <div class="fmr-banner-subtitle">The Pending payments of this proposal reviewed by the Financial Officer. Choose Approved or Re-Evaluate for each one.</div>
+            </div>
+            <button type="button" class="fmr-banner-close" title="Close" aria-label="Close" onclick={handleClose}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="fmr-loading">
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:else>
+            <template lwc:if={error}>
+                <div class="fmr-error" role="alert">{error}</div>
+            </template>
+
+            <template lwc:if={showEmpty}>
+                <div class="fmr-empty">
+                    <div class="fmr-empty-title">No pending payments</div>
+                    <div class="fmr-empty-text">This proposal has no payments waiting for the Finance Manager.</div>
+                </div>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <!-- Payments of the year(s): the amount the payments below are made from and what has been paid out of it so far -->
+                <div class="fmr-summary">
+                    <div class="fmr-summary-title">Payments for the year</div>
+                    <div class="fmr-table-wrap">
+                    <table class="fmr-table">
+                        <thead>
+                            <tr>
+                                <th class="fmr-th">Yearly Installment</th>
+                                <th class="fmr-th fmr-th_amount" title="Revised Amount of the year (the total the payments are made from)">Revised Amount</th>
+                                <th class="fmr-th fmr-th_amount" title="Payments already made for the year (Success)">Paid</th>
+                                <th class="fmr-th fmr-th_amount" title="Payments in process, not yet completed">In Process</th>
+                                <th class="fmr-th fmr-th_amount" title="Payments waiting for your decision in this popup">Awaiting Approval</th>
+                                <th class="fmr-th fmr-th_amount" title="Revised Amount - Paid - In Process">Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={summaryRows} for:item="year">
+                                <tr key={year.id} class="fmr-tr">
+                                    <td class="fmr-td">{year.yearlyInstallmentName}</td>
+                                    <td class="fmr-td fmr-td_amount">{year.revisedLabel}</td>
+                                    <td class="fmr-td fmr-td_amount">{year.paidLabel}</td>
+                                    <td class="fmr-td fmr-td_amount">{year.inProcessLabel}</td>
+                                    <td class="fmr-td fmr-td_amount">{year.pendingLabel}</td>
+                                    <td class="fmr-td fmr-td_amount">{year.balanceLabel}</td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+                <template lwc:if={showApproveAll}>
+                    <div class="fmr-toolbar">
+                        <button type="button" class="fmr-btn fmr-btn_secondary" disabled={approveAllDisabled}
+                            title="Approve every payment waiting for the Finance Manager" onclick={handleApproveAll}>
+                            <span>Approve All</span>
+                        </button>
+                    </div>
+                </template>
+                <div class="fmr-table-wrap">
+                <table class="fmr-table">
+                    <thead>
+                        <tr>
+                            <th class="fmr-th">Payment</th>
+                            <th class="fmr-th">Yearly Installment</th>
+                            <!-- Old: Quarter Start Date / Quarter End Date -->
+                            <th class="fmr-th">Yearly Start Date</th>
+                            <th class="fmr-th">Yearly End Date</th>
+                            <th class="fmr-th fmr-th_amount" title="Revised Amount of the yearly installment this payment is made from">Revised Amount (Year)</th>
+                            <th class="fmr-th fmr-th_amount">Amount</th>
+                            <th class="fmr-th fmr-th_input">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={tableRows} for:item="row">
+                            <tr key={row.id} class={row.rowClass}>
+                                <td class="fmr-td">{row.name}</td>
+                                <td class="fmr-td">{row.yearlyInstallmentName}</td>
+                                <td class="fmr-td">{row.startLabel}</td>
+                                <td class="fmr-td">{row.endLabel}</td>
+                                <td class="fmr-td fmr-td_amount">{row.revisedLabel}</td>
+                                <td class="fmr-td fmr-td_amount">{row.amountLabel}</td>
+                                <td class="fmr-td">
+                                    <template lwc:if={row.locked}>
+                                        <span class={row.lockedClass}>{row.lockedLabel}</span>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-combobox class="fmr-status" variant="label-hidden" label="Action" data-id={row.id}
+                                            options={statusOptions} value={row.decision} placeholder="Select..."
+                                            onchange={handleDecisionChange} disabled={row.decisionDisabled}></lightning-combobox>
+                                    </template>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                </div>
+
+                <template lwc:if={showValidation}>
+                    <div class="fmr-warning">
+                        <lightning-icon icon-name="utility:warning" size="x-small" class="fmr-warning-icon"></lightning-icon>
+                        <span>{validationMessage}</span>
+                    </div>
+                </template>
+
+                <template lwc:if={hasLocked}>
+                    <div class="fmr-note">Payments that are not waiting for the Finance Manager are locked and cannot be changed.</div>
+                </template>
+
+                <div class="fmr-footer">
+                    <button type="button" class="fmr-btn fmr-btn_primary" disabled={submitDisabled} onclick={handleSubmit}>
+                        <span>Submit</span>
+                    </button>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

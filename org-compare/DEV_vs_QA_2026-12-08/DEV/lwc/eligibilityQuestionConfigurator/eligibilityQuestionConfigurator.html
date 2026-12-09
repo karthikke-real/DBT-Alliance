@@ -1,0 +1,116 @@
+<template>
+    <lightning-card title="Eligibility Questions" icon-name="standard:question_feed">
+        <div slot="actions" class="actions">
+            <lightning-button label="Refresh" onclick={handleRefresh} disabled={busy}></lightning-button>
+            <template lwc:if={canCreate}>
+                <lightning-button variant="brand" label="New Question" onclick={handleNew}
+                    disabled={newDisabled}></lightning-button>
+            </template>
+        </div>
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <p class="slds-text-color_weak slds-m-bottom_medium">Every question is mandatory for the selected PI roles.
+                Applicants must satisfy every condition applicable to their role.</p>
+            <template lwc:if={metadataError}>
+                <div role="alert" class="error slds-m-bottom_small">{metadataError}</div>
+            </template>
+            <template lwc:if={listError}>
+                <div role="alert" class="error slds-m-bottom_small">Could not load questions. {listError}</div>
+            </template>
+            <template lwc:if={loading}>
+                <div class="loading"><lightning-spinner size="small"
+                        alternative-text="Loading eligibility questions"></lightning-spinner></div>
+            </template>
+            <template lwc:if={showEmpty}>
+                <p class="slds-p-vertical_medium">No eligibility questions have been configured for this Yearly Scheme.
+                    Select New Question to begin.</p>
+            </template>
+            <template lwc:if={hasRows}>
+                <div class={tableClass}>
+                    <lightning-datatable key-field="Id" data={rows} columns={columns} hide-checkbox-column
+                        onrowaction={handleRowAction}></lightning-datatable>
+                </div>
+            </template>
+            <template lwc:if={busy}>
+                <p role="status" class="slds-m-top_small">Working...</p>
+            </template>
+            <template lwc:if={editorOpen}>
+                <section class="editor slds-m-top_large" aria-label={editorTitle}>
+                    <h2 class="slds-text-heading_small slds-m-bottom_medium">{editorTitle}</h2>
+                    <lightning-textarea label="Question text" data-field="Question_Text__c"
+                        value={draft.Question_Text__c} onchange={handleChange} required max-length="2000"
+                        disabled={busy}></lightning-textarea>
+                    <lightning-combobox label="Applies to" data-field="Applies_To_Role__c"
+                        value={draft.Applies_To_Role__c} options={roleOptions} onchange={handleChange} required
+                        disabled={busy}></lightning-combobox>
+                    <div class="field-grid">
+                        <lightning-combobox label="Data type" data-field="Data_Type__c" value={draft.Data_Type__c}
+                            options={typeOptions} onchange={handleChange} required disabled={busy}></lightning-combobox>
+                        <lightning-input label="Display order" type="number" data-field="Display_Order__c"
+                            value={draft.Display_Order__c} onchange={handleChange} min="1" max="99999" step="1" required
+                            disabled={busy}></lightning-input>
+                    </div>
+                    <template lwc:if={isNumber}>
+                        <p class="slds-m-top_medium">Enter at least one limit. The applicant's number must be within
+                            these limits, including the boundary values. Put the unit (for example, years) in the
+                            question text.</p>
+                        <div class="field-grid">
+                            <lightning-input label="Minimum value" type="number" data-field="Minimum_Value__c"
+                                value={draft.Minimum_Value__c} onchange={handleChange} step="0.01"
+                                disabled={busy}></lightning-input>
+                            <lightning-input label="Maximum value" type="number" data-field="Maximum_Value__c"
+                                value={draft.Maximum_Value__c} onchange={handleChange} step="0.01"
+                                disabled={busy}></lightning-input>
+                        </div>
+                    </template>
+                    <template lwc:if={isPicklist}>
+                        <lightning-textarea label="Choices shown to applicants"
+                            field-level-help="Enter one choice per line, including choices that do not meet eligibility."
+                            data-field="Picklist_Values__c" value={draft.Picklist_Values__c} onchange={handleChange}
+                            required max-length="2000" disabled={busy}></lightning-textarea>
+                    </template>
+                    <template lwc:if={isBoolean}>
+                        <p class="slds-m-top_medium">Applicants choose Yes or No. Enter the accepted answer below as Yes
+                            or No.</p>
+                    </template>
+                    <template lwc:if={needsAcceptedValues}>
+                        <lightning-textarea label="Accepted answers"
+                            field-level-help="Enter one eligible answer per line. Each must exactly match an available choice."
+                            data-field="Allowed_Values__c" value={draft.Allowed_Values__c} onchange={handleChange}
+                            required max-length="2000" disabled={busy}></lightning-textarea>
+                    </template>
+                    <template lwc:if={isDate}>
+                        <p class="slds-m-top_medium">The applicant's date must be strictly after the reference date plus
+                            the month offset. For employment eligibility, enter the expected grant end date as the
+                            reference and 24 for two additional years.</p>
+                        <div class="field-grid">
+                            <lightning-input label="Reference date" type="date" data-field="Reference_Date__c"
+                                value={draft.Reference_Date__c} onchange={handleChange} required
+                                disabled={busy}></lightning-input>
+                            <lightning-input label="Month offset" type="number" data-field="Offset_Months__c"
+                                value={draft.Offset_Months__c} onchange={handleChange} min="-99999" max="99999" step="1"
+                                disabled={busy}
+                                field-level-help="Use 0 for the reference date itself. Use 12 for one year after it."></lightning-input>
+                        </div>
+                    </template>
+                    <lightning-textarea label="Eligibility Error Message" data-field="Eligibility_Error_Message__c"
+                        value={draft.Eligibility_Error_Message__c} onchange={handleChange} max-length="1000"
+                        disabled={busy}
+                        field-level-help="Optional plain text shown when an answer fails this eligibility rule. Leave blank to use the standard message."></lightning-textarea>
+                    <p class="slds-text-color_weak slds-m-top_x-small">{messageHelp}</p>
+                    <div class="slds-box slds-theme_shade slds-m-top_small" aria-live="polite">
+                        <p class="slds-text-title_bold slds-m-bottom_x-small">Message preview</p>
+                        <lightning-formatted-text value={messagePreview}></lightning-formatted-text>
+                    </div>
+                    <template lwc:if={formError}>
+                        <div role="alert" class="error slds-m-top_medium">{formError}</div>
+                    </template>
+                    <div class="actions slds-m-top_medium">
+                        <lightning-button label="Cancel" onclick={handleCancel} disabled={busy}></lightning-button>
+                        <lightning-button variant="brand" label="Save Question" onclick={handleSave}
+                            disabled={busy}></lightning-button>
+                    </div>
+                </section>
+            </template>
+        </div>
+    </lightning-card>
+</template>

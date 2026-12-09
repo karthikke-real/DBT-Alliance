@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Grant_End_Date_Formula__c</fullName>
+    <description>Formula: Grant Start Date (Grant_Start_Date_Formula__c, which is the Award Date) plus the Yearly Scheme&apos;s Sub-Scheme Duration in years (Yearly_Scheme__r.Scheme_Items__r.Duration__c), added as months. Blank until the Proposal has a Grant Start Date and the scheme has a Duration. Replaces the old editable Grant_End_Date__c.</description>
+    <formula>IF(
+    OR(ISBLANK(Grant_Start_Date_Formula__c), ISBLANK(Yearly_Scheme__r.Scheme_Items__r.Duration__c)),
+    NULL,
+    ADDMONTHS(Grant_Start_Date_Formula__c, ROUND(Yearly_Scheme__r.Scheme_Items__r.Duration__c * 12, 0))
+)</formula>
+    <inlineHelpText>Calculated automatically: the Grant Start Date plus the duration (in years) of the Proposal&apos;s Sub-Scheme. It is blank until the Proposal is awarded. This field cannot be edited.</inlineHelpText>
+    <label>Grant End Date</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

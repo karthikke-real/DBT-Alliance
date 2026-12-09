@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overall_Spent_Animal_Experimental_Cost__c</fullName>
+    <description>Sum of the yearly installments&apos; Spent - Animal - Experimental Procedure Cost (all the expenses of this proposal whose Budget Head is Animal - Experimental Procedure Cost).</description>
+    <label>Overall Spent - Animal Exp. Proc. Cost</label>
+    <summarizedField>Yearly_Installments__c.Spent_Animal_Experimental_Cost__c</summarizedField>
+    <summaryForeignKey>Yearly_Installments__c.Proposal__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

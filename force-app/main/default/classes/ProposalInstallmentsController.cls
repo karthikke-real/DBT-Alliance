@@ -34,6 +34,8 @@ public with sharing class ProposalInstallmentsController {
         @AuraEnabled public String approvalStatus;
         // e.g. "Q3 2026-27": the quarter the payment was tagged to (the one it was received in)
         @AuraEnabled public String quarterLabel;
+        // Payments__c.Host_Name__c: the Host (of the Active Applicant Host Association) the payment was tagged to
+        @AuraEnabled public String hostName;
     }
 
     public class YearRow {
@@ -76,6 +78,8 @@ public with sharing class ProposalInstallmentsController {
         @AuraEnabled public Decimal balanceAmount = 0;
         @AuraEnabled public Integer yearCount = 0;
         @AuraEnabled public Integer paymentCount = 0;
+        // Host of the proposal's Active Applicant Host Association (null when there is none); new payments are tagged to it
+        @AuraEnabled public String activeHostName;
         @AuraEnabled public List<YearRow> years = new List<YearRow>();
         // Year-row column headings and their hover text, read from the field labels / help text (key = field API name)
         @AuraEnabled public Map<String, String> columnLabels = new Map<String, String>();
@@ -96,6 +100,11 @@ public with sharing class ProposalInstallmentsController {
         for (Proposal__c proposal : [SELECT Proposal_Id__c, Total_Approved_Amount__c FROM Proposal__c WHERE Id = :proposalId LIMIT 1]) {
             result.proposalNumber = proposal.Proposal_Id__c;
             result.totalApprovedAmount = proposal.Total_Approved_Amount__c;
+        }
+
+        Applicant_Host_Association__c activeAha = activeAha(proposalId);
+        if (activeAha != null) {
+            result.activeHostName = activeAha.Host__r.Name;
         }
 
         // column headings + hover text come from the fields themselves, so a change to the help text shows up here
@@ -161,7 +170,7 @@ public with sharing class ProposalInstallmentsController {
             // every payment of those years, newest first
             for (Payments__c payment : [
                 SELECT Id, Name, Yearly_Installment__c, Payment_Date__c, Amount__c, Payment_Mode__c, UTR_Number__c, Status__c, Approval_Status__c,
-                       Quarter__r.FY_Quarter__c, Quarter__r.Financial_Year__c
+                       Quarter__r.FY_Quarter__c, Quarter__r.Financial_Year__c, Host_Name__c
                 FROM Payments__c
                 WHERE Yearly_Installment__c IN :yearIds
                 ORDER BY Payment_Date__c DESC NULLS LAST, CreatedDate DESC
@@ -176,6 +185,7 @@ public with sharing class ProposalInstallmentsController {
                 row.status = payment.Status__c;
                 row.approvalStatus = payment.Approval_Status__c;
                 row.quarterLabel = quarterLabel(payment.Quarter__r);
+                row.hostName = payment.Host_Name__c;
                 yearById.get(payment.Yearly_Installment__c).payments.add(row);
                 result.paymentCount++;
             }
@@ -215,7 +225,7 @@ public with sharing class ProposalInstallmentsController {
 
         List<Yearly_Installments__c> years = [
             SELECT Id, Name, Status__c, Due_Amount__c, Amount_Released__c, Amount_In_Process__c,
-                   Yearly_Installment_Start_Date__c, Yearly_Installment_End_Date__c, Active_Status__c
+                   Yearly_Installment_Start_Date__c, Yearly_Installment_End_Date__c, Active_Status__c, Proposal__c
             FROM Yearly_Installments__c WHERE Id = :yearlyInstallmentId LIMIT 1
         ];
         if (years.isEmpty()) {
@@ -236,9 +246,12 @@ public with sharing class ProposalInstallmentsController {
             }
         }
 
+        // tag the payment to the proposal's Active Applicant Host Association (blank when the proposal has none)
+        Applicant_Host_Association__c activeAha = activeAha(year.Proposal__c);
         try {
             Payments__c payment = new Payments__c(
                 Yearly_Installment__c = yearlyInstallmentId,
+                Applicant_Host_Association__c = activeAha == null ? null : activeAha.Id,
                 Amount__c = amount,
                 Payment_Mode__c = paymentMode,
                 UTR_Number__c = String.isBlank(utrNumber) ? null : utrNumber.trim(),
@@ -416,6 +429,23 @@ public with sharing class ProposalInstallmentsController {
         } catch (DmlException e) {
             throw fail(e.getDmlMessage(0));
         }
+    }
+
+    // the proposal's Active Applicant Host Association that has a Host (the newest one if several are Active), else null
+    private static Applicant_Host_Association__c activeAha(Id proposalId) {
+        if (proposalId == null) {
+            return null;
+        }
+        for (Applicant_Host_Association__c aha : [
+            SELECT Id, Host__r.Name
+            FROM Applicant_Host_Association__c
+            WHERE Proposal__c = :proposalId AND Status__c = 'Active' AND Host__c != null
+            ORDER BY CreatedDate DESC
+            LIMIT 1
+        ]) {
+            return aha;
+        }
+        return null;
     }
 
     private static Decimal nz(Decimal value) {

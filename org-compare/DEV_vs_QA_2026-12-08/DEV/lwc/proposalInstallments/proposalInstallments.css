@@ -1,0 +1,910 @@
+:host {
+    display: block;
+}
+
+.pi-page {
+    padding: 0 0 8px 0;
+    color: #172554;
+}
+
+/* ---- banner ---- */
+/* ---- banner (original look) with the close button inside it ---- */
+.pi-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25);
+}
+
+.pi-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 8px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.pi-banner-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.pi-banner-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.pi-banner-subtitle {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* close button: flex-centred so the cross sits exactly in the middle */
+.pi-banner-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.pi-banner-close:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.pi-banner-close svg {
+    display: block;
+}
+
+/* ---- summary cards ---- */
+.pi-summary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pi-card {
+    padding: 12px 16px;
+    background: #fdf5f7;
+    border: 1px solid #f0d3db;
+    border-radius: 8px;
+}
+
+.pi-card-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #8b1e3f;
+}
+
+.pi-card-value {
+    margin-top: 2px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #172554;
+}
+
+/* ---- warning / empty / error ---- */
+.pi-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+    color: #7a5200;
+    background: #fff8e6;
+    border: 1px solid #f3dfa6;
+    border-radius: 8px;
+}
+
+.pi-warning-icon {
+    --slds-c-icon-color-foreground-default: #b45309;
+}
+
+.pi-empty {
+    padding: 28px 16px;
+    text-align: center;
+    background: #fafbfd;
+    border: 1px dashed #d8dde5;
+    border-radius: 8px;
+}
+
+.pi-empty-title {
+    font-weight: 700;
+    color: #172554;
+}
+
+.pi-empty-text {
+    margin-top: 4px;
+    font-size: 0.8125rem;
+    color: #64748b;
+}
+
+.pi-error {
+    padding: 10px 14px;
+    color: #b91c3c;
+    background: #fce7ea;
+    border: 1px solid #f5c2cb;
+    border-radius: 8px;
+}
+
+.pi-loading {
+    position: relative;
+    min-height: 120px;
+}
+
+.pi-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 6px;
+}
+
+.pi-link-btn {
+    padding: 0;
+    background: none;
+    border: none;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #8b1e3f;
+    cursor: pointer;
+}
+
+.pi-link-btn:hover {
+    text-decoration: underline;
+}
+
+/* ---- one block per year ---- */
+.pi-year {
+    margin-bottom: 10px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pi-year-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 12px 16px;
+    background: #f8f9fc;
+    border: none;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    color: #172554;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.pi-year-header:hover,
+.pi-year-header_open {
+    background: #fdf2f4;
+}
+
+.pi-year-header:focus {
+    outline: none;
+}
+
+.pi-year-header:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(139, 30, 63, 0.25);
+}
+
+.pi-chevron {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.pi-year-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #8b1e3f;
+}
+
+.pi-year-meta {
+    color: #64748b;
+}
+
+.pi-year-amount {
+    font-weight: 700;
+}
+
+/* amount columns at the end of each year row (Due, Unspent, Balance 2, Carried Forward) + their heading strip */
+.pi-year-col {
+    flex: 0 0 124px;
+    width: 124px;
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 600;
+    cursor: help;
+}
+
+.pi-year-col_first {
+    margin-left: auto;
+}
+
+.pi-cols-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 17px 6px 17px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #8b1e3f;
+}
+
+/* Unspent amount, last item of the year row */
+.pi-year-unspent {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid #f0d3db;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.pi-year-amount_warn {
+    color: #b45309;
+}
+
+.pi-year-body {
+    padding: 4px 12px 12px 12px;
+    border-top: 1px solid #f0d3db;
+}
+
+/* ---- installments table ---- */
+.pi-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.pi-th {
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #8b1e3f;
+    background: #f4f6fb;
+    border-bottom: 1px solid #e2e8f4;
+}
+
+.pi-th_amount,
+.pi-td_amount {
+    text-align: right;
+}
+
+.pi-th_num,
+.pi-td_num {
+    width: 48px;
+}
+
+.pi-td {
+    padding: 9px 12px;
+    font-size: 0.8125rem;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.pi-tr:hover .pi-td {
+    background: #fdf8f9;
+}
+
+.pi-row-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.pi-tr_total .pi-td {
+    font-weight: 700;
+    background: #fdf5f7;
+    border-bottom: none;
+    border-top: 1px solid #f0d3db;
+}
+
+@media (max-width: 768px) {
+    .pi-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================================================
+   PAYMENTS: toolbar, cards, pills, buttons, form, payment history
+   ================================================================ */
+
+.pi-card_paid {
+    background: #f0faf4;
+    border-color: #c9ead6;
+}
+
+.pi-card_paid .pi-card-label {
+    color: #15803d;
+}
+
+.pi-toolbar {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pi-counts {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.pi-year-paid {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.pi-th_action,
+.pi-td_action {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.pi-sub {
+    margin-top: 2px;
+    font-size: 0.6875rem;
+    color: #8a4b00;
+}
+
+.pi-link-btn_small {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-top: 2px;
+    font-size: 0.6875rem;
+}
+
+.pi-chevron-small {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+/* status pills (same family as the Verify Docs pills) */
+.pi-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.pi-pill_paid {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.pi-pill_partial {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.pi-pill_progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.pi-pill_overdue {
+    background: #fce7ea;
+    color: #b91c3c;
+}
+
+.pi-pill_notpaid {
+    background: #eef1f6;
+    color: #475569;
+}
+
+/* buttons: same family as the Save / Cancel buttons of the other popups */
+.pi-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.pi-btn_small {
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+}
+
+.pi-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pi-btn_primary {
+    border: none;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.pi-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.pi-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.pi-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+/* Make Payment form */
+.pi-form-cell,
+.pi-payments-cell {
+    padding: 0 12px 12px 12px;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.pi-form {
+    padding: 12px 14px;
+    background: #fdf5f7;
+    border: 1px solid #f0d3db;
+    border-radius: 8px;
+
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-color-border: #d8dde5;
+    --slds-c-input-color-border-focus: #8b1e3f;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #172554;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-color-border: #d8dde5;
+    --sds-c-input-color-border-focus: #8b1e3f;
+    --sds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --sds-c-input-color-background: #ffffff;
+    --sds-c-input-text-color: #172554;
+    --slds-c-select-radius-border: 8px;
+    --slds-c-select-color-border: #d8dde5;
+}
+
+.pi-form-title {
+    margin-bottom: 8px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #8b1e3f;
+}
+
+.pi-form-hint {
+    font-weight: 400;
+    color: #64748b;
+}
+
+.pi-form-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.pi-form-error {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    color: #b91c3c;
+    background: #fce7ea;
+    border: 1px solid #f5c2cb;
+    border-radius: 6px;
+}
+
+.pi-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* payments of one installment */
+.pi-subtable {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #ffffff;
+    border: 1px solid #eef1f6;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.pi-sth {
+    padding: 6px 10px;
+    text-align: left;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    background: #f8f9fc;
+    border-bottom: 1px solid #eef1f6;
+}
+
+.pi-std {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+    border-bottom: 1px solid #f5f6f8;
+}
+
+@media (max-width: 1100px) {
+    .pi-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ================================================================
+   INTERACTIVE POLISH: status chips, next-due marker, row states, payments dialog, form grid
+   ================================================================ */
+
+/* the later .pi-sth rule used to override the right alignment of the Amount header */
+.pi-sth.pi-th_amount,
+.pi-std.pi-td_amount {
+    text-align: right;
+}
+
+.pi-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pi-chip {
+    padding: 5px 12px;
+    border: 1px solid #e4b8c5;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #8b1e3f;
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pi-chip:hover {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}
+
+.pi-chip:focus {
+    outline: none;
+}
+
+.pi-chip:focus-visible {
+    box-shadow: 0 0 0 3px rgba(139, 30, 63, 0.18);
+}
+
+.pi-chip_active,
+.pi-chip_active:hover {
+    border-color: transparent;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(139, 30, 63, 0.28);
+}
+
+.pi-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* row states */
+.pi-tr_next .pi-td:first-child {
+    box-shadow: inset 3px 0 0 #8b1e3f;
+}
+
+.pi-tr_next .pi-td {
+    background: #fffafb;
+}
+
+.pi-tr_paying .pi-td {
+    background: #fdf5f7;
+}
+
+.pi-tr_flash .pi-td {
+    animation: pi-flash 2.5s ease-out;
+}
+
+@keyframes pi-flash {
+    from {
+        background: #dcfce7;
+    }
+    to {
+        background: transparent;
+    }
+}
+
+.pi-name {
+    font-weight: 600;
+}
+
+.pi-next-tag {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: #f3d9e0;
+    color: #8b1e3f;
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.pi-td_action .pi-btn + .pi-btn {
+    margin-left: 6px;
+}
+
+/* Make Payment form: six fields on one aligned row */
+.pi-form-grid {
+    grid-template-columns: repeat(6, 1fr);
+    align-items: start;
+}
+
+/* payments dialog (light overlay - no heavy backdrop) */
+.pi-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 9100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(71, 79, 94, 0.32);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.pi-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 880px;
+    max-width: 100%;
+    max-height: 82vh;
+    background: #ffffff;
+    border: 1px solid #f0d3db;
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(15, 8, 12, 0.22);
+    overflow: hidden;
+    animation: pi-dialog-pop 0.18s ease-out;
+}
+
+@keyframes pi-dialog-pop {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pi-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background: #fdf2f4;
+    border-bottom: 1px solid #f0d3db;
+}
+
+.pi-dialog-title {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #8b1e3f;
+}
+
+.pi-dialog-close {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #8b1e3f;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.pi-dialog-close:hover {
+    background: #f3d9e0;
+}
+
+.pi-dialog-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 18px 4px 18px;
+}
+
+.pi-chip-card {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 120px;
+    padding: 8px 12px;
+    background: #fafbfd;
+    border: 1px solid #eef1f6;
+    border-radius: 8px;
+}
+
+.pi-chip-card span {
+    font-size: 0.625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+}
+
+.pi-chip-card strong {
+    font-size: 0.9375rem;
+    color: #172554;
+}
+
+.pi-chip-card_paid {
+    background: #f0faf4;
+    border-color: #c9ead6;
+}
+
+.pi-chip-card_paid span {
+    color: #15803d;
+}
+
+.pi-dialog-body {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 18px;
+    overflow-y: auto;
+}
+
+.pi-dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 18px;
+    border-top: 1px solid #eef1f6;
+}
+
+@media (max-width: 1100px) {
+    .pi-form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.pi-dialog_pay {
+    width: 720px;
+}
+
+.pi-form-grid.pi-form-grid_dialog {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 16px;
+}
+
+.pi-form-hint_block {
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* ---- payments table of a year (add-payment row) ---- */
+.pp-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 10px 4px 12px 4px;
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.pp-strip-item strong {
+    margin-left: 4px;
+    color: #172554;
+}
+
+.pp-table .pi-td {
+    vertical-align: middle;
+}
+
+.pp-add-row .pi-td {
+    background: #fdf8f9;
+    border-bottom: 1px solid #f0d3db;
+}
+
+.pp-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #8b1e3f;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.pp-muted {
+    color: #64748b;
+    font-size: 0.75rem;
+}
+
+.pp-note {
+    margin: 10px 4px 2px 4px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f1efe8;
+    color: #444441;
+    font-size: 0.75rem;
+}
+
+.pp-row-error {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fdecec;
+    border: 1px solid #f5c2c2;
+    color: #a32d2d;
+    font-size: 0.75rem;
+}
+
+/* compact inputs / picklists inside the add-payment row: rounded, maroon focus ring (SLDS styling hooks) */
+.pp-field {
+    display: block;
+    min-width: 130px;
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-color-border: #e2c4cc;
+    --slds-c-input-color-border-focus: #8b1e3f;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.18);
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #172554;
+    --slds-c-input-spacing-horizontal-start: 10px;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-color-border: #e2c4cc;
+    --sds-c-input-color-border-focus: #8b1e3f;
+}
+
+.pp-field:hover {
+    --slds-c-input-color-border: #8b1e3f;
+}

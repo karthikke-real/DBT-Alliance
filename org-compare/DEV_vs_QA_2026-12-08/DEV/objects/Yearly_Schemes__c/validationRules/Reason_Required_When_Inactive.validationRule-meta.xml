@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reason_Required_When_Inactive</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(Is_Active__c),
+    OR(
+        ISBLANK(Deactivation_Reason__c),
+        LEN(
+            TRIM(
+                SUBSTITUTE(
+                    SUBSTITUTE(
+                        SUBSTITUTE(
+                            SUBSTITUTE(
+                                SUBSTITUTE(Deactivation_Reason__c, &apos;&lt;p&gt;&apos;, &apos;&apos;),
+                            &apos;&lt;/p&gt;&apos;, &apos;&apos;),
+                        &apos;&lt;br&gt;&apos;, &apos;&apos;),
+                    &apos;&amp;nbsp;&apos;, &apos;&apos;),
+                &apos;&lt;br/&gt;&apos;, &apos;&apos;)
+            )
+        ) = 0
+    )
+)</errorConditionFormula>
+    <errorMessage>A Deactivation Reason must be provided when the scheme is not active.</errorMessage>
+</ValidationRule>

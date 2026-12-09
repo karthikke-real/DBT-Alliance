@@ -1,0 +1,191 @@
+<template>
+    <lightning-card>
+        <div class="bra-page">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+            </template>
+
+            <template if:false={isLoading}>
+
+                <!-- PAGE BANNER -->
+                <div class="bra-banner">
+                    <div class="bra-banner-icon">
+                        <lightning-icon icon-name="utility:moneybag" alternative-text="Budget Revision"
+                            size="small"></lightning-icon>
+                    </div>
+                    <div class="bra-banner-text">
+                        <div class="bra-banner-title">Budget Revision</div>
+                        <div class="bra-banner-subtitle">Review the requested budget and enter the approved amount and
+                            reason for each budget head.</div>
+                    </div>
+                    <template if:true={showTable}>
+                        <div class="bra-banner-totals">
+                            <template if:true={isBudgetRevisionSubmitted}>
+                                <div class="bra-banner-score" role="alert">
+                                    <div class="bra-banner-score-label">Budget Revision Done</div>
+                                    <div class="bra-banner-score-value">
+                                        <lightning-icon icon-name="utility:success" size="x-small"
+                                            class="bra-banner-score-icon"></lightning-icon>
+                                    </div>
+                                </div>
+                                <div class="bra-banner-divider"></div>
+                            </template>
+                            <div class="bra-banner-score">
+                                <div class="bra-banner-score-label">Grand Total Cost (₹)</div>
+                                <div class="bra-banner-score-value">{grandTotalCostDisplay}</div>
+                            </div>
+                            <div class="bra-banner-divider"></div>
+                            <div class="bra-banner-score">
+                                <div class="bra-banner-score-label">Total Approved Amount (₹)</div>
+                                <div class="bra-banner-score-value">{totalApprovedAmountDisplay}</div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <template if:true={noCoordinator}>
+                    <div class="slds-text-align_center slds-p-around_medium">
+                        No coordinator Applicant Proposal Association found for this proposal.
+                    </div>
+                </template>
+
+                <template if:true={showTable}>
+                    <div class="bra-container">
+
+                        <!-- TABS: each takes half the width -->
+                        <div class="bra-tabs" role="tablist">
+                            <template for:each={displaySections} for:item="section">
+                                <button key={section.type} type="button" role="tab" class={section.tabClass}
+                                    aria-selected={section.isActive} data-type={section.type}
+                                    onclick={handleTabClick}>
+                                    {section.tabLabel}
+                                </button>
+                            </template>
+                        </div>
+
+                        <template for:each={displaySections} for:item="section">
+                            <div key={section.type} class={section.panelClass} role="tabpanel">
+                                <div class="bra-card">
+
+                                    <div class="bra-card-header">
+                                        <div class="bra-card-icon">
+                                            <lightning-icon icon-name="utility:table" size="small" variant="inverse">
+                                            </lightning-icon>
+                                        </div>
+                                        <div class="bra-card-text">
+                                            <h3 class="bra-card-title">{section.type} Heads</h3>
+                                            <p class="bra-card-subtitle">Requested vs approved amount per budget head.
+                                            </p>
+                                        </div>
+                                        <span class={section.badgeClass}>
+                                            <lightning-icon icon-name="utility:moneybag" size="xx-small">
+                                            </lightning-icon>
+                                            Approved: ₹ {section.totalApprovedDisplay}
+                                        </span>
+                                    </div>
+
+                                    <table class="bra-table">
+                                        <thead>
+                                            <tr>
+                                                <th class="bra-th bra-th_num">#</th>
+                                                <th class="bra-th bra-th_head">Budget Head</th>
+                                                <th class="bra-th bra-th_amount">Requested Amt. (₹)</th>
+                                                <th class="bra-th bra-th_input">Approved Amt. (₹)</th>
+                                                <th class="bra-th bra-th_reason">Reason / Comments</th>
+                                                <th class="bra-th bra-th_year_label"></th>
+                                                <template for:each={yearLabels} for:item="yl">
+                                                    <th key={yl} class="bra-th bra-th_year">{yl}</th>
+                                                </template>
+                                                <th class="bra-th bra-th_year bra-th_total">Total (₹)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <template for:each={section.rows} for:item="row">
+                                                <tr key={row.budgetHead} class="bra-tr">
+                                                    <td class="bra-td bra-td_num" rowspan="2">
+                                                        <span class="bra-row-number">{row.rowNumber}</span>
+                                                    </td>
+                                                    <td class="bra-td bra-td_head" rowspan="2">{row.budgetHead}</td>
+                                                    <td class="bra-td bra-td_amount" rowspan="2">{row.requestedDisplay}</td>
+                                                    <td class="bra-td bra-td_input" rowspan="2">
+                                                        <lightning-input type="number" variant="label-hidden"
+                                                            label="Approved Amount" data-type={section.type}
+                                                            data-head={row.budgetHead} value={row.approvedAmount}
+                                                            min="0" max={row.requestedAmount} step="0.01"
+                                                            message-when-range-overflow="Cannot exceed Amount Requested"
+                                                            disabled={isSaveDisabled} onchange={handleApprovedChange}>
+                                                        </lightning-input>
+                                                        <div class="bra-reduction-hint">Reduction: {row.reductionPercentDisplay}%</div>
+                                                    </td>
+                                                    <td class="bra-td" rowspan="2">
+                                                        <lightning-textarea variant="label-hidden" label="Reason"
+                                                            data-type={section.type} data-head={row.budgetHead}
+                                                            value={row.reason} disabled={isSaveDisabled}
+                                                            onchange={handleReasonChange}>
+                                                        </lightning-textarea>
+                                                    </td>
+                                                    <td class="bra-td bra-td_year_label">Req (₹)</td>
+                                                    <template for:each={row.yearRows} for:item="yr">
+                                                        <td key={yr.year} class="bra-td bra-td_year">{yr.requestedDisplay}</td>
+                                                    </template>
+                                                    <td class="bra-td bra-td_year bra-td_total">{row.totalYearRequestedDisplay}</td>
+                                                </tr>
+                                                <tr key={row.rowKey} class="bra-tr bra-tr_approved">
+                                                    <td class="bra-td bra-td_year_label">App (₹)</td>
+                                                    <template for:each={row.yearRows} for:item="yr">
+                                                        <td key={yr.year} class="bra-td bra-td_year">{yr.approvedDisplay}</td>
+                                                    </template>
+                                                    <td class="bra-td bra-td_year bra-td_total">{row.totalYearApprovedDisplay}</td>
+                                                </tr>
+                                            </template>
+                                            <tr class="bra-tr bra-total-row">
+                                                <td class="bra-td" rowspan="2"></td>
+                                                <td class="bra-td bra-td_head" rowspan="2">Total</td>
+                                                <td class="bra-td bra-td_amount" rowspan="2">{section.totalRequestedDisplay}</td>
+                                                <td class="bra-td bra-td_amount" rowspan="2">
+                                                    {section.totalApprovedDisplay}
+                                                    <div class="bra-reduction-hint">Reduction: {section.totalReductionPercentDisplay}%</div>
+                                                </td>
+                                                <td class="bra-td" rowspan="2">
+                                                    <lightning-textarea variant="label-hidden"
+                                                        label="Reason for Approved Amount"
+                                                        placeholder="Reason for approved amount"
+                                                        data-type={section.type} value={section.totalReason}
+                                                        disabled={isSaveDisabled} onchange={handleTotalReasonChange}>
+                                                    </lightning-textarea>
+                                                </td>
+                                                <td class="bra-td bra-td_year_label">Req (₹)</td>
+                                                <template for:each={section.totalYearRows} for:item="yr">
+                                                    <td key={yr.year} class="bra-td bra-td_year">{yr.requestedDisplay}</td>
+                                                </template>
+                                                <td class="bra-td bra-td_year bra-td_total">{section.totalYearRequestedSumDisplay}</td>
+                                            </tr>
+                                            <tr class="bra-tr bra-total-row bra-tr_approved">
+                                                <td class="bra-td bra-td_year_label">App (₹)</td>
+                                                <template for:each={section.totalYearRows} for:item="yr">
+                                                    <td key={yr.year} class="bra-td bra-td_year">{yr.approvedDisplay}</td>
+                                                </template>
+                                                <td class="bra-td bra-td_year bra-td_total">{section.totalYearApprovedSumDisplay}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </template>
+        </div>
+
+        <div slot="footer" class="bra-footer">
+            <button type="button" class="bra-btn bra-btn_secondary" onclick={handleCancel} disabled={isSaving}>
+                <span>Cancel</span>
+            </button>
+            <template if:true={showTable}>
+                <button type="button" class="bra-btn bra-btn_primary" onclick={handleSave} disabled={isSaveDisabled}>
+                    <span>Save</span>
+                </button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

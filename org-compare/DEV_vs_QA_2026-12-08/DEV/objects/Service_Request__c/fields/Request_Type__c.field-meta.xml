@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Request_Type__c</fullName>
+    <label>Request Type</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Work Outside Host Institution (WOHI) - Date Change</fullName>
+                <default>false</default>
+                <label>Work Outside Host Institution (WOHI) - Date Change</label>
+            </value>
+            <value>
+                <fullName>External Sponsor Modification (WOHI)</fullName>
+                <default>false</default>
+                <label>External Sponsor Modification (WOHI)</label>
+            </value>
+            <value>
+                <fullName>WOHI Visit Modification</fullName>
+                <default>false</default>
+                <label>WOHI Visit Modification</label>
+            </value>
+            <value>
+                <fullName>Maternity</fullName>
+                <default>false</default>
+                <label>Maternity</label>
+            </value>
+            <value>
+                <fullName>Host Institution Transfer (HIT)</fullName>
+                <default>false</default>
+                <label>Host Institution Transfer (HIT)</label>
+            </value>
+            <value>
+                <fullName>Extension Request</fullName>
+                <default>false</default>
+                <label>Extension Request</label>
+            </value>
+            <value>
+                <fullName>Staff Modification</fullName>
+                <default>false</default>
+                <label>Staff Modification</label>
+            </value>
+            <value>
+                <fullName>Equipment Modification</fullName>
+                <default>false</default>
+                <label>Equipment Modification</label>
+            </value>
+            <value>
+                <fullName>Transfer Funds</fullName>
+                <default>false</default>
+                <label>Transfer Funds</label>
+            </value>
+            <value>
+                <fullName>Ethics Approval Management</fullName>
+                <default>false</default>
+                <label>Ethics Approval Management</label>
+            </value>
+            <value>
+                <fullName>Joining Report</fullName>
+                <default>false</default>
+                <label>Joining Report</label>
+            </value>
+            <value>
+                <fullName>General Request (“Any Other”)</fullName>
+                <default>false</default>
+                <label>General Request (“Any Other”)</label>
+            </value>
+            <value>
+                <fullName>Closure of Grant</fullName>
+                <default>false</default>
+                <label>Closure of Grant</label>
+            </value>
+            <value>
+                <fullName>Sickness</fullName>
+                <default>false</default>
+                <label>Sickness</label>
+            </value>
+            <value>
+                <fullName>Request fund</fullName>
+                <default>false</default>
+                <label>Request fund</label>
+            </value>
+            <value>
+                <fullName>Submit WOHI completion</fullName>
+                <default>false</default>
+                <label>Submit WOHI completion</label>
+            </value>
+            <value>
+                <fullName>Sponsor / Supervisor Change</fullName>
+                <default>false</default>
+                <label>Sponsor / Supervisor Change</label>
+            </value>
+            <value>
+                <fullName>WOHI Visit Completion</fullName>
+                <default>false</default>
+                <isActive>false</isActive>
+                <label>WOHI Visit Completion</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

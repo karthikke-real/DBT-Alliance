@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Fellow_Grantee_Joining_Back_Date__c</fullName>
+    <inlineHelpText>visits are complete and the Fellow/Grantee has joined back the Host Institute on</inlineHelpText>
+    <label>Fellow/Grantee Joining Back Date</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Date</type>
+</CustomField>

@@ -1,0 +1,46 @@
+<template>
+    <div class="cau-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cau-loading">
+                <lightning-spinner alternative-text="Loading Document Uploads..." size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cau-error" role="alert">{error}</p>
+            <button type="button" class="cau-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cau-title">16. Document Uploads</h2>
+            <hr class="cau-rule" />
+
+            <p class="cau-help">Please attach the following files, if applicable. <span class="cau-rose">[all are
+                    optional uploads]</span> Upload one document per category.</p>
+
+            <template for:each={categories} for:item="category">
+                <section key={category.key} class="cau-category">
+                    <h3 class="cau-heading">{category.heading}</h3>
+                    <p class="cau-sub">Upload attachment</p>
+                    <template lwc:if={category.hasDocs}>
+                        <template for:each={category.docs} for:item="doc">
+                            <div key={doc.key} class="cau-doc">
+                                <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                <span class="cau-doc-name" title={doc.name}>{doc.name}</span>
+                                <a href={doc.url} target="_blank" rel="noopener noreferrer"
+                                    class="cau-doc-view">View</a>
+                            </div>
+                        </template>
+                        <template lwc:if={category.multiple}>
+                            <p class="cau-warn">Multiple documents were uploaded for this category.</p>
+                        </template>
+                    </template>
+                    <template lwc:else>
+                        <p class="cau-empty">No document uploaded.</p>
+                    </template>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,193 @@
+<template>
+    <div class="er-page">
+
+        <!-- BANNER (same pattern as the other popups); the close button sits inside it -->
+        <div class="er-banner">
+            <div class="er-banner-icon">
+                <lightning-icon icon-name="utility:moneybag" alternative-text="Expense report" size="small"></lightning-icon>
+            </div>
+            <div class="er-banner-text">
+                <div class="er-banner-title">Expense Report</div>
+                <div class="er-banner-subtitle">{subtitle}</div>
+            </div>
+            <button type="button" class="er-banner-close" title="Close" aria-label="Close" onclick={handleClose}>
+                <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                    <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path>
+                </svg>
+            </button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <div class="er-loading">
+                <lightning-spinner alternative-text="Loading expense report" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <div class="er-error">{error}</div>
+        </template>
+
+        <template lwc:elseif={showEmpty}>
+            <div class="er-empty">
+                <div class="er-empty-title">No quarter to report on yet</div>
+                <div class="er-empty-text">This proposal has no quarter that is inside the grant period and has already started, and no expenses.</div>
+            </div>
+        </template>
+
+        <template lwc:if={showContent}>
+            <!-- SUMMARY OF THE WHOLE PROPOSAL -->
+            <div class="er-summary">
+                <template for:each={summaryCards} for:item="card">
+                    <div key={card.key} class="er-card">
+                        <div class="er-card-label">{card.label}</div>
+                        <div class="er-card-value">{card.value}</div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="er-toolbar">
+                <select class="er-select" aria-label="Quarter" onchange={handleQuarterChange}>
+                    <template for:each={quarterOptions} for:item="option">
+                        <option key={option.value} value={option.value} selected={option.selected}>{option.label}</option>
+                    </template>
+                </select>
+                <button type="button" class="er-link-btn" onclick={handleToggleAll}>{toggleAllLabel}</button>
+                <button type="button" class="er-refresh" title="Refresh" onclick={handleRefresh}>
+                    <lightning-icon icon-name="utility:refresh" size="x-small"></lightning-icon>
+                </button>
+            </div>
+
+            <!-- YEARS (yearly installments), each wrapping its quarters -->
+            <template for:each={years} for:item="year">
+                <div key={year.id} class="er-year">
+                    <button type="button" class={year.headerClass} data-year-id={year.id} onclick={handleToggleYear}>
+                        <lightning-icon icon-name={year.chevron} size="x-small" class="er-y-chevron"></lightning-icon>
+                        <span class="er-y-title">{year.title}</span>
+                        <span class="er-y-sub">{year.subLabel}</span>
+                        <template lwc:if={year.hasCurrent}>
+                            <span class="er-current">Current year</span>
+                        </template>
+                        <span class="er-y-meta">{year.quarterCountLabel} · {year.expenseCountLabel}</span>
+                        <span class="er-y-meta">Released {year.releasedLabel}</span>
+                        <span class="er-y-amount">Spent {year.spentLabel}</span>
+                    </button>
+                    <template lwc:if={year.isOpen}>
+                        <div class="er-y-body">
+                            <!-- QUARTERS -->
+                            <template for:each={year.quarters} for:item="quarter">
+                        <div key={quarter.id} class={quarter.sectionClass}>
+                            <button type="button" class={quarter.headerClass} data-id={quarter.id} onclick={handleToggle}>
+                                <lightning-icon icon-name={quarter.chevron} size="x-small" class="er-chevron"></lightning-icon>
+                                <span class="er-q-title">{quarter.label}</span>
+                                <template lwc:if={quarter.currentTag}>
+                                    <span class="er-current">Current</span>
+                                </template>
+                                <span class={quarter.stageClass}><span class="er-dot"></span>{quarter.stageLabel}</span>
+                                <span class="er-q-meta">{quarter.countLabel}</span>
+                                <span class="er-q-meta">Released {quarter.releasedLabel}</span>
+                                <span class="er-q-amount">Spent {quarter.spentLabel}</span>
+                            </button>
+
+                            <template lwc:if={quarter.isOpen}>
+                                <div class="er-q-body">
+                                    <template lwc:if={quarter.hasRows}>
+                                        <div class="er-table-wrap">
+                                            <table class="er-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="er-th">Expense</th>
+                                                        <th class="er-th">Category</th>
+                                                        <th class="er-th">Budget head</th>
+                                                        <th class="er-th">Expense date</th>
+                                                        <th class="er-th er-th_right">Amount (INR)</th>
+                                                        <th class="er-th">Vendor</th>
+                                                        <th class="er-th">Invoice</th>
+                                                        <th class="er-th">Payment mode</th>
+                                                        <th class="er-th">Commitment status</th>
+                                                        <th class="er-th">Paid by</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={quarter.rows} for:item="row">
+                                                        <tr key={row.id} class="er-tr">
+                                                            <td class="er-td er-td_strong">{row.name}</td>
+                                                            <td class="er-td">{row.categoryLabel}</td>
+                                                            <td class="er-td">{row.headLabel}</td>
+                                                            <td class="er-td">{row.dateLabel}</td>
+                                                            <td class="er-td er-td_right">{row.amountLabel}</td>
+                                                            <td class="er-td">{row.vendorLabel}</td>
+                                                            <td class="er-td">{row.invoiceLabel}</td>
+                                                            <td class="er-td">{row.modeLabel}</td>
+                                                            <td class="er-td">{row.commitmentLabel}</td>
+                                                            <td class="er-td">{row.paidByLabel}</td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                                <tfoot>
+                                                    <tr class="er-total">
+                                                        <td class="er-td er-td_strong" colspan="4">Total of this quarter · Unspent {quarter.unspentLabel}</td>
+                                                        <td class="er-td er-td_right er-td_strong">{quarter.totalLabel}</td>
+                                                        <td class="er-td" colspan="5"></td>
+                                                    </tr>
+                                                </tfoot>
+                                            </table>
+                                        </div>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="er-empty er-empty_inline">
+                                            <div class="er-empty-text">No expenses reported for this quarter.</div>
+                                        </div>
+                                    </template>
+                                    <!-- Old: Return / Approve always shown, disabled unless Submitted, with a hint such as "Report is Approved.":
+                                    <div class="er-actions">
+                                        <template lwc:if={quarter.decideHint}>
+                                            <span class="er-actions-hint">{quarter.decideHint}</span>
+                                        </template>
+                                        <button type="button" class="er-btn er-btn_secondary" data-id={quarter.id}
+                                            disabled={quarter.decideDisabled} onclick={handleReturn}>Return</button>
+                                        <button type="button" class="er-btn er-btn_primary" data-id={quarter.id}
+                                            disabled={quarter.decideDisabled} onclick={handleApprove}>Approve</button>
+                                    </div>
+                                    -->
+                                    <!-- Return / Approve appear only while the report is Submitted; otherwise nothing is shown (the stage badge in the header already tells the state). -->
+                                    <template lwc:if={quarter.canDecide}>
+                                        <div class="er-actions">
+                                            <button type="button" class="er-btn er-btn_secondary" data-id={quarter.id} onclick={handleReturn}>Return</button>
+                                            <button type="button" class="er-btn er-btn_primary" data-id={quarter.id} onclick={handleApprove}>Approve</button>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </template>
+
+        <!-- APPROVE / RETURN DIALOG - click outside or Esc to cancel -->
+        <template lwc:if={hasDialog}>
+            <div class="er-overlay" onclick={handleDialogCancel} onkeydown={handleDialogKeydown} role="presentation">
+                <div class="er-dialog" role="dialog" aria-modal="true" aria-label={dialogTitle} tabindex="-1" onclick={stopClick}>
+                    <div class="er-dialog-header">
+                        <div class="er-dialog-title">{dialogTitle}</div>
+                        <button type="button" class="er-dialog-close" title="Close" onclick={handleDialogCancel}>×</button>
+                    </div>
+                    <div class="er-dialog-body">
+                        <div class="er-dialog-hint">{dialogHint}</div>
+                        <lightning-textarea label={dialogConfirmLabel} variant="label-hidden" maxlength="255" value={dialogComment}
+                            placeholder="Comments (required to return)" onchange={handleDialogInput}></lightning-textarea>
+                        <template lwc:if={dialogError}>
+                            <div class="er-form-error" role="alert">{dialogError}</div>
+                        </template>
+                    </div>
+                    <div class="er-dialog-footer">
+                        <button type="button" class="er-btn er-btn_secondary" disabled={isDeciding} onclick={handleDialogCancel}>Cancel</button>
+                        <button type="button" class="er-btn er-btn_primary" disabled={isDeciding} onclick={handleDialogConfirm}>{dialogConfirmLabel}</button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </div>
+</template>

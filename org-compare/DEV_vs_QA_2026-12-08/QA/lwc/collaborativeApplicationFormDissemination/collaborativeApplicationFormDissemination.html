@@ -1,0 +1,31 @@
+<template>
+    <div class="cai-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cai-loading">
+                <lightning-spinner alternative-text="Loading Dissemination Plans..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cai-error" role="alert">{error}</p>
+            <button type="button" class="cai-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cai-title">11. Dissemination Plans</h2>
+            <div class="cai-divider"></div>
+
+            <template for:each={fields} for:item="field">
+                <div key={field.key} class="cai-field">
+                    <label class="cai-label">{field.label} <span class="cai-limit">(100 words)</span></label>
+                    <p class="cai-help">{field.help}</p>
+                    <div class="cai-box">
+                        <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                    </div>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

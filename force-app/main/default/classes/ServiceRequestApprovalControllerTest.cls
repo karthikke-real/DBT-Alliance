@@ -135,6 +135,28 @@ private class ServiceRequestApprovalControllerTest {
         System.assertEquals(Date.newInstance(2026, 11, 1), visit.Start_Date__c);
         System.assertEquals(Date.newInstance(2026, 11, 20), visit.End_Date__c);
         System.assertEquals('Accepted', visit.Service_Request_Status2__c);
+
+        // the Visit's pre-change dates are kept on the Service Request and shown as the Old dates
+        Service_Request__c accepted = [SELECT Wohi_Old_Start_date__c, Wohi_Old_End_date__c FROM Service_Request__c WHERE Id = :sr.Id];
+        System.assertEquals(Date.newInstance(2026, 10, 1), accepted.Wohi_Old_Start_date__c);
+        System.assertEquals(Date.newInstance(2026, 10, 10), accepted.Wohi_Old_End_date__c);
+        for (ServiceRequestApprovalController.RequestRow row : ServiceRequestApprovalController.getServiceRequests()) {
+            if (row.id == sr.Id) {
+                System.assertEquals(Date.newInstance(2026, 10, 1), row.startDate);
+                System.assertEquals(Date.newInstance(2026, 10, 10), row.endDate);
+                return;
+            }
+        }
+        System.assert(false, 'Date Change request not returned');
+    }
+
+    @isTest
+    static void decide_rejectDateChangeDoesNotStoreOldDates() {
+        Service_Request__c sr = dateChangeRequest(Date.newInstance(2026, 11, 1), Date.newInstance(2026, 11, 20));
+        ServiceRequestApprovalController.decide(sr.Id, 'Reject', 'No', null);
+        Service_Request__c rejected = [SELECT Wohi_Old_Start_date__c, Wohi_Old_End_date__c FROM Service_Request__c WHERE Id = :sr.Id];
+        System.assertEquals(null, rejected.Wohi_Old_Start_date__c);
+        System.assertEquals(null, rejected.Wohi_Old_End_date__c);
     }
 
     private static Service_Request__c visitModificationRequest(String changeRequest) {

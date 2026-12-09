@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Scheduled_Amount__c</fullName>
+    <description>Sum of the quarters&apos; Scheduled Release Amount.</description>
+    <inlineHelpText>Sum of the quarters&apos; Scheduled Release Amount.</inlineHelpText>
+    <label>Scheduled Amount</label>
+    <summarizedField>Quarter__c.Scheduled_Release_Amount__c</summarizedField>
+    <summaryForeignKey>Quarter__c.Yearly_Installment__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

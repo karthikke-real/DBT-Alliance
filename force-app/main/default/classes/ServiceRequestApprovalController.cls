@@ -69,6 +69,8 @@ public with sharing class ServiceRequestApprovalController {
         @AuraEnabled public Date newStartDate;
         @AuraEnabled public Date newEndDate;
         @AuraEnabled public String visitStatus;
+        // true when the pre-change dates came from the Service Request's Wohi Old Start / End date (stored on Accept)
+        public Boolean hasStoredOldDates = false;
         // Maternity: leave period (From/To), rejoin date and justification
         @AuraEnabled public Date fromDate;
         @AuraEnabled public Date toDate;
@@ -354,6 +356,7 @@ public with sharing class ServiceRequestApprovalController {
                 'WOHI_Collaborator_Visit__r.Start_Date__c, WOHI_Collaborator_Visit__r.End_Date__c, ' +
                 'WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c, ' +
                 'WOHI_Collaborator_Visit__r.Service_Request_Status2__c, ' +
+                'Wohi_Old_Start_date__c, Wohi_Old_End_date__c, ' +
                 'Proposal_Participant_Association__r.Roles__c, Proposal_Participant_Association__r.Participant__r.Name, ' +
                 'Proposal_Participant_Association__r.Old_PPA__r.Participant__r.Name ' +
                 'FROM Service_Request__c' + whereClause + ' ORDER BY CreatedDate DESC LIMIT 2000';
@@ -421,6 +424,13 @@ public with sharing class ServiceRequestApprovalController {
                 row.visitName = sr.WOHI_Collaborator_Visit__r.Name;
                 row.startDate = sr.WOHI_Collaborator_Visit__r.Start_Date__c;
                 row.endDate = sr.WOHI_Collaborator_Visit__r.End_Date__c;
+                // WOHI - Date Change: Wohi Old Start / End date (stored on the Service Request when it was accepted)
+                // win over the Visit's Start / End Date, which are overwritten on Accept
+                if (sr.Wohi_Old_Start_date__c != null || sr.Wohi_Old_End_date__c != null) {
+                    row.hasStoredOldDates = true;
+                    row.startDate = sr.Wohi_Old_Start_date__c != null ? sr.Wohi_Old_Start_date__c : row.startDate;
+                    row.endDate = sr.Wohi_Old_End_date__c != null ? sr.Wohi_Old_End_date__c : row.endDate;
+                }
                 row.newStartDate = sr.WOHI_Collaborator_Visit__r.New_Start_Date__c;
                 row.newEndDate = sr.WOHI_Collaborator_Visit__r.New_End_Date__c;
                 row.visitStatus = sr.WOHI_Collaborator_Visit__r.Service_Request_Status2__c;
@@ -443,7 +453,7 @@ public with sharing class ServiceRequestApprovalController {
     private static void applyAcceptedDateChangeHistory(List<RequestRow> rows) {
         Set<Id> visitIds = new Set<Id>();
         for (RequestRow row : rows) {
-            if (row.requestType == DATE_CHANGE_TYPE && row.status == ACCEPT && row.visitId != null) {
+            if (row.requestType == DATE_CHANGE_TYPE && row.status == ACCEPT && row.visitId != null && !row.hasStoredOldDates) {
                 visitIds.add(row.visitId);
             }
         }
@@ -470,7 +480,7 @@ public with sharing class ServiceRequestApprovalController {
         }
 
         for (RequestRow row : rows) {
-            if (row.requestType != DATE_CHANGE_TYPE || row.status != ACCEPT || row.visitId == null) {
+            if (row.requestType != DATE_CHANGE_TYPE || row.status != ACCEPT || row.visitId == null || row.hasStoredOldDates) {
                 continue;
             }
             String oldStartText = latestOldValueByVisitAndField.get(row.visitId + '|Start Date');
@@ -1319,6 +1329,7 @@ public with sharing class ServiceRequestApprovalController {
                    Staff_Budget__c, Change_Proposed_for_Staff__c, Project_Milestone__c,
                    Project_Milestone__r.New_Start_Date__c, Project_Milestone__r.New_End_Date__c,
                    WOHI_Collaborator_Visit__r.New_Start_Date__c, WOHI_Collaborator_Visit__r.New_End_Date__c,
+                   WOHI_Collaborator_Visit__r.Start_Date__c, WOHI_Collaborator_Visit__r.End_Date__c,
                    WOHI_Collaborator_Visit__r.Change_Request__c,
                    WOHI_Collaborator_Visit__r.WOHI_Collaborator_Visit_Replaced_With__c
             FROM Service_Request__c WHERE Id = :serviceRequestId LIMIT 1
@@ -1358,6 +1369,9 @@ public with sharing class ServiceRequestApprovalController {
                 if (newStart == null || newEnd == null) {
                     throw new AuraHandledException('The Visit has no New Start Date / New End Date to apply.');
                 }
+                // before the Visit is overwritten, keep its current dates on the Service Request
+                toUpdate.Wohi_Old_Start_date__c = sr.WOHI_Collaborator_Visit__r.Start_Date__c;
+                toUpdate.Wohi_Old_End_date__c = sr.WOHI_Collaborator_Visit__r.End_Date__c;
                 visit.Start_Date__c = newStart;
                 visit.End_Date__c = newEnd;
                 visit.Service_Request_Status2__c = VISIT_ACCEPTED;

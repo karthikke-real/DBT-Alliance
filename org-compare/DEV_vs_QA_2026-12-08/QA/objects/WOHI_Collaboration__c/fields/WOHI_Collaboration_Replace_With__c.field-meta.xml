@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>WOHI_Collaboration_Replace_With__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>WOHI-Collaboration Replace With</label>
+    <referenceTo>WOHI_Collaboration__c</referenceTo>
+    <relationshipLabel>WOHI-Collaboration</relationshipLabel>
+    <relationshipName>WOHI_Collaboration</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

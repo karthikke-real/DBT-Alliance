@@ -1,0 +1,516 @@
+:host {
+    display: block;
+    /* Shrinks lightning-card's own default top spacing above its body content, so the maroon
+       banner sits closer to the modal's top edge instead of leaving a visible gap above it. */
+    --slds-c-card-body-spacing-block-start: 0.25rem;
+    --sds-c-card-body-spacing-block-start: 0.25rem;
+}
+
+.bra-page {
+    padding-top: 1px;
+}
+
+/* ================================================================
+   PAGE BANNER
+   ================================================================ */
+
+.bra-banner {
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    height: 88px;
+    padding: 0 20px;
+    margin: 0 10px 6px;
+
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    background: linear-gradient(120deg, #4a0f22 0%, #7a1a37 55%, #8b1e3f 85%, #95324f 100%);
+    box-shadow: 0 8px 24px rgba(74, 15, 34, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.bra-banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 40%);
+    pointer-events: none;
+}
+
+.bra-banner-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+.bra-banner-icon lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+.bra-banner-text {
+    min-width: 0;
+
+    position: relative;
+    z-index: 1;
+}
+
+.bra-banner-title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.bra-banner-subtitle {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+
+.bra-banner-totals {
+    position: relative;
+    z-index: 1;
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.bra-banner-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.bra-banner-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    text-align: right;
+}
+
+.bra-banner-score-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+}
+
+.bra-banner-score-value {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.bra-banner-score-icon {
+    --slds-c-icon-color-foreground-default: #4bce97;
+}
+
+/* ================================================================
+   CARD
+   ================================================================ */
+
+.bra-container {
+    padding: 8px 10px 10px;
+}
+
+.bra-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.bra-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding: 14px 18px;
+
+    background: linear-gradient(135deg, #fdf2f4 0%, #f8dee5 100%);
+}
+
+.bra-card-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    border-radius: 50%;
+
+    background: #8b1e3f;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.25);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bra-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.bra-card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #172554;
+}
+
+.bra-card-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.8125rem;
+    color: #475569;
+}
+
+.bra-total-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 4px 12px;
+    border-radius: 1rem;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.bra-total-badge_ok {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.bra-total-badge_ok lightning-icon {
+    --slds-c-icon-color-foreground-default: #16a34a;
+}
+
+.bra-total-badge_reduced {
+    background: #fdf2f4;
+    color: #8b1e3f;
+}
+
+.bra-total-badge_reduced lightning-icon {
+    --slds-c-icon-color-foreground-default: #8b1e3f;
+}
+
+/* ================================================================
+   TABLE
+   ================================================================ */
+
+.bra-table-wrap {
+    overflow-x: auto;
+}
+
+/* Auto layout: columns size to their own content/header instead of a fixed percentage, so the
+   table adapts to whatever width the modal actually has (dynamic per screen) and header labels
+   never wrap. .bra-table-wrap's overflow-x handles the rare case content still doesn't fit. */
+.bra-table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* ================================================================
+   TABS (each takes half the width)
+   ================================================================ */
+
+.bra-tabs {
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.bra-tab {
+    flex: 1 1 50%;
+    width: 50%;
+    padding: 0.85rem 1rem;
+
+    background: #f4f6fb;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #475569;
+    text-align: center;
+    cursor: pointer;
+}
+
+.bra-tab:hover {
+    background: #fdf2f4;
+    color: #8b1e3f;
+}
+
+.bra-tab_active,
+.bra-tab_active:hover {
+    background: #ffffff;
+    color: #8b1e3f;
+    border-bottom-color: #8b1e3f;
+}
+
+.bra-table thead tr {
+    background: #f4f6fb;
+}
+
+.bra-th {
+    text-align: left;
+    padding: 0.3rem 1rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #8b1e3f;
+    border-bottom: 1px solid #e2e8f4;
+    white-space: nowrap;
+}
+
+.bra-th_num {
+    width: 4%;
+}
+
+.bra-th_head {
+    width: 12%;
+}
+
+.bra-th_amount {
+    width: 7%;
+    text-align: right;
+}
+
+.bra-th_input {
+    width: 9%;
+}
+
+.bra-th_reason {
+    width: 15%;
+}
+
+.bra-tr:not(:last-child) .bra-td {
+    border-bottom: 1px solid #eef1f6;
+}
+
+.bra-tr:hover {
+    background: #f7fafe;
+}
+
+.bra-td {
+    padding: 0.65rem 1rem;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    color: #334155;
+}
+
+.bra-td_num {
+    text-align: center;
+}
+
+.bra-td_head {
+    font-weight: 600;
+    color: #172554;
+}
+
+.bra-td_amount {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.bra-reduction-hint {
+    margin-top: 4px;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: #8b1e3f;
+    text-align: right;
+}
+
+.bra-row-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fdf2f4;
+    color: #8b1e3f;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.bra-th_year_label {
+    width: 4%;
+}
+
+.bra-th_year {
+    width: 8%;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.bra-td_year_label {
+    font-weight: 600;
+    color: #3e3e3c;
+    white-space: nowrap;
+    background: #faf7f8;
+}
+
+.bra-td_year {
+    text-align: right;
+    white-space: nowrap;
+    color: #172554;
+}
+
+.bra-th_total {
+    width: 6%;
+    background: #fdf2f4;
+    color: #8b1e3f;
+}
+
+.bra-td_total {
+    background: #fdf2f4;
+    color: #8b1e3f;
+    font-weight: 700;
+}
+
+.bra-tr_approved {
+    background: #faf7f8;
+}
+
+.bra-tr_approved:hover {
+    background: #faf7f8;
+}
+
+.bra-tr_approved .bra-td_total {
+    background: #fbe7ec;
+}
+
+/* Visual separator between one Budget Head's pair of rows and the next - specificity bumped
+   (duplicated class) to beat .bra-tr:not(:last-child) .bra-td's thinner default border. */
+.bra-tr_approved.bra-tr_approved .bra-td {
+    border-bottom: 2px solid #e5dde0;
+}
+
+.bra-total-row,
+.bra-total-row:hover {
+    background: #fdf2f4;
+}
+
+.bra-total-row .bra-td {
+    font-weight: 700;
+    color: #8b1e3f;
+    border-top: 1px solid #f3d9e0;
+}
+
+/* ================================================================
+   SOFT FIELD / BUTTON THEME - same look as the My Dashboard filter boxes and the Schedule Interview popup
+   (1px #d8dde5 border, 8px radius, maroon border on hover, soft maroon focus ring, maroon gradient Save).
+   lightning-input / lightning-textarea are styled through SLDS styling hooks.
+   ================================================================ */
+
+.bra-page {
+    --slds-c-input-radius-border: 8px;
+    --slds-c-input-color-border: #d8dde5;
+    --slds-c-input-color-border-focus: #8b1e3f;
+    --slds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-input-color-background: #ffffff;
+    --slds-c-input-text-color: #172554;
+    --sds-c-input-radius-border: 8px;
+    --sds-c-input-color-border: #d8dde5;
+    --sds-c-input-color-border-focus: #8b1e3f;
+    --sds-c-input-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --sds-c-input-color-background: #ffffff;
+    --sds-c-input-text-color: #172554;
+
+    --slds-c-textarea-radius-border: 8px;
+    --slds-c-textarea-color-border: #d8dde5;
+    --slds-c-textarea-color-border-focus: #8b1e3f;
+    --slds-c-textarea-shadow-focus: 0 0 0 3px rgba(139, 30, 63, 0.12);
+    --slds-c-textarea-color-background: #ffffff;
+    --slds-c-textarea-text-color: #172554;
+}
+
+.bra-page lightning-input:hover,
+.bra-page lightning-textarea:hover {
+    --slds-c-input-color-border: #8b1e3f;
+    --sds-c-input-color-border: #8b1e3f;
+    --slds-c-textarea-color-border: #8b1e3f;
+}
+
+/* tabs: no hard browser focus box; a soft maroon ring for keyboard users only */
+.bra-tab:focus {
+    outline: none;
+}
+
+.bra-tab:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(139, 30, 63, 0.25);
+}
+
+.bra-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.bra-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.bra-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.bra-btn_primary {
+    border: none;
+    background: linear-gradient(120deg, #6c1730 0%, #8b1e3f 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(139, 30, 63, 0.28);
+}
+
+.bra-btn_primary:hover:not(:disabled) {
+    background: linear-gradient(120deg, #7a1a37 0%, #9c2547 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(139, 30, 63, 0.35);
+}
+
+.bra-btn_secondary {
+    background: #ffffff;
+    color: #8b1e3f;
+    border: 1px solid #e4b8c5;
+}
+
+.bra-btn_secondary:hover:not(:disabled) {
+    border-color: #8b1e3f;
+    background: #fdf2f4;
+}

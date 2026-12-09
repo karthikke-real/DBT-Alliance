@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Additional_Amount_Total__c</fullName>
+    <description>Equipment Amount + Travel to Meeting Amount + WOHI Allowance Amount of this year: the extra amount on top of the year&apos;s base share.</description>
+    <formula>BLANKVALUE(Equipment_Amount__c, 0) + BLANKVALUE(Travel_to_Meeting_Amount__c, 0) + BLANKVALUE(WOHI_Allowance_Amount__c, 0)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Equipment + Travel to Meeting + WOHI Allowance of this year.</inlineHelpText>
+    <label>Additional Amount Total</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

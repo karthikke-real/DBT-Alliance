@@ -1,0 +1,163 @@
+<template>
+    <div class="cah-card">
+
+        <template lwc:if={isLoading}>
+            <div class="slds-is-relative cah-loading">
+                <lightning-spinner alternative-text="Loading Human Participants..." size="small">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={error}>
+            <p class="cah-error" role="alert">{error}</p>
+            <button type="button" class="cah-btn" onclick={handleRetry}>Retry</button>
+        </template>
+
+        <template lwc:elseif={hasData}>
+            <h2 class="cah-title">{heading}</h2>
+            <div class="cah-divider"></div>
+
+            <!-- Question 1 -->
+            <div class="cah-q">
+                <p class="cah-q-text">Does your proposal include working with human participants, experiments with
+                    human stem cells, biological samples, or personal data?<span class="cah-required">*</span></p>
+                <div class="cah-seg-group">
+                    <span class={yesClass}>
+                        <template lwc:if={yesSelected}><span class="cah-tick">&#10003;</span></template>Yes
+                    </span>
+                    <span class={noClass}>
+                        <template lwc:if={noSelected}><span class="cah-tick">&#10003;</span></template>No
+                    </span>
+                </div>
+            </div>
+
+            <template lwc:if={showNoDetailsNote}>
+                <p class="cah-note">Human participant details have not been entered for this application.</p>
+            </template>
+
+            <template lwc:if={showDetails}>
+                <!-- My project involves -->
+                <div class="cah-q">
+                    <p class="cah-q-text">My project involves:<span class="cah-required">*</span></p>
+                    <div class="cah-grid">
+                        <template for:each={involvesOptions} for:item="option">
+                            <div key={option.key} class={option.itemClass}>
+                                <span class={option.boxClass}>
+                                    <template lwc:if={option.checked}>&#10003;</template>
+                                </span>
+                                <span>{option.label}</span>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <!-- One card per ticked option -->
+                <template for:each={blocks} for:item="block">
+                    <section key={block.key} class="cah-block">
+                        <h3 class="cah-block-title">{block.title}</h3>
+                        <template for:each={block.fields} for:item="field">
+                            <div key={field.key} class="cah-field">
+                                <p class="cah-field-label"><span class="cah-bullet">&bull;</span>{field.label}<span
+                                        class="cah-required">*</span><span
+                                        class="cah-words">{field.wordsLabel}</span></p>
+                                <template lwc:if={field.isAge}>
+                                    <div class="cah-age">
+                                        <div class="cah-age-part">
+                                            <span class="cah-age-caption">Minimum</span>
+                                            <div class="cah-box cah-box_short">{field.ageMin}</div>
+                                        </div>
+                                        <span class="cah-age-dash"></span>
+                                        <div class="cah-age-part">
+                                            <span class="cah-age-caption">Maximum</span>
+                                            <div class="cah-age-max">
+                                                <div class="cah-box cah-box_short">{field.ageMax}</div>
+                                                <span class="cah-age-unit">years</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                                <template lwc:if={field.isText}>
+                                    <div class="cah-box">
+                                        <lightning-formatted-rich-text value={field.value}>
+                                        </lightning-formatted-rich-text>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </section>
+                </template>
+
+                <!-- Question 2 -->
+                <section class="cah-block">
+                    <p class="cah-q-text">2. Tick the appropriate: In the course of the project will any
+                        hospital/clinical facility be used?<span class="cah-required">*</span></p>
+                    <div class="cah-grid">
+                        <template for:each={hospitalOptions} for:item="option">
+                            <div key={option.key} class={option.itemClass}>
+                                <span class={option.dotClass}></span>
+                                <span>{option.label}</span>
+                            </div>
+                        </template>
+                    </div>
+
+                    <template lwc:if={hospitalNeedsDetails}>
+                        <div class="cah-field cah-field_top">
+                            <p class="cah-field-label">Provide the name and address of Hospital and clinical
+                                facility.<span class="cah-required">*</span></p>
+                            <div class="cah-box">
+                                <lightning-formatted-rich-text value={hospitalDetails}>
+                                </lightning-formatted-rich-text>
+                            </div>
+                        </div>
+                        <div class="cah-field">
+                            <p class="cah-field-label">Attach a letter of participation from clinical collaborator
+                                (attachment).<span class="cah-required">*</span></p>
+                            <template lwc:if={collaboratorLetter}>
+                                <div class="cah-doc">
+                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    <span class="cah-doc-name" title={collaboratorLetter.name}>{collaboratorLetter.name}</span>
+                                    <a href={collaboratorLetter.url} target="_blank" rel="noopener noreferrer"
+                                        class="cah-doc-view">View</a>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <p class="cah-empty-note">No letter uploaded.</p>
+                            </template>
+                        </div>
+                    </template>
+                </section>
+
+                <!-- Question 3 -->
+                <section class="cah-block">
+                    <p class="cah-q-text">3. Does your proposal require informed consent from study
+                        population?<span class="cah-required">*</span></p>
+                    <div class="cah-pair">
+                        <div class={consentYesClass}>
+                            <span class={consentYesDot}></span><span>Yes</span>
+                        </div>
+                        <div class={consentNoClass}>
+                            <span class={consentNoDot}></span><span>No</span>
+                        </div>
+                    </div>
+
+                    <template lwc:if={requiresConsent}>
+                        <div class="cah-field cah-field_top">
+                            <p class="cah-field-label">Upload attachment<span class="cah-required">*</span></p>
+                            <template lwc:if={consentDocument}>
+                                <div class="cah-doc">
+                                    <lightning-icon icon-name="utility:file" size="x-small"></lightning-icon>
+                                    <span class="cah-doc-name" title={consentDocument.name}>{consentDocument.name}</span>
+                                    <a href={consentDocument.url} target="_blank" rel="noopener noreferrer"
+                                        class="cah-doc-view">View</a>
+                                </div>
+                            </template>
+                            <template lwc:else>
+                                <p class="cah-empty-note">No document uploaded.</p>
+                            </template>
+                        </div>
+                    </template>
+                </section>
+            </template>
+        </template>
+    </div>
+</template>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Acknowledgement_Declaration__c</fullName>
+    <defaultValue>false</defaultValue>
+    <inlineHelpText>I hereby declare that no experiments or research activities requiring ethics approval will be conducted without obtaining a valid ethics approval from the appropriate Institutional Ethics Committee (IEC) or relevant regulatory authority. I acknowledge my responsibility to maintain a valid ethics approval throughout the grant period and to submit updated approval certificates whenever required.</inlineHelpText>
+    <label>Acknowledgement Declaration</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

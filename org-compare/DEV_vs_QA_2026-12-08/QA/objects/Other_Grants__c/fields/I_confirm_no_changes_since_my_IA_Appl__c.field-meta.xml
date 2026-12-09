@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>I_confirm_no_changes_since_my_IA_Appl__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>I confirm no changes since my IA Appl</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>
